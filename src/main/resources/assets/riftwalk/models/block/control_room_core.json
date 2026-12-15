@@ -1,0 +1,8 @@
+{
+ "parent": "riftwalk:block/rift_relay",
+ "textures": {
+  "crystal": "riftwalk:block/lance_amber",
+  "ind": "riftwalk:block/lance_brass",
+  "frame": "riftwalk:block/lance_case"
+ }
+}

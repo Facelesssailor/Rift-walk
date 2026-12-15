@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "active=false": {
+      "model": "riftwalk:block/resonance_coil"
+    },
+    "active=true": {
+      "model": "riftwalk:block/resonance_coil_active"
+    }
+  }
+}

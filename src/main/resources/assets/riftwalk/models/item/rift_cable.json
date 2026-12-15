@@ -1,0 +1,89 @@
+{
+ "parent": "block/block",
+ "textures": {
+  "particle": "riftwalk:block/rift_metal",
+  "metal": "riftwalk:block/rift_metal",
+  "stripe": "riftwalk:block/lance_amber",
+  "dark": "riftwalk:block/lance_dark"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    6,
+    6
+   ],
+   "to": [
+    16,
+    10,
+    10
+   ],
+   "faces": {
+    "north": {
+     "texture": "#metal"
+    },
+    "south": {
+     "texture": "#metal"
+    },
+    "up": {
+     "texture": "#metal"
+    },
+    "down": {
+     "texture": "#metal"
+    },
+    "east": {
+     "texture": "#dark"
+    },
+    "west": {
+     "texture": "#dark"
+    }
+   }
+  },
+  {
+   "from": [
+    7,
+    5.75,
+    5.75
+   ],
+   "to": [
+    9,
+    10.25,
+    10.25
+   ],
+   "faces": {
+    "north": {
+     "texture": "#stripe"
+    },
+    "south": {
+     "texture": "#stripe"
+    },
+    "east": {
+     "texture": "#stripe"
+    },
+    "west": {
+     "texture": "#stripe"
+    },
+    "up": {
+     "texture": "#stripe"
+    },
+    "down": {
+     "texture": "#stripe"
+    }
+   }
+  }
+ ],
+ "display": {
+  "gui": {
+   "rotation": [
+    30,
+    225,
+    0
+   ],
+   "scale": [
+    0.8,
+    0.8,
+    0.8
+   ]
+  }
+ }
+}

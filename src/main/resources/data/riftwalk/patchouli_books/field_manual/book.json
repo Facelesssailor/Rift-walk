@@ -1,0 +1,9 @@
+{
+  "name": "Rift Walk Field Manual",
+  "landing_text": "How to build, power and run the Rift machine and the Rift Destabilizer, and what to expect when reality wears thin.$(br2)Turn to a machine's page and press $(item)Visualize$() to see a ghost of its floor in the world.",
+  "version": 1,
+  "creative_tab": "riftwalk:rift_walk",
+  "use_resource_pack": true,
+  "show_progress": false,
+  "i18n": false
+}

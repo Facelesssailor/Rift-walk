@@ -1,0 +1,112 @@
+{
+  "name": "The Rift Spire",
+  "icon": "riftwalk:rift_spire",
+  "category": "riftwalk:machines",
+  "sortnum": 3,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "riftwalk:rift_spire",
+      "text": "The tallest machine there is. It tears the sky open: a tear over seven hundred blocks long, high over the Spire, and another over wherever you send it. Fly or fall into either one and you come out of the other."
+    },
+    {
+      "type": "patchouli:multiblock",
+      "name": "Spire Foundation",
+      "multiblock": {
+        "mapping": {
+          "F": "#riftwalk:machine_floor",
+          "0": "riftwalk:rift_spire"
+        },
+        "pattern": [
+          [
+            "_____________",
+            "_____________",
+            "_____________",
+            "_____________",
+            "_____________",
+            "_____________",
+            "______0______",
+            "_____________",
+            "_____________",
+            "_____________",
+            "_____________",
+            "_____________",
+            "_____________"
+          ],
+          [
+            "FFFFFFFFFFFFF",
+            "FFFFFFFFFFFFF",
+            "FFFFFFFFFFFFF",
+            "FFFFFFFFFFFFF",
+            "FFFFFFFFFFFFF",
+            "FFFFFFFFFFFFF",
+            "FFFFFFFFFFFFF",
+            "FFFFFFFFFFFFF",
+            "FFFFFFFFFFFFF",
+            "FFFFFFFFFFFFF",
+            "FFFFFFFFFFFFF",
+            "FFFFFFFFFFFFF",
+            "FFFFFFFFFFFFF"
+          ]
+        ]
+      },
+      "enable_visualize": true,
+      "text": "A full 13 x 13 layer of Rift Frames, the Spire on the middle one. Ports can stand in for any frame. The rest builds itself."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Running it",
+      "text": "$(li)Put a $(item)Power Port$() in the foundation and run FE cables into it, or a $(item)Kinetic Port$() and turn it with Create.$(li)Wait for a full charge.$(li)Open its screen (right-click any part of it) and set a destination, or copy a nearby Rift Generator's.$(li)Press $(item)Tear the sky$(), or give the Spire a redstone signal. Take the signal away, or press $(item)Seal it$(), to close it."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "While it's open",
+      "text": "The open sky pours power back: the Power Ports in its foundation hand it out, and a Rift Generator within 160 blocks is cabled in and runs on it. The checklist in the screen shows what is still missing, and the board beyond the desk shows what it is doing."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Overload",
+      "text": "If its store sits full while open with nothing drawing the power off, strain builds (the right-hand gauge on its status board) and it overloads: alarms sound and the controls lock. Walk in through the sliding door at the front of the plinth, open the door in the back wall of the room and pull the $(item)override lever$() within a minute, or the sky cracks: the head is blown off, the column snaps and topples, pylons and catwalks come down, and the Spire lies wrecked and burnt out for two minutes before it rebuilds."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Lift and Breaker",
+      "text": "While the sky is open, step into the ring of light on the pad at the front of the top catwalk and you float up into the tear. Sneak to sink back down.$(br2)The $(item)breaker$() on the room's right-hand wall cuts all power: thrown down, the Spire winds down and won't start until it's back up."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Throttle",
+      "text": "The throttle on its screen sets how hard it runs. $(l)Hot$() pays out twice the power and opens a bigger tear but strains it faster; $(l)Overdrive$() pays out three and a half times, wider still, and strains it six times as fast. Draw the power off or it overloads."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Under the Tear",
+      "text": "Gravity is light under an open tear: you fall slower and jump higher, and dropped items float. A wind blows in toward the line beneath it, carrying leaves, grass and dust (it never pushes you). Animals stare and bolt, endermen gather, villagers hide. In rain the drops fall upward.$(br2)$(item)Rift Crystals$() grow on the ground there; mine them for $(item)Rift Shards$(). They crack apart once it closes. Now and then endermites, or a cache from the far side, come through."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "The Beam",
+      "text": "Keep out of the beam. Near it you feel the heat and it crackles; inside it, it burns through any armour and kills in about a second, and whatever dies there comes apart into ash and light. Dropped things are nudged out of it, never burnt.$(br2)The lift rises well clear of it. With $(l)Cold Sweat$() installed, a running Spire warms the air round it, and close to the beam it is scorching."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "riftwalk:rift_anchor",
+      "title": "Rift Anchor",
+      "text": "Set one down where you want to arrive: a Spire aimed within 64 blocks of it opens its far tear right over it. Under an open far tear, it is the lift home: stand on it a moment and it floats you back through. Bring one with you."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Remote Control",
+      "text": "With Create installed the Spire has its own $(l)Redstone Link$() channels. Sneak-use $(item)Rift Shards$() on it to tune them; a tuned shard goes in a link's second slot. A $(item)Lever$() tears the sky open while on, a $(item)Stone Button$() is the stop, a $(item)Tripwire Hook$() trips the breaker and a $(item)Clock$() sets the throttle."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Dyes, $(item)Blaze Powder$(), $(item)Gunpowder$(), $(item)Redstone$() and more carry its lamps, strain and charge: hold Shift over a tuned shard for the list.$(br2)With $(l)Create Controlling$() the operating room has two consoles by the door, each on a pedestal and sloped toward you: its status, and its controls."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Lights & Controls",
+      "text": "With $(l)Create Controlling$() the desk goes flat with a console in its middle: gauges for its charge and strain, charging, sky open and fault lamps, the guarded TEAR switch. Its switches follow the machine. With $(l)Create: Lights & Controls$() the room's breaker is a gear switch in a frame on the wall, the desk's stop its $(item)Emergency Button$() with a caged lamp on the other side, and two more lamps hang from the room's ceiling: red for a fault, orange while the sky is torn."
+    }
+  ]
+}

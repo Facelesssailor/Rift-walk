@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "riftwalk:block/rift_bench"
+    },
+    "facing=east": {
+      "model": "riftwalk:block/rift_bench",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "riftwalk:block/rift_bench",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "riftwalk:block/rift_bench",
+      "y": 270
+    }
+  }
+}

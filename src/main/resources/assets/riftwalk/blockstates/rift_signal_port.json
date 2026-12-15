@@ -1,0 +1,52 @@
+{
+  "variants": {
+    "power=0": {
+      "model": "riftwalk:block/rift_signal_port"
+    },
+    "power=1": {
+      "model": "riftwalk:block/rift_signal_port_on"
+    },
+    "power=2": {
+      "model": "riftwalk:block/rift_signal_port_on"
+    },
+    "power=3": {
+      "model": "riftwalk:block/rift_signal_port_on"
+    },
+    "power=4": {
+      "model": "riftwalk:block/rift_signal_port_on"
+    },
+    "power=5": {
+      "model": "riftwalk:block/rift_signal_port_on"
+    },
+    "power=6": {
+      "model": "riftwalk:block/rift_signal_port_on"
+    },
+    "power=7": {
+      "model": "riftwalk:block/rift_signal_port_on"
+    },
+    "power=8": {
+      "model": "riftwalk:block/rift_signal_port_on"
+    },
+    "power=9": {
+      "model": "riftwalk:block/rift_signal_port_on"
+    },
+    "power=10": {
+      "model": "riftwalk:block/rift_signal_port_on"
+    },
+    "power=11": {
+      "model": "riftwalk:block/rift_signal_port_on"
+    },
+    "power=12": {
+      "model": "riftwalk:block/rift_signal_port_on"
+    },
+    "power=13": {
+      "model": "riftwalk:block/rift_signal_port_on"
+    },
+    "power=14": {
+      "model": "riftwalk:block/rift_signal_port_on"
+    },
+    "power=15": {
+      "model": "riftwalk:block/rift_signal_port_on"
+    }
+  }
+}

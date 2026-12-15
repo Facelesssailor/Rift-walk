@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "riftwalk:rift_frame",
+    "riftwalk:rift_power_port",
+    "riftwalk:rift_signal_port",
+    "riftwalk:rift_gate",
+    {
+      "id": "riftwalk:rift_kinetic_port",
+      "required": false
+    },
+    "riftwalk:rift_gate_large"
+  ]
+}

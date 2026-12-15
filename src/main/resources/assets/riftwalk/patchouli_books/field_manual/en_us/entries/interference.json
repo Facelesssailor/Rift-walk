@@ -1,0 +1,12 @@
+{
+  "name": "Interference",
+  "icon": "minecraft:lightning_rod",
+  "category": "riftwalk:the_bubble",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Two teams' destabilizers running within 64 blocks of each other fight. An arc jumps between their cores, both bubbles flicker, neither reaches full strength and both burn power fast.$(br2)After ten seconds the one with less power stored collapses: its bubble implodes and it is knocked out for a minute."
+    }
+  ]
+}

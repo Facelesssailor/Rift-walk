@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "lit=false": {
+   "model": "riftwalk:block/control_room_core"
+  },
+  "lit=true": {
+   "model": "riftwalk:block/control_room_core_lit"
+  }
+ }
+}

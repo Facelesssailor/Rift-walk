@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " L ",
+    "CQC",
+    "FFF"
+  ],
+  "key": {
+    "L": {
+      "item": "minecraft:lightning_rod"
+    },
+    "C": {
+      "item": "minecraft:copper_ingot"
+    },
+    "Q": {
+      "item": "minecraft:quartz_block"
+    },
+    "F": {
+      "item": "riftwalk:rift_frame"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "riftwalk:ward_pylon"
+  }
+}

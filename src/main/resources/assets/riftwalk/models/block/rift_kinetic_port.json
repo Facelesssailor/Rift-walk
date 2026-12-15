@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "riftwalk:block/kinetic_port_end",
+    "side": "riftwalk:block/kinetic_port_side"
+  }
+}

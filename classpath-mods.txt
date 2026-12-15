@@ -1,0 +1,17 @@
+ColdSweat-2.4.5.jar
+Patchouli-1.21.1-93-NEOFORGE.jar
+balm-neoforge-1.21.1-21.0.67.jar
+create-1.21.1-6.0.10.jar
+create-lights-and-controls-1.21.1-2.2.1.jar
+create_controlling-neoforge-0.3.0-1.21.1.jar
+create-control-extras-neoforge-0.2.0-1.21.1.jar
+curios-neoforge-9.5.1+1.21.1.jar
+geckolib-neoforge-1.21.1-4.9.3.jar
+irons_lib-1.21.1-2.3.0.jar
+irons_spellbooks-1.21.1-3.16.3.jar
+player-animation-lib-forge-2.0.4+1.21.1.jar
+veil-neoforge-1.21.1-4.5.2.jar
+voicechat-neoforge-1.21.1-2.6.22.jar
+waystones-neoforge-1.21.1-21.1.47.jar
+xaerominimap-neoforge-1.21.1-26.6.0.jar
+xaeroworldmap-neoforge-1.21.1-1.47.0.jar

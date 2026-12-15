@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "lit=false": {
+   "model": "riftwalk:block/room_port"
+  },
+  "lit=true": {
+   "model": "riftwalk:block/room_port_lit"
+  }
+ }
+}

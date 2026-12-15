@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "side": "riftwalk:block/projector_vent",
+    "end": "riftwalk:block/coil_core"
+  }
+}

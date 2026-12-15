@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "NBN",
+    "DSD",
+    "FLF"
+  ],
+  "key": {
+    "N": {
+      "item": "minecraft:nether_star"
+    },
+    "B": {
+      "item": "minecraft:beacon"
+    },
+    "D": {
+      "item": "riftwalk:rift_destabilizer"
+    },
+    "S": {
+      "item": "minecraft:end_crystal"
+    },
+    "F": {
+      "item": "riftwalk:rift_frame"
+    },
+    "L": {
+      "item": "minecraft:lightning_rod"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "riftwalk:rift_spire"
+  }
+}

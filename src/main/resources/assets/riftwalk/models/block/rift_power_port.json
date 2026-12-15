@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "side": "riftwalk:block/power_port",
+    "top": "riftwalk:block/rift_frame_top",
+    "bottom": "riftwalk:block/power_port"
+  }
+}

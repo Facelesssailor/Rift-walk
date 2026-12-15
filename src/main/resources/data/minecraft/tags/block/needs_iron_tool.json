@@ -1,0 +1,31 @@
+{
+  "replace": false,
+  "values": [
+    "riftwalk:rift_scanner",
+    "riftwalk:rift_breaker",
+    "riftwalk:rift_gauge",
+    "riftwalk:rift_display",
+    "riftwalk:rift_signal_port",
+    "riftwalk:rift_frame",
+    "riftwalk:resonance_coil",
+    "riftwalk:rift_projector",
+    "riftwalk:rift_console",
+    "riftwalk:rift_power_port",
+    {
+      "id": "riftwalk:rift_kinetic_port",
+      "required": false
+    },
+    "riftwalk:rift_lance",
+    "riftwalk:rift_destabilizer",
+    "riftwalk:rift_spire",
+    "riftwalk:rift_anchor",
+    "riftwalk:rift_courier",
+    "riftwalk:chrono_loom",
+    "riftwalk:ward_pylon",
+    "riftwalk:ward_console",
+    "riftwalk:rift_gate",
+    "riftwalk:rift_gate_large",
+    "riftwalk:rift_relay",
+    "riftwalk:rift_control_desk"
+  ]
+}

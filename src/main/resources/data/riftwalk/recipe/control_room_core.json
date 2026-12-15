@@ -1,0 +1,30 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "redstone",
+ "pattern": [
+  " A ",
+  "GRG",
+  "FSF"
+ ],
+ "key": {
+  "A": {
+   "item": "minecraft:amethyst_shard"
+  },
+  "G": {
+   "item": "minecraft:gold_ingot"
+  },
+  "R": {
+   "item": "riftwalk:rift_relay"
+  },
+  "F": {
+   "item": "riftwalk:rift_frame"
+  },
+  "S": {
+   "item": "riftwalk:rift_shard"
+  }
+ },
+ "result": {
+  "count": 1,
+  "id": "riftwalk:control_room_core"
+ }
+}

@@ -1,0 +1,225 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "create_controlling:control_panel",
+      "required": false
+    },
+    {
+      "id": "create_controlling:copycat_control_panel",
+      "required": false
+    },
+    {
+      "id": "create_lac:inverted_redstone_link",
+      "required": false
+    },
+    {
+      "id": "create_lac:industrial_gear_switch",
+      "required": false
+    },
+    {
+      "id": "create_lac:emergency_button",
+      "required": false
+    },
+    {
+      "id": "create_lac:quad_lever_panel",
+      "required": false
+    },
+    {
+      "id": "create_lac:modular_lever",
+      "required": false
+    },
+    {
+      "id": "create_lac:modular_button",
+      "required": false
+    },
+    {
+      "id": "create_lac:elevator_push_button",
+      "required": false
+    },
+    {
+      "id": "create_lac:caged_light_blue",
+      "required": false
+    },
+    {
+      "id": "create_lac:caged_light_brown",
+      "required": false
+    },
+    {
+      "id": "create_lac:caged_light_cyan",
+      "required": false
+    },
+    {
+      "id": "create_lac:caged_light_gray",
+      "required": false
+    },
+    {
+      "id": "create_lac:caged_light_green",
+      "required": false
+    },
+    {
+      "id": "create_lac:caged_light_light_blue",
+      "required": false
+    },
+    {
+      "id": "create_lac:caged_light_lime",
+      "required": false
+    },
+    {
+      "id": "create_lac:caged_light_magenta",
+      "required": false
+    },
+    {
+      "id": "create_lac:caged_light_orange",
+      "required": false
+    },
+    {
+      "id": "create_lac:caged_light_pink",
+      "required": false
+    },
+    {
+      "id": "create_lac:caged_light_purple",
+      "required": false
+    },
+    {
+      "id": "create_lac:caged_light_red",
+      "required": false
+    },
+    {
+      "id": "create_lac:caged_light_white",
+      "required": false
+    },
+    {
+      "id": "create_lac:caged_light_yellow",
+      "required": false
+    },
+    {
+      "id": "create_lac:crystal_lamp_blue",
+      "required": false
+    },
+    {
+      "id": "create_lac:crystal_lamp_brown",
+      "required": false
+    },
+    {
+      "id": "create_lac:crystal_lamp_cyan",
+      "required": false
+    },
+    {
+      "id": "create_lac:crystal_lamp_gray",
+      "required": false
+    },
+    {
+      "id": "create_lac:crystal_lamp_green",
+      "required": false
+    },
+    {
+      "id": "create_lac:crystal_lamp_light_blue",
+      "required": false
+    },
+    {
+      "id": "create_lac:crystal_lamp_lime",
+      "required": false
+    },
+    {
+      "id": "create_lac:crystal_lamp_magenta",
+      "required": false
+    },
+    {
+      "id": "create_lac:crystal_lamp_orange",
+      "required": false
+    },
+    {
+      "id": "create_lac:crystal_lamp_pink",
+      "required": false
+    },
+    {
+      "id": "create_lac:crystal_lamp_purple",
+      "required": false
+    },
+    {
+      "id": "create_lac:crystal_lamp_red",
+      "required": false
+    },
+    {
+      "id": "create_lac:crystal_lamp_white",
+      "required": false
+    },
+    {
+      "id": "create_lac:crystal_lamp_yellow",
+      "required": false
+    },
+    {
+      "id": "create_lac:inlaid_flat_light_blue",
+      "required": false
+    },
+    {
+      "id": "create_lac:inlaid_flat_light_brown",
+      "required": false
+    },
+    {
+      "id": "create_lac:inlaid_flat_light_cyan",
+      "required": false
+    },
+    {
+      "id": "create_lac:inlaid_flat_light_gray",
+      "required": false
+    },
+    {
+      "id": "create_lac:inlaid_flat_light_green",
+      "required": false
+    },
+    {
+      "id": "create_lac:inlaid_flat_light_light_blue",
+      "required": false
+    },
+    {
+      "id": "create_lac:inlaid_flat_light_lime",
+      "required": false
+    },
+    {
+      "id": "create_lac:inlaid_flat_light_magenta",
+      "required": false
+    },
+    {
+      "id": "create_lac:inlaid_flat_light_orange",
+      "required": false
+    },
+    {
+      "id": "create_lac:inlaid_flat_light_pink",
+      "required": false
+    },
+    {
+      "id": "create_lac:inlaid_flat_light_purple",
+      "required": false
+    },
+    {
+      "id": "create_lac:inlaid_flat_light_red",
+      "required": false
+    },
+    {
+      "id": "create_lac:inlaid_flat_light_white",
+      "required": false
+    },
+    {
+      "id": "create_lac:inlaid_flat_light_yellow",
+      "required": false
+    },
+    {
+      "id": "create:package_frogport",
+      "required": false
+    },
+    {
+      "id": "create:factory_gauge",
+      "required": false
+    },
+    {
+      "id": "create:stock_ticker",
+      "required": false
+    },
+    {
+      "id": "create:redstone_link",
+      "required": false
+    }
+  ]
+}

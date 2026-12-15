@@ -1,0 +1,61 @@
+{
+  "name": "The Rift Destabilizer",
+  "icon": "riftwalk:rift_destabilizer",
+  "category": "riftwalk:machines",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "riftwalk:rift_destabilizer",
+      "text": "The field generator. It thins reality round a Rift machine until it can punch through, wrapping it in a bubble. It must stand within 48 blocks of the Rift machine's controller, and only covers a machine built by its own side."
+    },
+    {
+      "type": "patchouli:multiblock",
+      "name": "Destabilizer Floor",
+      "multiblock": {
+        "mapping": {
+          "F": "#riftwalk:machine_floor",
+          "0": "riftwalk:rift_destabilizer"
+        },
+        "pattern": [
+          [
+            "_____",
+            "_____",
+            "__0__",
+            "_____",
+            "_____"
+          ],
+          [
+            "FFFFF",
+            "FFFFF",
+            "FFFFF",
+            "FFFFF",
+            "FFFFF"
+          ]
+        ]
+      },
+      "enable_visualize": true,
+      "text": "A 5 by 5 floor of Rift Frames with the Destabilizer in the middle. The side you place it from becomes its front, where the controls go."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Power",
+      "text": "Swap any floor frame for a $(item)Power Port$() and feed it FE, or a $(item)Kinetic Port$() turned by a Create shaft. It holds 400,000 FE and uses 60 a tick while running.$(br2)Keep about 8 blocks clear above the floor."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Controls",
+      "text": "The $(item)breaker post$() at the front left switches it on; the $(item)emergency stop$() at the front right drops the field at once and locks it out for 30 seconds. The board between them says what it is doing.$(br2)Start-up takes about 25 seconds: rings spin up, the core opens, the beam fires, and the barrier pours down over the dome."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Remote Control",
+      "text": "With Create it has its own $(l)Redstone Link$() channels: sneak-use $(item)Rift Shards$() on it to tune them. A $(item)Lever$() runs it while on, a $(item)Stone Button$() is its emergency stop; hold Shift over a tuned shard for what it sends.$(br2)With $(l)Create Controlling$() its posts and board give way to a console stand at its front: gauges for its bubble and power, ready, no-power and fault lamps, its switch and stop; with $(l)Lights & Controls$() too, lamps either side, green ready and red fault."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Its Beam",
+      "text": "The beam it sends up to the top of the bubble burns like the Spire's, on a smaller scale: near it you feel the heat, and inside it nothing lives long. Whatever dies in it comes apart into ash and light.$(br2)With $(l)Cold Sweat$() installed, it warms the air round it while it runs."
+    }
+  ]
+}
