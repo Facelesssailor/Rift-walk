@@ -1,0 +1,7 @@
+When the big machines fire, the light is the brightest thing in the scene. Each beam is a thin white-hot core inside a wide, soft glow. Rings of different kinds hang in the air along it: clean thin arcs, broken rings of sparkle, heavy serrated bands and crowns of spikes. Crackle runs along the beam, light streaks race past, glitter drifts through the glow, a star sparkles where the beam starts and a burst of long sharp rays marks where it lands.
+
+The Rift Lance draws a circle of Norse runes across its beam as it charges. Whatever it kills, it punches a hole straight through and the body comes apart outward from the wound, glowing as it goes. The Spire's pillar fires straight up like a Lance shot into the sky, and a few of its rings stay lit for as long as the sky is held open; the Projector keeps the rings that frame its doorway, and the Destabilizer, being unstable, keeps none. The Projector and the Destabilizer each do the same in their own colours. Close by, the screen floods with the beam's light while the sky dims, and the camera kicks when the Lance strikes.
+
+The air ripples with heat beside a beam while it burns.
+
+A few settings in the effects section control this side of things: screenLight for the light wash, heatShimmer for the ripple beside beams, screenShake to soften or stop the camera kick, impactFrames, off by default, which adds two black-and-white comic-style frames as a Lance strike lands, and oneSidedRifts, also off by default, which keeps player-opened rifts at the angle they were opened at instead of turning to face you.
