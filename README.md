@@ -34,4 +34,4 @@ python3 build.py --libraries <Minecraft libraries folder> --mods <folder with th
 
 ## Credits
 
-Iron's Spells 'n Spellbooks is made by Iron431; this addon includes none of its code or assets. Made by Pete Caputo (FacelessSailor) with help from AI (Claude by Anthropic). Released under the MIT licence (see `LICENSE`).
+Iron's Spells 'n Spellbooks is made by Iron431; this addon includes none of its code or assets. Made by FacelessSailor with help from AI (Claude by Anthropic). Released under the MIT licence (see `LICENSE`).

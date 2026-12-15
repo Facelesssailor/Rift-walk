@@ -3,46 +3,60 @@ Two Ender spells for Iron's Spells that rift you anywhere, plus a set of big rif
 
 ---
 
-# Rift Walk - Iron's Spells Addon
+# Rift Walk
 
-An addon for [Iron's Spells 'n Spellbooks](https://www.curseforge.com/minecraft/mc-mods/irons-spells-n-spellbooks) about getting anywhere. Two Ender spells rift you to any coordinates, in any dimension you've visited. A set of big rift machines does the heavy lifting: gates for players and Create trains, a tower that tears the sky open, a loom that stops time, and a control room to run them all.
+**Tear a hole in the world and step through it.**
 
-## The spells
+Two Ender spells for [Iron's Spells 'n Spellbooks](https://www.curseforge.com/minecraft/mc-mods/irons-spells-n-spellbooks) rift you up to 10,000 blocks away, into any dimension you've visited. Then build the machines: a sixty-block tower that rips the sky open, gates that swallow Create trains whole, a loom that stops time, and a control room to run all of it from one chair.
 
-- **Rift Walk** (Rare, levels 1 to 5). Type in X, Y, Z and a dimension. A rift tears open in front of you, lifts you in and throws you out at the other end. Up to 10,000 blocks at level 5, further with Ender spell power.
-- **Grand Rift** (Legendary, levels 1 to 3). The slow, loud version, up to 20,000 blocks: a gold rift 13 blocks tall, your tamed pets come along, and you land like a meteor.
+Works on its own with Iron's Spells. Create and its console mods make it better, but you don't need them.
 
-Rifts never break blocks, you never land inside one, and claims are respected. The scrolls turn up with the rest of Iron's Spells' scrolls.
+**Featuring:** 2 spells, 8 machines (plus a supersized gate), control rooms that run them all, and a Ponder scene for every machine. The [wiki](https://github.com/Facelesssailor/Rift-walk/wiki) has every recipe, number and control.
 
-## The machines
+## Cast it
 
-Set a machine's block on a floor of Rift Frames and it builds the rest itself, consoles included. Power comes from Forge Energy, fuel, or Create rotation through ports in the floor. Every machine starts up step by step, refuses a step out of turn, and looks after itself unless you take its safety off.
+- **Rift Walk.** Type in coordinates and a dimension. A rift opens in front of you, pulls you in and throws you out the other end, up to 10,000 blocks away.
+- **Grand Rift.** The legendary version: a gold rift 13 blocks tall, up to 20,000 blocks. Your tamed pets come with you, and you land like a meteor.
 
-- **Rift Generator and Destabilizer.** Hold a big two-way rift open to any destination. The Destabilizer's field wears reality thin enough for it.
-- **Rift Lance.** The Generator's fire control. Lock onto a player or a mob, and a lance pours out of a rift beside them.
-- **Rift Spire.** A tower almost sixty blocks tall that tears the sky open. Ride up into the tear, come down over a Rift Anchor, and draw power off the tear while it lasts.
-- **Chrono Loom.** Stops, slows or races time in a field up to 256 blocks out.
-- **Courier Bay.** Fires a parcel of up to nine stacks through an open Spire tear to another bay, any distance away.
-- **Ward.** A ring of pylons that keeps rifts, time fields and hostile mobs out.
-- **Rift Gate.** Walk, ride or run a Create train through to a linked gate in any dimension. There's a supersized one too.
+Rifts never break blocks, never drop you inside a wall, and respect claims.
 
-## Control rooms
+## Build it
 
-Place a Control Room Core and it builds a room of its own round itself: a station for every machine, a live overview wall, a master key and an emergency stop for everything. Stations link by themselves to machines anywhere in the dimension. To run one machine from anywhere, use a Rift Relay and a tuned Rift Shard.
+Put a machine's block on a floor of Rift Frames and it builds the rest itself, control consoles included. Power it with Forge Energy, fuel, or Create rotation. Each one starts up step by step, like a real plant, and refuses a step you take out of order.
+
+- **Rift Spire.** A tower almost sixty blocks tall that tears the sky open. Ride up into the tear, come down anywhere over a Rift Anchor, and pull power off the tear while it lasts.
+- **Rift Gate.** Walk through, ride through, or run a Create train through to a linked gate in any dimension. There's a supersized one for the big lines.
+- **Rift Generator and Destabilizer.** Hold a two-way rift open to anywhere.
+- **Rift Lance.** Lock onto a player or a mob, and a lance pours out of a rift right beside them.
+- **Chrono Loom.** Stop, slow or race time in a field up to 256 blocks out.
+- **Courier Bay.** Fire up to nine stacks through the Spire's tear to another bay, any distance away.
+- **Ward.** A ring of pylons that keeps rifts, time fields and hostile mobs out of your base.
+
+## Run it
+
+Place a Control Room Core and it builds a whole room around itself: a station for every machine, a live overview wall, a master key, and one big red button that stops everything. Stations find their machines by themselves, anywhere in the dimension.
 
 ## Works with
 
-Everything here is optional.
+All optional.
 
 - **Create:** trains through gates, kinetic power, Redstone Link channels, Display Links, and a Ponder scene for every machine.
-- **Create Controlling and Create: Control Extras:** the machines' consoles. Without them, every machine runs from Rift Walk's own Rift Control Desk.
+- **Create Controlling and Create: Control Extras:** levers, telegraphs and gauges on every console. Without them, every machine still runs from Rift Walk's own Rift Control Desk.
 - **Create: Lights and Controls, Patchouli, Xaero's maps, Waystones, Cold Sweat, Simple Voice Chat, Veil.**
-- **Open Parties and Claims, FTB Chunks and FTB Teams:** claims and parties.
+- **Open Parties and Claims, FTB Chunks and FTB Teams:** claims and parties are respected.
+
+## FAQ
+
+- **Do I need Create?** No. Create adds trains through gates, kinetic power and Ponder scenes, and its console mods add the levers and gauges, but every machine runs without them.
+- **Does it work on servers?** Yes. Install it on both the server and every client.
+- **Can a server tone it down?** Yes. Ranges, costs and most world effects can be changed or switched off in `riftwalk-server.toml`.
 
 ## Requirements
 
 - Minecraft 1.21.1 with NeoForge
 - Iron's Spells 'n Spellbooks and its dependencies
+
+Modpacks: yes, add it to yours. No need to ask.
 
 Server settings are in `riftwalk-server.toml`.
 
@@ -50,6 +64,6 @@ Server settings are in `riftwalk-server.toml`.
 
 Iron's Spells 'n Spellbooks is made by Iron431. This addon doesn't include any of its code or assets, it just requires it to be installed.
 
-Made by Pete Caputo (FacelessSailor) with help from AI. Released under the MIT license.
+Made by FacelessSailor with help from AI. Released under the MIT license.
 
 Found a bug? Report it on [GitHub](https://github.com/Facelesssailor/Rift-walk/issues) with your Rift Walk version, your mod list and your `latest.log`.

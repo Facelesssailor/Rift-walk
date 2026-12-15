@@ -1,0 +1,19 @@
+Iron's Spells 'n Spellbooks is required. Everything else is optional: Rift Walk picks it up when it's installed and leaves it alone when it isn't.
+
+- **Create 6**: Create trains run through Rift Gates, across dimensions and within one. The Rift Kinetic Port turns rotation into power for every machine (8 su and 4 FE/t per RPM, configurable), with stress, output and charge on Engineer's Goggles. Display Links read the Rift Generator's status and energy onto Display Boards or Nixie Tubes.
+- **Create's Redstone Links**: every machine has its own link channels. Sneak-use Rift Shards on a machine to tune them to it (the shard's tooltip lists its channels with Shift held); a tuned shard in a link's second slot puts it on that machine, and the first slot's item picks the channel, the same item meaning the same thing on both: a Lever opens the rift (or tears the sky) while on and closes it when switched off, a Stone Button is the emergency stop, a Tripwire Hook trips the breaker, and on the Spire a Clock sets the throttle. They send READY, CHARGING, OPEN, CLOSING and FAULT on Lime, Yellow, Light Blue, Orange and Red Dye, OVERLOAD on Blaze Powder, BREAKER on Iron Bars, power on Redstone and their status level on a Comparator; the Generator adds its bubble, cascade, power loss, lockout and field drive, the Spire its strain, throttle, lift and burn-out. Hold Shift over a tuned shard for its machine's full list.
+- **Create Controlling 0.3.0 or newer**: every machine gets its Control Consoles, already wired to its channels. Restyle or rearrange them in the console's designer; they can't be broken or wrenched off while the machine stands, and go with it. Build your own anywhere in link range with tuned shards, or run any machine from a control room through a Rift Relay.
+- **Ponder** (comes with Create): hold W over the Rift Generator, Rift Destabilizer, Rift Lance, Rift Spire, Chrono Loom, Courier Bay, Ward Pylon, Rift Gate or Control Room Core for a scene showing how it's built and run.
+- **Patchouli**: craft a book with an ender pearl for the Rift Walk Field Manual, whose build pages can project a ghost of each machine for you to build over.
+- **Xaero's Minimap and World Map**: your Rift Generators, your Destabilizers and the far end of every open generator rift show on both maps, and your saved waypoints appear in the Rift Generator's destination list.
+- **Waystones**: every waystone you've activated is a destination in the Rift Generator's list.
+- **Open Parties and Claims, FTB Chunks, FTB Teams**: claims and parties decide where you can rift, who your rifts push, who rides along with Grand Rift, and where the Lance can strike. Vanilla scoreboard teams work too.
+- **Cold Sweat**: the machines warm the air round them while they run, more in an overload, and the Spire's and Destabilizer's beams are scorching close to. Stand near one for long and you'll overheat.
+- **Simple Voice Chat**: voices through a bubble's skin come through muffled, like the game's sounds.
+- **Veil**: everything that glows blooms. The machines and rifts can also cast real light (the veilLights setting, off by default because it can distort how rifts are drawn).
+- **Iris and Oculus**: bloom and the bubble's lens step aside when a shader pack loader is installed.
+- **Create: Control Extras**: named selectors, an engine-order telegraph, graphs, tank gauges and alarm speakers on the machines' consoles.
+- **Create: Lights and Controls**: lit boards and caged lights on Rift Gates, a Smart Speaker alarm before a gate is forced shut, and card readers as a second safety on the Generator, Rift Gate, Destabilizer and Lance.
+- **Any Forge Energy mod**: powers every machine.
+- **Particle mods** such as Falling Leaves: their particles ride the wind under an open sky rift.
+- **Modded dimensions**: both spells and every machine reach any dimension you've visited.

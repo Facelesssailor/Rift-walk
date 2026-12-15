@@ -219,6 +219,6 @@ The scrolls turn up with the rest of the Iron's Spells scrolls and inscribe into
 
 Iron's Spells 'n Spellbooks is made by Iron431. This addon doesn't include any of its code or assets, it just requires it to be installed.
 
-Made by Pete Caputo (FacelessSailor) with help from AI. Released under the MIT license.
+Made by FacelessSailor with help from AI. Released under the MIT license.
 
 Found a bug? Report it on [GitHub](https://github.com/Facelesssailor/Rift-walk/issues) with your Rift Walk version, your mod list and your `latest.log`.

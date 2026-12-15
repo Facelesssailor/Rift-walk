@@ -1,0 +1,5 @@
+Each machine stands its own control consoles a block off the floor, facing the machine, already wired to it. With Create Controlling they're its Control Consoles. Without it, Rift Walk's own Rift Control Desk takes their place with the same controls in a right-click panel.
+
+The consoles use Create Controlling's switches, buttons, emergency stops, key and knife switches, handwheels, needle gauges and beacons, and Rift Walk adds a breaker handle of its own. With Create: Control Extras, notched settings get its named selectors, the Spire's throttle becomes an engine-order telegraph, and the status screens draw strain on a graph and power in a tank gauge. Emergency panels sound an alarm while a machine is at fault. Create Controlling's Invert option works on every part. POWER is a start/stop pair, the Generator's pumps and charge are pull handles, and with Control Extras the dangerous actions are behind a keypad code lock: the first code typed on a machine becomes its code, and a rebuilt machine asks for a new one.
+
+Without Create Controlling, the **Rift Control Desk** stands in for every console. See [[Compatibility]] for the console add-ons.

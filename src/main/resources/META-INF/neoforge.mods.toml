@@ -5,12 +5,12 @@ issueTrackerURL="https://github.com/Facelesssailor/Rift-walk/issues"
 
 [[mods]]
 modId="riftwalk"
-version="0.3.7.2"
+version="0.3.7.4"
 displayName="Rift Walk"
 logoFile="riftwalk_logo.png"
 displayURL="https://github.com/Facelesssailor/Rift-walk"
 credits="Built on Iron's Spells 'n Spellbooks by Iron431. Made with AI assistance (Claude by Anthropic)."
-authors="Pete Caputo (FacelessSailor)"
+authors="FacelessSailor"
 description='''An Iron's Spells 'n Spellbooks addon about rifts. Two Ender spells, Rift Walk and Grand Rift, fling you to any coordinates or any dimension you've visited. A set of big machines does the rest: the Rift Generator and its Destabilizer, the Rift Lance, the sky-tearing Rift Spire, the Chrono Loom, the Courier Bay, the Ward, and Rift Gates (small and supersized) for players and Create trains, all run from Create Controlling consoles or a control room.'''
 
 [[dependencies.riftwalk]]
@@ -74,6 +74,14 @@ description='''An Iron's Spells 'n Spellbooks addon about rifts. Two Ender spell
     modId="create_control_extras"
     type="optional"
     versionRange="[0.2.0,)"
+    ordering="NONE"
+    side="BOTH"
+
+# 0.3.7.3: Create: Lights and Controls (the gear-switch breakers and lamps), used when installed
+[[dependencies.riftwalk]]
+    modId="create_lac"
+    type="optional"
+    versionRange="[0,)"
     ordering="NONE"
     side="BOTH"
 
