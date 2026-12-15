@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    " R ",
+    "CFC",
+    " R "
+  ],
+  "key": {
+    "R": {
+      "item": "minecraft:redstone"
+    },
+    "C": {
+      "item": "minecraft:comparator"
+    },
+    "F": {
+      "item": "riftwalk:rift_frame"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "riftwalk:rift_signal_port"
+  }
+}

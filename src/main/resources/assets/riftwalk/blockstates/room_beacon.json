@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "alarm=false": {
+   "model": "riftwalk:block/room_beacon"
+  },
+  "alarm=true": {
+   "model": "riftwalk:block/room_beacon_alarm"
+  }
+ }
+}

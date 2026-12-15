@@ -1,0 +1,27 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "com.riftwalk.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "LevelMixin",
+    "create.FactoryPanelLinksMixin",
+    "create.PanelSupportLinksMixin",
+    "create.ArmPrintMixin",
+    "lac.LampPrintMixin",
+    "lac.ButtonPrintMixin",
+    "create.LinkLoadMixin",
+    "create.PanelRefreshMixin",
+    "create.MachineGogglesMixin",
+    "create.MachinePartGogglesMixin"
+  ],
+  "client": [
+    "LevelRendererMixin",
+    "ClientLevelMixin",
+    "ParticleMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 0
+  },
+  "plugin": "com.riftwalk.mixin.RiftMixinPlugin"
+}

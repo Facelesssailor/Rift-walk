@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "size=0": {
+      "model": "riftwalk:block/rift_crystal_0"
+    },
+    "size=1": {
+      "model": "riftwalk:block/rift_crystal_1"
+    },
+    "size=2": {
+      "model": "riftwalk:block/rift_crystal_2"
+    }
+  }
+}

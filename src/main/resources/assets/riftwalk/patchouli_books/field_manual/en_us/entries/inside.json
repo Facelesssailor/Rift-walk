@@ -1,0 +1,12 @@
+{
+  "name": "Inside the Bubble",
+  "icon": "minecraft:compass",
+  "category": "riftwalk:the_bubble",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Walking through the skin is like pushing through a soap film: it holds you back for a moment and leaves a ripple. Sounds across it come through muffled, rain runs off the dome, and a violet haze clings to it.$(br2)Inside, the sky turns to a starry night, compasses and clocks spin, dropped items float, creatures blink about, and every so often gravity lets go."
+    }
+  ]
+}

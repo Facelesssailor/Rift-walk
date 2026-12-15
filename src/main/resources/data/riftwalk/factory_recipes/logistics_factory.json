@@ -1,0 +1,358 @@
+[
+ {
+  "output": "minecraft:gravel",
+  "keep": 256,
+  "per_batch": 64,
+  "address": "Crusher",
+  "ingredients": [
+   {
+    "item": "minecraft:cobblestone",
+    "amount": 64
+   }
+  ]
+ },
+ {
+  "output": "minecraft:sand",
+  "keep": 256,
+  "per_batch": 64,
+  "address": "Crusher",
+  "ingredients": [
+   {
+    "item": "minecraft:gravel",
+    "amount": 64
+   }
+  ]
+ },
+ {
+  "output": "minecraft:flint",
+  "keep": 64,
+  "per_batch": 16,
+  "address": "Washer",
+  "ingredients": [
+   {
+    "item": "minecraft:gravel",
+    "amount": 64
+   }
+  ]
+ },
+ {
+  "output": "minecraft:glass",
+  "keep": 128,
+  "per_batch": 32,
+  "address": "Kiln",
+  "ingredients": [
+   {
+    "item": "minecraft:sand",
+    "amount": 32
+   }
+  ]
+ },
+ {
+  "output": "minecraft:stone",
+  "keep": 128,
+  "per_batch": 32,
+  "address": "Kiln",
+  "ingredients": [
+   {
+    "item": "minecraft:cobblestone",
+    "amount": 32
+   }
+  ]
+ },
+ {
+  "output": "minecraft:charcoal",
+  "keep": 64,
+  "per_batch": 16,
+  "address": "Kiln",
+  "ingredients": [
+   {
+    "item": "minecraft:birch_log",
+    "amount": 16
+   }
+  ]
+ },
+ {
+  "output": "minecraft:andesite",
+  "keep": 64,
+  "per_batch": 16,
+  "address": "Andesite Press",
+  "ingredients": [
+   {
+    "item": "minecraft:flint",
+    "amount": 32
+   },
+   {
+    "item": "minecraft:gravel",
+    "amount": 16
+   }
+  ]
+ },
+ {
+  "output": "minecraft:iron_ingot",
+  "keep": 128,
+  "per_batch": 16,
+  "address": "Ore Mill",
+  "ingredients": [
+   {
+    "item": "minecraft:raw_iron",
+    "amount": 16
+   }
+  ]
+ },
+ {
+  "output": "minecraft:iron_ingot",
+  "keep": 64,
+  "per_batch": 4,
+  "address": "Ingot Press",
+  "ingredients": [
+   {
+    "item": "minecraft:iron_nugget",
+    "amount": 36
+   }
+  ]
+ },
+ {
+  "output": "minecraft:copper_ingot",
+  "keep": 128,
+  "per_batch": 16,
+  "address": "Ore Mill",
+  "ingredients": [
+   {
+    "item": "minecraft:raw_copper",
+    "amount": 16
+   }
+  ]
+ },
+ {
+  "output": "minecraft:gold_ingot",
+  "keep": 64,
+  "per_batch": 16,
+  "address": "Ore Mill",
+  "ingredients": [
+   {
+    "item": "minecraft:raw_gold",
+    "amount": 16
+   }
+  ]
+ },
+ {
+  "output": "minecraft:gold_nugget",
+  "keep": 64,
+  "per_batch": 6,
+  "address": "Washer",
+  "ingredients": [
+   {
+    "item": "minecraft:red_sand",
+    "amount": 16
+   }
+  ]
+ },
+ {
+  "output": "minecraft:gold_ingot",
+  "keep": 32,
+  "per_batch": 4,
+  "address": "Ingot Press",
+  "ingredients": [
+   {
+    "item": "minecraft:gold_nugget",
+    "amount": 36
+   }
+  ]
+ },
+ {
+  "output": "create:zinc_ingot",
+  "keep": 128,
+  "per_batch": 16,
+  "address": "Ore Mill",
+  "ingredients": [
+   {
+    "item": "create:raw_zinc",
+    "amount": 16
+   }
+  ]
+ },
+ {
+  "output": "create:andesite_alloy",
+  "keep": 64,
+  "per_batch": 16,
+  "address": "Alloy Mixer",
+  "ingredients": [
+   {
+    "item": "minecraft:andesite",
+    "amount": 16
+   },
+   {
+    "item": "minecraft:iron_nugget",
+    "amount": 16
+   }
+  ]
+ },
+ {
+  "output": "create:brass_ingot",
+  "keep": 64,
+  "per_batch": 16,
+  "address": "Brass Mixer",
+  "ingredients": [
+   {
+    "item": "minecraft:copper_ingot",
+    "amount": 8
+   },
+   {
+    "item": "create:zinc_ingot",
+    "amount": 8
+   }
+  ]
+ },
+ {
+  "output": "create:iron_sheet",
+  "keep": 64,
+  "per_batch": 16,
+  "address": "Press",
+  "ingredients": [
+   {
+    "item": "minecraft:iron_ingot",
+    "amount": 16
+   }
+  ]
+ },
+ {
+  "output": "create:golden_sheet",
+  "keep": 32,
+  "per_batch": 8,
+  "address": "Press",
+  "ingredients": [
+   {
+    "item": "minecraft:gold_ingot",
+    "amount": 8
+   }
+  ]
+ },
+ {
+  "output": "create:shaft",
+  "keep": 64,
+  "per_batch": 24,
+  "address": "Saw",
+  "ingredients": [
+   {
+    "item": "create:andesite_alloy",
+    "amount": 4
+   }
+  ]
+ },
+ {
+  "output": "minecraft:birch_planks",
+  "keep": 128,
+  "per_batch": 48,
+  "address": "Saw",
+  "ingredients": [
+   {
+    "item": "minecraft:birch_log",
+    "amount": 8
+   }
+  ]
+ },
+ {
+  "output": "create:cogwheel",
+  "keep": 64,
+  "per_batch": 16,
+  "address": "Cogs",
+  "ingredients": [
+   {
+    "item": "create:shaft",
+    "amount": 16
+   }
+  ]
+ },
+ {
+  "output": "create:large_cogwheel",
+  "keep": 32,
+  "per_batch": 16,
+  "address": "Cogs",
+  "ingredients": [
+   {
+    "item": "create:cogwheel",
+    "amount": 16
+   }
+  ]
+ },
+ {
+  "output": "create:precision_mechanism",
+  "keep": 16,
+  "per_batch": 4,
+  "address": "Precision",
+  "ingredients": [
+   {
+    "item": "create:golden_sheet",
+    "amount": 4
+   }
+  ]
+ },
+ {
+  "output": "minecraft:bread",
+  "keep": 48,
+  "per_batch": 16,
+  "address": "Bakery",
+  "ingredients": [
+   {
+    "item": "minecraft:wheat",
+    "amount": 16
+   }
+  ]
+ },
+ {
+  "output": "minecraft:bone_meal",
+  "keep": 96,
+  "per_batch": 24,
+  "address": "Bone Mill",
+  "ingredients": [
+   {
+    "item": "minecraft:bone",
+    "amount": 8
+   }
+  ]
+ },
+ {
+  "output": "minecraft:diorite",
+  "keep": 16,
+  "per_batch": 2,
+  "address": "Diorite Crafter",
+  "ingredients": [
+   {
+    "item": "minecraft:cobblestone",
+    "amount": 2
+   },
+   {
+    "item": "minecraft:quartz",
+    "amount": 2
+   }
+  ]
+ },
+ {
+  "output": "minecraft:granite",
+  "keep": 32,
+  "per_batch": 16,
+  "address": "Granite Mixer",
+  "ingredients": [
+   {
+    "item": "minecraft:diorite",
+    "amount": 16
+   },
+   {
+    "item": "minecraft:quartz",
+    "amount": 16
+   }
+  ]
+ },
+ {
+  "output": "minecraft:red_sand",
+  "keep": 64,
+  "per_batch": 16,
+  "address": "Red Sand Mill",
+  "ingredients": [
+   {
+    "item": "minecraft:granite",
+    "amount": 16
+   }
+  ]
+ }
+]

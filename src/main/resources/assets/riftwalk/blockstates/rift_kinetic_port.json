@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "riftwalk:block/rift_kinetic_port"
+    },
+    "axis=x": {
+      "model": "riftwalk:block/rift_kinetic_port",
+      "x": 90,
+      "y": 90
+    },
+    "axis=z": {
+      "model": "riftwalk:block/rift_kinetic_port",
+      "x": 90
+    }
+  }
+}

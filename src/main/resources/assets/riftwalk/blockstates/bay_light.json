@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "alarm=false": {
+   "model": "riftwalk:block/bay_light"
+  },
+  "alarm=true": {
+   "model": "riftwalk:block/bay_light_alarm"
+  }
+ }
+}

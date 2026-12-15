@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "formed=false": {
+      "model": "riftwalk:block/rift_courier"
+    },
+    "formed=true": {
+      "model": "riftwalk:block/rift_courier"
+    }
+  }
+}

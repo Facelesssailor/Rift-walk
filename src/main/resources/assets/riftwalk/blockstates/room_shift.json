@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "riftwalk:block/room_shift"
+  },
+  "facing=east": {
+   "model": "riftwalk:block/room_shift",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "riftwalk:block/room_shift",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "riftwalk:block/room_shift",
+   "y": 270
+  }
+ }
+}

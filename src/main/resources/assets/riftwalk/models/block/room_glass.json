@@ -1,0 +1,8 @@
+{
+ "parent": "minecraft:block/cube_all",
+ "textures": {
+  "all": "riftwalk:block/room_glass",
+  "particle": "riftwalk:block/room_glass"
+ },
+ "render_type": "minecraft:translucent"
+}

@@ -1,0 +1,184 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "half": "lower",
+        "north": "true",
+        "lean": "north"
+      },
+      "apply": {
+        "model": "riftwalk:block/rift_obs_glass_lower"
+      }
+    },
+    {
+      "when": {
+        "half": "lower",
+        "north": "true",
+        "lean": "none|east|south|west"
+      },
+      "apply": {
+        "model": "riftwalk:block/rift_obs_glass_wall_lower_north"
+      }
+    },
+    {
+      "when": {
+        "half": "upper",
+        "north": "true",
+        "lean": "north"
+      },
+      "apply": {
+        "model": "riftwalk:block/rift_obs_glass_upper_lean"
+      }
+    },
+    {
+      "when": {
+        "half": "upper",
+        "north": "true",
+        "lean": "none|east|south|west"
+      },
+      "apply": {
+        "model": "riftwalk:block/rift_obs_glass_wall_upper_north"
+      }
+    },
+    {
+      "when": {
+        "half": "lower",
+        "east": "true",
+        "lean": "east"
+      },
+      "apply": {
+        "model": "riftwalk:block/rift_obs_glass_lower",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "half": "lower",
+        "east": "true",
+        "lean": "none|north|south|west"
+      },
+      "apply": {
+        "model": "riftwalk:block/rift_obs_glass_wall_lower_east",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "half": "upper",
+        "east": "true",
+        "lean": "east"
+      },
+      "apply": {
+        "model": "riftwalk:block/rift_obs_glass_upper_lean",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "half": "upper",
+        "east": "true",
+        "lean": "none|north|south|west"
+      },
+      "apply": {
+        "model": "riftwalk:block/rift_obs_glass_wall_upper_east",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "half": "lower",
+        "south": "true",
+        "lean": "south"
+      },
+      "apply": {
+        "model": "riftwalk:block/rift_obs_glass_lower",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "half": "lower",
+        "south": "true",
+        "lean": "none|north|east|west"
+      },
+      "apply": {
+        "model": "riftwalk:block/rift_obs_glass_wall_lower_south",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "half": "upper",
+        "south": "true",
+        "lean": "south"
+      },
+      "apply": {
+        "model": "riftwalk:block/rift_obs_glass_upper_lean",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "half": "upper",
+        "south": "true",
+        "lean": "none|north|east|west"
+      },
+      "apply": {
+        "model": "riftwalk:block/rift_obs_glass_wall_upper_south",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "half": "lower",
+        "west": "true",
+        "lean": "west"
+      },
+      "apply": {
+        "model": "riftwalk:block/rift_obs_glass_lower",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "half": "lower",
+        "west": "true",
+        "lean": "none|north|east|south"
+      },
+      "apply": {
+        "model": "riftwalk:block/rift_obs_glass_wall_lower_west",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "half": "upper",
+        "west": "true",
+        "lean": "west"
+      },
+      "apply": {
+        "model": "riftwalk:block/rift_obs_glass_upper_lean",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "half": "upper",
+        "west": "true",
+        "lean": "none|north|east|south"
+      },
+      "apply": {
+        "model": "riftwalk:block/rift_obs_glass_wall_upper_west",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "roof": "true"
+      },
+      "apply": {
+        "model": "riftwalk:block/rift_obs_glass_roof"
+      }
+    }
+  ]
+}

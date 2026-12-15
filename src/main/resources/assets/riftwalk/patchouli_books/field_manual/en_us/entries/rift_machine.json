@@ -1,0 +1,78 @@
+{
+  "name": "The Rift Machine",
+  "icon": "riftwalk:rift_projector",
+  "category": "riftwalk:machines",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "riftwalk:rift_projector",
+      "text": "A two-deck linear accelerator that tears a stable rift to anywhere you have been, in this dimension or another. You place only its floor and its controller: it builds the rest itself."
+    },
+    {
+      "type": "patchouli:multiblock",
+      "name": "Rift Machine Floor",
+      "multiblock": {
+        "mapping": {
+          "F": "#riftwalk:machine_floor",
+          "0": "riftwalk:rift_projector"
+        },
+        "pattern": [
+          [
+            "_____________",
+            "_____________",
+            "_____________",
+            "_____________",
+            "______0______",
+            "_____________",
+            "_____________",
+            "_____________",
+            "_____________"
+          ],
+          [
+            "FFFFFFFFFFFFF",
+            "FFFFFFFFFFFFF",
+            "FFFFFFFFFFFFF",
+            "FFFFFFFFFFFFF",
+            "FFFFFFFFFFFFF",
+            "FFFFFFFFFFFFF",
+            "FFFFFFFFFFFFF",
+            "FFFFFFFFFFFFF",
+            "FFFFFFFFFFFFF"
+          ]
+        ]
+      },
+      "enable_visualize": true,
+      "text": "Rift Frames 9 wide and 13 long, with the Projector in the middle facing where the rift should open. Any frame can be a port."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "What it builds",
+      "text": "Four Resonance Coils, the control station on the front wall, an upper deck with stairs on both sides, and a gangway out the front to the rift.$(br2)Keep the space above the floor clear, and a lane out the front for the gangway."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Power",
+      "text": "Swap floor frames for $(item)Power Ports$() to feed it FE (or fuel), $(item)Signal Ports$() for redstone, or $(item)Kinetic Ports$() to turn it with Create.$(br2)It cannot open a rift alone: a $(item)Rift Destabilizer$() within 48 blocks must hold its field at full strength first."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Running it",
+      "text": "Pick a destination in its screen, then flip the cover on the console and press the button. Pushed past 500,000 blocks it overloads; lose power with the rift open and it may rupture; let a cascade run out and it tears itself apart, then rebuilds itself a minute later."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Remote Control",
+      "text": "With Create installed the generator has its own $(l)Redstone Link$() channels. Sneak-use $(item)Rift Shards$() on it to tune them, and put a tuned shard in a link's second slot. The first slot's item picks the channel: a $(item)Lever$() opens the rift while on, a $(item)Stone Button$() is the emergency stop, a $(item)Tripwire Hook$() trips the breaker."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Dyes, $(item)Redstone$(), a $(item)Compass$(), a $(item)Comparator$() and more carry its lamps and gauges: hold Shift over a tuned shard for the list.$(br2)With $(l)Create Controlling$() its station gets a raised desk where the Rift Console stood, already wired: status and controls."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Lights & Controls",
+      "text": "With $(l)Create Controlling$() its desk stands on a pedestal: two consoles, its controls (gauges for its power and field, ready, rift open and fault lamps, the guarded rift switch and the stop) and its status board. Their switches follow the machine. With $(l)Create: Lights & Controls$() its breaker is an $(item)Industrial Gear Switch$() on the cabinet and the deck's stop its $(item)Emergency Button$()."
+    }
+  ]
+}

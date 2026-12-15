@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "facing=north,formed=false": {
+      "model": "riftwalk:block/rift_spire"
+    },
+    "facing=north,formed=true": {
+      "model": "riftwalk:block/rift_projector_formed"
+    },
+    "facing=east,formed=false": {
+      "model": "riftwalk:block/rift_spire"
+    },
+    "facing=east,formed=true": {
+      "model": "riftwalk:block/rift_projector_formed"
+    },
+    "facing=south,formed=false": {
+      "model": "riftwalk:block/rift_spire"
+    },
+    "facing=south,formed=true": {
+      "model": "riftwalk:block/rift_projector_formed"
+    },
+    "facing=west,formed=false": {
+      "model": "riftwalk:block/rift_spire"
+    },
+    "facing=west,formed=true": {
+      "model": "riftwalk:block/rift_projector_formed"
+    }
+  }
+}

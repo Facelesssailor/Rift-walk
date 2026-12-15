@@ -1,0 +1,8 @@
+{
+ "parent": "minecraft:block/cube_bottom_top",
+ "textures": {
+  "side": "riftwalk:block/signal_port_on",
+  "top": "riftwalk:block/rift_frame_top",
+  "bottom": "riftwalk:block/rift_frame_top"
+ }
+}
