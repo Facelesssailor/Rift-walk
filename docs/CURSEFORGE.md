@@ -1,3 +1,5 @@
+# Rift Walk - Iron's Spells Addon
+
 An addon for [Iron's Spells 'n Spellbooks](https://www.curseforge.com/minecraft/mc-mods/irons-spells-n-spellbooks) about getting anywhere. Two Ender spells rift you to any coordinates, in any dimension you've visited. A set of big rift machines does the heavy lifting: gates for players and Create trains, a tower that tears the sky open, a loom that stops time, and a control room to run them all.
 
 **The machines need power.** The spells work with Iron's Spells alone, but every machine runs on Forge Energy from any energy mod or on rotation from Create, so install one of those to use them.
