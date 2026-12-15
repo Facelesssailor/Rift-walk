@@ -214,6 +214,7 @@ The scrolls turn up with the rest of the Iron's Spells scrolls and inscribe into
 
 - Minecraft 1.21.1, NeoForge 21.1.x
 - Iron's Spells 'n Spellbooks 3.x and its dependencies
+- For the machines: any mod that generates Forge Energy, or Create. The spells need neither.
 
 ---
 

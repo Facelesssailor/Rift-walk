@@ -13,6 +13,8 @@ Every machine is built the same way: lay a floor of **Rift Frames**, place the m
 
 ## Power
 
+Every machine needs power, and Rift Walk doesn't generate any itself: install a mod that makes Forge Energy, or Create. Only the Rift Generator can run on fuel alone.
+
 - **Forge Energy** from any mod, into the machine's block or a **Rift Power Port** in its floor.
 - **Fuel** in the Generator's slot: Arcane Essence, Ender Pearls, Eyes of Ender, Echo Shards or Nether Stars. Hoppers work through Power Ports.
 - **Create rotation** through a **Rift Kinetic Port** (8 su and 4 FE/t per RPM by default).

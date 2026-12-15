@@ -1,6 +1,10 @@
 ## Do I need Create?
 
-No. Create adds trains through gates, kinetic power, Redstone Link channels and Ponder scenes. Its console mods add levers and gauges. Every machine runs without them from its [[Rift Control Desk|Consoles]].
+Not if you have another power source. The machines need Forge Energy from any energy mod, or rotation from Create. Only the [[Rift Generator]] can also burn fuel such as ender pearls. Create also adds trains through gates, Redstone Link channels and Ponder scenes, and its console mods add levers and gauges; without them every machine is run from its [[Rift Control Desk|Consoles]].
+
+## Do the spells need power?
+
+No. The two spells only need Iron's Spells.
 
 ## Does it work on servers?
 
