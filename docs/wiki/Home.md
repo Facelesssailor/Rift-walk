@@ -28,5 +28,6 @@ Rift Walk is an addon for [Iron's Spells 'n Spellbooks](https://www.curseforge.c
 
 - Minecraft 1.21.1, NeoForge 21.1.x
 - Iron's Spells 'n Spellbooks 3.x and its dependencies
+- For the machines: any mod that generates Forge Energy, or Create. The spells need neither.
 
 Found a bug? [Open an issue](https://github.com/Facelesssailor/Rift-walk/issues) with your Rift Walk version, your mod list and your `latest.log`.
