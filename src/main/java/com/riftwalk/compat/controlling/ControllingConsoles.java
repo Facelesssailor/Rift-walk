@@ -112,7 +112,7 @@ public final class ControllingConsoles {
             String[] var8 = lastFace.names.get(var7.getUUID("Id"));
             var4.add(new PanelPart(var8 != null ? var8[0] : "", var7.getString("Type"), var7.getFloat("X"), var7.getFloat("Y"), var8 != null && var8[1] != null ? var8[1] : "",
                var7.getString("Color"), var7.getString("Text"), var7.contains("TextColor") ? var7.getInt("TextColor") : 0xFFFFFF, var7.contains("Width") ? var7.getFloat("Width") : 0.0F,
-               var7.getInt("Size"), var7.getIntArray("Lines").length, var7.getIntArray("Lines").length > 0 ? var7.getIntArray("Lines")[0] : 0));
+               var7.getInt("Size"), var7.getIntArray("Lines").length, var7.getIntArray("Lines").length > 0 ? var7.getIntArray("Lines")[0] : 0, var7.getBoolean("Inverted")));
          }
          return var4;
       }

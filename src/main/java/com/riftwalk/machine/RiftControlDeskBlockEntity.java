@@ -195,6 +195,12 @@ public class RiftControlDeskBlockEntity extends BlockEntity implements MenuProvi
          } else if (var1 != null && !var4.channel().isEmpty()) {
             LinkHost.Channel var5 = channel(var1, var4.channel());
             var2[var3] = var5 != null ? Math.max(0, Math.min(15, var1.linkOutput(var5))) : 0;
+            // 0.3.7.11 (owner: the breaker's "open and close light will activate if the breaker's off, but it won't
+            // turn on either of them if the breaker is closed"): a lamp marked Inverted (the red CLOSED) is lit while
+            // its channel is quiet. Only Create Controlling's own part did that; the built-in desk lit both together
+            if (var4.inverted() && var5 != null) {
+               var2[var3] = var2[var3] > 0 ? 0 : 15;
+            }
          }
       }
       if (!Arrays.equals(var2, this.values) || this.dirty) {

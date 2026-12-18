@@ -6,15 +6,15 @@ Casting it opens a small window for your destination: X, Y and Z (~ works for re
 
 | Level | Range | Mana |
 |---|---|---|
-| 1 | 2,000 blocks | 60 |
-| 3 | 6,000 blocks | 80 |
-| 5 | 10,000 blocks | 100 |
+| 1 | 1,000 blocks | 90 |
+| 3 | 3,000 blocks | 120 |
+| 5 | 5,000 blocks | 150 |
 
 Range grows with Ender spell power. Cooldown 45 seconds.
 
 ## Grand Rift
 
-Legendary, Ender school, levels 1 to 3.
+Legendary, Eldritch school, levels 1 to 3.
 
 The slow, loud version. You channel it while streams of light gather overhead, glyphs spiral in, a ring of blue fire spreads across the ground and a heartbeat quickens. Then a gold rift about 13 blocks tall tears open with a dragon's roar, ringed with light and floating shards. The ground breaks up under you as a beam lifts you in. Nearby tamed pets that aren't sitting come too and float down beside you. At the far end you're thrown out and come down like a meteor, with debris, shockwaves and falling embers for a few seconds after.
 
@@ -24,7 +24,7 @@ The slow, loud version. You channel it while streams of light gather overhead, g
 | 2 | 15,000 blocks | 175 |
 | 3 | 20,000 blocks | 200 |
 
-Cooldown 2 minutes.
+Range grows with Eldritch spell power. Cooldown 2 minutes.
 
 ## Dimensions, mana and safety
 
@@ -38,4 +38,4 @@ With a claims mod you can rift into unclaimed land, your own claims, your party'
 
 ## Getting the spells
 
-The scrolls turn up with the rest of the Iron's Spells scrolls and inscribe into spellbooks like any other. In creative, they're in the Iron's Spells tab.
+Rift Walk scrolls turn up with the rest of the Iron's Spells scrolls and inscribe into spellbooks like any other. Grand Rift is an Eldritch spell, so it is learned the way Iron's other Eldritch spells are, and is not found as loot. In creative, both are in the Iron's Spells tab.

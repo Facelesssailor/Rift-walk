@@ -6,7 +6,7 @@ import net.minecraft.nbt.CompoundTag;
  * 2.148: one part of a console design in a neutral form: what it is, where it sits on the 16 x 16 face, which of the
  * machine's channels it works, and how it is labelled. The Rift Control Desk's screen is drawn from these.
  */
-public record PanelPart(String id, String type, float x, float y, String channel, String color, String text, int textColor, float width, int size, int lines, int line) {
+public record PanelPart(String id, String type, float x, float y, String channel, String color, String text, int textColor, float width, int size, int lines, int line, boolean inverted) {
    public CompoundTag save() {
       CompoundTag t = new CompoundTag();
       t.putString("Id", this.id);
@@ -21,12 +21,13 @@ public record PanelPart(String id, String type, float x, float y, String channel
       t.putInt("Size", this.size);
       t.putInt("Lines", this.lines);
       t.putInt("Line", this.line);
+      t.putBoolean("Inverted", this.inverted);
       return t;
    }
 
    public static PanelPart load(CompoundTag t) {
       return new PanelPart(t.getString("Id"), t.getString("Type"), t.getFloat("X"), t.getFloat("Y"), t.getString("Channel"), t.getString("Color"), t.getString("Text"),
-         t.getInt("TextColor"), t.getFloat("Width"), t.getInt("Size"), t.getInt("Lines"), t.getInt("Line"));
+         t.getInt("TextColor"), t.getFloat("Width"), t.getInt("Size"), t.getInt("Lines"), t.getInt("Line"), t.getBoolean("Inverted"));
    }
 
    /**

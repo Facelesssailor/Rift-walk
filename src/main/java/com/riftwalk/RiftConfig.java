@@ -153,14 +153,14 @@ public class RiftConfig {
       RANGE_PER_SPELL_POWER = var0.comment(
             new String[]{
                "Blocks of range per point of spell power. Default spell power is 4 at level 1 and 20 at level 5,",
-               "so 500 gives 2,000 blocks at level 1 and 10,000 blocks at level 5 (Ender spell power gear raises it further)."
+               "so 250 gives 1,000 blocks at level 1 and 5,000 blocks at level 5 (Ender spell power gear raises it further). Was 500 before 0.3.7.5."
             }
          )
-         .defineInRange("rangePerSpellPower", 500, 1, 1000000);
+         .defineInRange("rangePerSpellPower", 250, 1, 1000000);
       GRAND_RANGE_PER_SPELL_POWER = var0.comment(
             new String[]{
                "Grand Rift: blocks of range per point of spell power. Default spell power is 10 at level 1 and 20 at level 3,",
-               "so 1000 gives 10,000 blocks at level 1 and 20,000 blocks at level 3."
+               "so 1000 gives 10,000 blocks at level 1 and 20,000 blocks at level 3 (Eldritch spell power raises it; the spell is Eldritch since 0.3.7.5)."
             }
          )
          .defineInRange("grandRangePerSpellPower", 1000, 1, 1000000);

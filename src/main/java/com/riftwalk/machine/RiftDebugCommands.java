@@ -35,6 +35,47 @@ public final class RiftDebugCommands {
                      .then(Commands.literal("off").executes(var0x -> loom(var0x, false)))
                      .then(Commands.literal("reset").executes(var0x -> loom(var0x, true)))
                )
+               .then(Commands.literal("plain").executes(var0x -> {
+                  // 0.3.7.9: any player, standing by a machine: its exterior lights off (or back on)
+                  CommandSourceStack src = var0x.getSource();
+                  net.minecraft.world.level.block.entity.BlockEntity be = ModelBody.nearest(src.getLevel(), net.minecraft.core.BlockPos.containing(src.getPosition()), 24);
+                  if (be == null) {
+                     src.sendFailure(net.minecraft.network.chat.Component.translatable("ui.riftwalk.plain.none"));
+                     return 0;
+                  }
+                  boolean on = PlainExterior.toggle(src.getLevel(), be.getBlockPos());
+                  net.minecraft.network.chat.Component msg = net.minecraft.network.chat.Component.translatable(on ? "ui.riftwalk.plain.on" : "ui.riftwalk.plain.off", be.getBlockState().getBlock().getName());
+                  if (src.getEntity() instanceof ServerPlayer sp) {
+                     TimeBubble.bar(sp, msg);
+                  } else {
+                     src.sendSuccess(() -> msg, false);
+                  }
+                  return 1;
+               }))
+               .then(
+                  Commands.literal("body")
+                     .requires(var0x -> var0x.hasPermission(2))
+                     .then(Commands.literal("fits").then(Commands.argument("pos", net.minecraft.commands.arguments.coordinates.BlockPosArgument.blockPos()).executes(var0x -> {
+                        boolean ok = ModelBody.fits(var0x.getSource().getLevel(), net.minecraft.commands.arguments.coordinates.BlockPosArgument.getBlockPos(var0x, "pos"));
+                        var0x.getSource().sendSuccess(() -> net.minecraft.network.chat.Component.literal(ok ? "BODY fits" : "BODY blocked"), false);
+                        return ok ? 1 : 0;
+                     })))
+                     .then(Commands.literal("dump").executes(var0x -> {
+                        int n = ModelBody.dump(var0x.getSource().getLevel(), net.minecraft.core.BlockPos.containing(var0x.getSource().getPosition()));
+                        var0x.getSource().sendSuccess(() -> net.minecraft.network.chat.Component.literal("BODY dumped " + n), false);
+                        return n;
+                     }))
+                     .executes(var0x -> {
+                        java.util.List<String> lines = ModelBody.report(var0x.getSource().getLevel(), net.minecraft.core.BlockPos.containing(var0x.getSource().getPosition()));
+                        for (String line : lines) {
+                           var0x.getSource().sendSuccess(() -> net.minecraft.network.chat.Component.literal("BODY " + line), false);
+                        }
+                        if (lines.isEmpty()) {
+                           var0x.getSource().sendSuccess(() -> net.minecraft.network.chat.Component.literal("BODY none"), false);
+                        }
+                        return lines.size();
+                     })
+               )
                .then(
                   Commands.literal("sweep")
                      .requires(var0x -> var0x.hasPermission(2) || var0x.getEntity() instanceof ServerPlayer var1 && var1.isCreative())

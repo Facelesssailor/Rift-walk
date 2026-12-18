@@ -132,6 +132,11 @@ public final class CreateHook {
       return present() && RiftGateTracks.trainInLane(var1);
    }
 
+   /** 0.3.7.9: is a player on foot in a corridor lane (train lane or walkway) through this gate? */
+   public static boolean playerInLane(ServerLevel var0, com.riftwalk.machine.RiftGateBlockEntity var1) {
+      return present() && RiftGateTracks.playerInLane(var0.getServer(), var1.gatePos());
+   }
+
    public static boolean trainNear(ServerLevel var0, com.riftwalk.machine.RiftGateBlockEntity var1) {
       return present() && RiftGateTracks.trainNear(var1);
    }

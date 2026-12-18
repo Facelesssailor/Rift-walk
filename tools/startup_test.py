@@ -54,6 +54,34 @@ def nbt(x, y, z, path=''):
 def num(v):
     return float(re.sub(r'[bfdsL]$', '', v)) if v is not None else None
 
+# 0.3.7.4: Create Aeronautics / Sable. With Sable installed, ships (sub-levels) are dropped into running machines; nothing may throw.
+SABLE = 'sable physics' in run('help sable', 1.5)
+def ship(label, x, y, z, size=3, wait=8):
+    if not SABLE: return
+    n = len(s.lines)
+    run(f'execute positioned {x} {y} {z} run sable spawn platform {size} minecraft:stone', 1.5)
+    time.sleep(wait)
+    out = ''.join(s.lines[n:])
+    alive = 'TPS' in run('neoforge tps', 1.5)
+    bad = [l.strip()[:200] for l in out.splitlines() if re.search(r'Exception|ERROR', l)]
+    check(f'aeronautics: a ship {label} throws nothing and the server keeps ticking', alive and not bad, bad[:3])
+    run('sable remove @e', 1.5)
+
+# 0.3.7.9: a machine's body blocks (ModelBody): stood, turned the way the machine is, and a gate's way through open
+def body_check(name, at, model):
+    run(f'execute positioned {at[0]} {at[1]} {at[2]} run riftwalk body dump', 1.5)
+    o = run(f'execute positioned {at[0]} {at[1]} {at[2]} run riftwalk body', 3.0)
+    ms = [m for m in re.finditer(model + r'(?:_addon)?(?:_on)? pose=(\d+) cells=(\d+) body=(\d+) solid=(\d+) own=0:(\d+),90:(\d+),180:(\d+),270:(\d+)', o)]
+    check(f'body: {name} stands its body blocks', bool(ms) and int(ms[0].group(3)) >= 20, o[-200:])
+    if not ms: return
+    m = ms[0]; pose = int(m.group(1)); own = {p: int(m.group(5 + i)) for i, p in enumerate((0, 90, 180, 270))}
+    check(f'body: every body block of {name} can be touched', m.group(3) == m.group(4), (m.group(3), m.group(4)))
+    check(f'body: {name}\'s body is turned the way the machine is (a gate is the same front and back: its long side is what tells)', own[pose] >= 0.97 * max(own.values()) or model == 'chrono_loom', (pose, own))
+    if 'gate' in model:
+        blocked = [(d, h) for d in range(-3, 4) for h in (2, 3, 4) if 'passed' in run(f'execute if block {at[0]} {at[1] + h} {at[2] + d} riftwalk:rift_body', 0.45)
+                   or 'passed' in run(f'execute if block {at[0] + d} {at[1] + h} {at[2]} riftwalk:rift_body', 0.45)]
+        check(f'body: the way through {name} is left open', not blocked, blocked)
+
 Y = -60
 MACH = {'destabilizer': (0, 'rift_destabilizer'), 'generator': (40, 'rift_projector'), 'spire': (90, 'rift_spire')}
 run('forceload add -32 -32 120 32'); run('gamerule doDaylightCycle false')
@@ -148,7 +176,9 @@ if CC_IN:
         mx = MACH[k][0]
         toward = (mx - p[0]) * fx + (0 - p[2]) * fz
         feet = (p[0] - fx, p[1] - 1, p[2] - fz)
-        stand = passable(feet) and passable((feet[0], feet[1] + 1, feet[2])) and (k == 'destabilizer' or not passable((feet[0], feet[1] - 1, feet[2])))
+        # 0.3.7.10: a machine's body is solid where it is drawn, so a cell by a desk may hold part of a rail or the desk's
+        # edge; what matters is that a player fits there (riftwalk body fits: a 0.6 x 1.8 box touching nothing)
+        stand = 'BODY fits' in run(f'riftwalk body fits {feet[0]} {feet[1]} {feet[2]}', 0.5) and (k == 'destabilizer' or not passable((feet[0], feet[1] - 1, feet[2])))
         if toward < 0 or not stand:
             near = [run(f'data get block {q[0]} {q[1]} {q[2]}', 0.2)[-60:] for q in (feet, (feet[0], feet[1] + 1, feet[2]))]
             blk = [[b for b in ('minecraft:air', 'riftwalk:rift_light', 'riftwalk:rift_structure', 'riftwalk:rift_pedestal', 'create_controlling:control_panel', 'minecraft:light')
@@ -277,6 +307,7 @@ time.sleep(12)     # a bay enrols itself within ten seconds of being placed by c
 check('courier: both bays form into launch tubes on a 7 x 7 platform', '1b' in tube(a, 'Formed') and '1b' in tube(b, 'Formed'), (tube(a, 'Formed'), tube(b, 'Formed')))
 body = run(f'execute if block {a[0]} {Y + 9} {a[2]} riftwalk:rift_structure')
 check('courier: the tube\'s body stands (barrel cell 9 up)', 'passed' in body, body[-50:])
+body_check('courier bay A', a, 'courier_tube')
 cc = consoles()
 cd = cc.get('courier_dispatch', []); ct = cc.get('courier_traffic', [])
 check('courier: each bay stood DISPATCH and TRAFFIC consoles on its desk', len(cd) == 2 and len(ct) == 2, (cd, ct))
@@ -484,6 +515,7 @@ g4 = run(f'execute if block {ga[0] + 3} {Y + 4} {ga[2]} riftwalk:rift_gate_thres
 g5 = run(f'execute if block {ga[0]} {Y} {ga[2] + 1} minecraft:air')                      # the way through is open either side of the plane
 check('gate: it stands its ring and buttresses and fills the opening with threshold cells, the way through left open',
       all('passed' in g for g in (g1, g2, g3, g4, g5)), [g[-30:] for g in (g1, g2, g3, g4, g5)])
+body_check('gate A', ga, 'rift_gate'); body_check('gate B', gb, 'rift_gate')
 d1 = run(f'execute if block {ga[0] - 7} {Y} {ga[2] + 3} riftwalk:rift_structure')        # A (south): the desk at the -along end of the front row
 d2 = run(f'execute if block {gb[0] - 3} {Y} {gb[2] - 7} riftwalk:rift_structure')        # B (west): the same cell, turned
 check('gate: the desk stands at the left end of the front row, for either facing', 'passed' in d1 and 'passed' in d2, (d1[-30:], d2[-30:]))
@@ -622,6 +654,11 @@ time.sleep(7.0); lm = gst(ga, 'State'); om = gst(ga, 'Open'); om = num(om) if om
 la = gwait(ga, ('OPEN',), 16); lb = gwait(gb, ('OPEN',), 4)
 check('gate: opening takes its whole clip (still opening after seven seconds, part-way through it)', 'OPENING' in lm and om is not None and 0 < om < 240, (lm, om))
 check('gate: both gates open', '"OPEN"' == la and '"OPEN"' == lb, (la, lb))
+ship('dropped into an open Rift Gate', ga[0], ga[1] + 9, ga[2]); ship('dropped onto the far gate', gb[0], gb[1] + 16, gb[2], 5)
+check('aeronautics: the gates are still open after the ships', (not SABLE) or '"OPEN"' == gst(ga, 'State'), gst(ga, 'State'))
+# 0.3.7.4: tick time with a pair of gates open
+time.sleep(6)
+_t = run('neoforge tps', 1.5); print('TICK TIME (two gates open):', ' | '.join(l.strip()[-90:] for l in _t.splitlines() if 'tick' in l.lower() or 'TPS' in l)[:600])
 # an item and a mob thrown at A's front face come out of B's front face (2.172). (The pig is stopped where it lands, so it cannot walk back through)
 run(f'summon minecraft:item {ga[0] + 0.5} {Y + 0.6} {ga[2] + 1.7} {{Item:{{id:"minecraft:amethyst_shard",count:1}},Motion:[0.0d,0.1d,-0.4d],PickupDelay:32767}}', 0.3)
 run(f'summon minecraft:pig {ga[0] + 0.5} {Y} {ga[2] + 1.6} {{Motion:[0.0d,0.25d,-0.6d],Tags:["gatetest"],attributes:[{{id:"minecraft:generic.movement_speed",base:0.0d}}]}}', 0.3)
@@ -824,6 +861,7 @@ s6 = run(f'execute if block {gl[0]} {Y + 12} {gl[2]} riftwalk:rift_gate_threshol
 s7 = run(f'execute if block {gl[0] - 13} {Y} {gl[2] + 6} riftwalk:rift_structure')        # the desk at the front-left corner
 check('supersized gate: its ring, buttresses, a 13 x 13 opening and its desk stand where they should',
       all('passed' in g for g in (s1, s2, s3, s4, s6, s7)) and 'passed' not in s5, [g[-24:] for g in (s1, s2, s3, s4, s5, s6, s7)])
+body_check('the supersized gate', gl, 'rift_gate_large')
 for q in (gl, gs, gl2):
     run(f'data merge block {q[0]} {q[1]} {q[2]} {{Energy:1900000}}', 0.4)
     gpress(q, 'power_on')
@@ -972,6 +1010,7 @@ run(f'setblock {lx} {Y - 1} {lz + 6} riftwalk:rift_power_port'); time.sleep(3)
 g1 = run(f'execute if block {lx + 5} {Y + 22} {lz + 5} riftwalk:rift_structure'); g2 = run(f'execute if block {lx} {Y + 10} {lz} riftwalk:rift_structure')
 g4 = run(f'execute if block {lx} {Y} {lz - 5} riftwalk:rift_structure[kind=solid]')
 check('loom: forms on a 13 x 13 platform and stands its pylons, spindle and desk', '1b' in (nbt(lx, Y, lz, 'Formed') or '') and 'passed' in g1 and 'passed' in g2 and 'passed' in g4, (nbt(lx, Y, lz, 'Formed'), g1[-40:], g2[-40:], g4[-40:]))
+body_check('the loom', (lx, Y, lz), 'chrono_loom')
 # 2.158: a cell left from an older shape of the Loom (the 11 x 11 one had its columns at 4) is taken away; its own body stays
 run(f'setblock {lx + 4} {Y + 3} {lz + 4} riftwalk:rift_structure'); time.sleep(7)
 old = run(f'execute if block {lx + 4} {Y + 3} {lz + 4} minecraft:air'); own = run(f'execute if block {lx + 5} {Y + 3} {lz + 5} riftwalk:rift_structure')
@@ -996,6 +1035,10 @@ time.sleep(4)
 p1 = run(f'data get entity @e[type=minecraft:zombie,x={lx + 6},y={Y},z={lz + 6},distance=..6,limit=1] Pos'); time.sleep(4)
 p2 = run(f'data get entity @e[type=minecraft:zombie,x={lx + 6},y={Y},z={lz + 6},distance=..6,limit=1] Pos')
 check('loom: a zombie in the field does not move', 'Pos' in p1 or '[' in p1 and p1.split('data:')[-1] == p2.split('data:')[-1], p2[-70:])
+ship('dropped into a stopped Chrono Loom field', lx + 10, Y + 12, lz); ship('dropped onto the Chrono Loom', lx, Y + 34, lz, 5)
+# 0.3.7.4: tick time with a time field engaged
+time.sleep(6)
+_t = run('neoforge tps', 1.5); print('TICK TIME (loom field engaged):', ' | '.join(l.strip()[-90:] for l in _t.splitlines() if 'tick' in l.lower() or 'TPS' in l)[:600])
 run(f'data merge block {lx} {Y} {lz} {{Strain:0.84f}}'); time.sleep(6)
 st = nbt(lx, Y, lz, 'State')
 check('loom: relieves itself and rests with the safety on', st is not None and 'REST' in st, st)
@@ -1249,6 +1292,128 @@ print('switches the mod moved:', len(moved)); [print('   ', m) for m in moved[:1
 # 0.3.7.1 (release roadmap: a tick-time reading with every machine built): the server's mean tick time
 tps = run('neoforge tps', 1.5)
 print('TICK TIME:', ' | '.join(l.strip()[-90:] for l in tps.splitlines() if 'tick' in l.lower() or 'TPS' in l)[:600])
+errs = [l.strip()[:200] for l in s.lines if re.search(r'riftwalk', l, re.I) and re.search(r'ERROR|Exception', l)]
+if SABLE:
+    ship('dropped onto the Rift Spire', MACH['spire'][0], Y + 90, 0, 5, 12)
+    ship('dropped onto the Rift Generator', MACH['generator'][0], Y + 30, 0, 5)
+    _n = len(s.lines)
+    for _b in ('rift_spire', 'rift_gate', 'chrono_loom', 'control_room_core', 'rift_projector', 'rift_destabilizer', 'courier_bay', 'ward_pylon'):
+        run(f'execute positioned 0 {Y + 40} 60 run sable spawn block riftwalk:{_b}', 1.0)
+    time.sleep(10)
+    _bad = [l.strip()[:200] for l in ''.join(s.lines[_n:]).splitlines() if re.search(r'Exception|ERROR', l)]
+    check('aeronautics: every machine block as a loose ship block throws nothing', 'TPS' in run('neoforge tps', 1.5) and not _bad, _bad[:3])
+    run('sable remove @e', 1.5)
+    _n = len(s.lines); _x = MACH['destabilizer'][0]
+    run(f'sable assemble area {_x - 3} {Y - 1} -3 {_x + 3} {Y + 14} 3', 2.0); time.sleep(12)
+    _out = ''.join(s.lines[_n:]); _bad = [l.strip()[:200] for l in _out.splitlines() if re.search(r'Exception|ERROR', l)]
+    print('AERO assemble said:', [l.split(']: ', 1)[-1][:160] for l in _out.splitlines()[:4]])
+    check('aeronautics: a built Destabilizer assembled into a ship throws nothing', 'TPS' in run('neoforge tps', 1.5) and not _bad, _bad[:3])
+    print('AERO destabilizer block after assembly:', run(f'data get block {_x} {Y} 0 Formed', 1.0).split(']: ', 1)[-1][:160])
+
+# 0.3.7.6: guardrails. A pig (step height 0.6, like a player) is shoved along a walkway plate at its rail; the rail
+# must stop it. The same shove with no rail must carry it onto the next plate, or the test proves nothing.
+def _shove(z, rail):
+    bx, by = 300, Y + 10
+    run(f'forceload add {bx - 2} {z - 2} {bx + 8} {z + 2}', 0.5)
+    run(f'fill {bx - 1} {by - 1} {z - 1} {bx + 8} {by - 1} {z + 1} minecraft:stone', 0.3)
+    for dx in range(0, 7):   # the rail is on the SECOND plate's far edge: the pig must not start inside it
+        st = 'kind=floor' + (',rail_east=true' if (rail and dx == 1) else '')
+        run(f'setblock {bx + dx} {by} {z} riftwalk:rift_structure[{st}]', 0.2)
+    run(f'summon minecraft:pig {bx + 0.5} {by + 1.01} {z + 0.5} {{Tags:["rwrail{z}"],Silent:1b,Motion:[0.9d,0.0d,0.0d],attributes:[{{id:"minecraft:generic.movement_speed",base:0.0d}}]}}', 0.3)
+    time.sleep(2.5)
+    o = run(f'data get entity @e[tag=rwrail{z},limit=1] Pos[0]', 1.0)
+    m = re.search(r'(-?[0-9.]+)d', o.split(']: ', 1)[-1])
+    run(f'kill @e[tag=rwrail{z}]', 0.3)
+    return (float(m.group(1)) - bx) if m else None
+_free = _shove(300, False); _held = _shove(306, True)
+check('rails: the shove carries a pig onto the next plate when there is no rail', _free is not None and _free > 2.5, _free)
+check('rails: a walkway plate rail stops the same shove', _held is not None and _held < 2.0, _held)
+
+# 0.3.7.7: the Spire's catwalk rails stand where they are drawn. A pig is shoved outward from the column in eight
+# directions on each catwalk; it must stop against the rail the model draws (read from the same table the mod uses),
+# within a third of a block: not short of it (an invisible wall) and not past it (a rail you walk through).
+import json as _json, math
+_tab = _json.load(open('/home/claude/pkg/RiftWalk/src/main/resources/riftwalk_shapes/rift_spire.json'))['south']
+def _rail_dist(top, ang):
+    cells = {(c[0], c[2]): c[5] for c in _tab if c[3] == 'rail' and c[1] == top}
+    r = 2.0
+    while r < 8.0:
+        x, z = 0.5 + r * math.cos(ang), 0.5 + r * math.sin(ang)
+        cx, cz = math.floor(x), math.floor(z)
+        for b in cells.get((cx, cz), []):
+            if b[0] / 16 <= x - cx <= b[3] / 16 and b[2] / 16 <= z - cz <= b[5] / 16: return r
+        r += 1 / 64
+    return None
+_sx = MACH['spire'][0]; _worst = []; _n = 0
+for _top in (19, 31, 43):
+    for _k in range(8):
+        _a = _k * math.pi / 4 + (0.0 if _top != 43 else 0.0)
+        if _top == 43 and _k == 2: continue          # south on the top catwalk is the way out to the lift pad
+        if _top == 19 and _k == 6: continue          # north on the lowest catwalk: the caged ladder comes up there
+        if _top == 43 and _k == 6: continue          # north on the top catwalk: the ladder's stiles stand up through the deck there
+        _want = _rail_dist(_top, _a)
+        if _want is None: continue
+        _r0 = _want - 2.2
+        _px, _pz = _sx + 0.5 + _r0 * math.cos(_a), 0.5 + _r0 * math.sin(_a)
+        run(f'summon minecraft:pig {_px:.3f} {Y + _top + 0.15} {_pz:.3f} {{Tags:["rwsp"],Silent:1b,Motion:[{0.9 * math.cos(_a):.3f}d,0.0d,{0.9 * math.sin(_a):.3f}d],attributes:[{{id:"minecraft:generic.movement_speed",base:0.0d}}]}}', 0.3)
+        time.sleep(2.2)
+        _o = run('data get entity @e[tag=rwsp,limit=1] Pos', 1.0).split(']: ', 1)[-1]
+        _m = re.findall(r'(-?[0-9.]+)d', _o)
+        run('kill @e[tag=rwsp]', 0.3)
+        if len(_m) == 3:
+            _got = math.hypot(float(_m[0]) - (_sx + 0.5), float(_m[2]) - 0.5); _fell = float(_m[1]) < Y + _top - 0.5
+            _gap = _want - _got            # a pig is 0.9 wide: flush against a rail its centre is 0.45 to 0.64 short of it
+            _n += 1
+            if _fell or not (0.25 <= _gap <= 0.95): _worst.append((_top, _k * 45, round(_want, 2), round(_got, 2), 'fell' if _fell else round(_gap, 2)))
+        else:
+            _worst.append((_top, _k * 45, 'no pig', _o[:40]))
+print('SPIRE RAILS', _n, 'shoves;', 'off:', _worst)
+# 0.3.7.8: structure cells count as solid for the weather (they are dynamicShape, which vanilla would otherwise treat as
+# open air): the rain heightmap over the Spire's operating room must be up on the machine, not down on its floor.
+run(f'execute positioned {_sx + 1} 0 1 positioned over motion_blocking run summon minecraft:marker ~ ~ ~ {{Tags:["rwhm"]}}', 0.5)
+_hm = re.findall(r'(-?[0-9.]+)d', run('data get entity @e[tag=rwhm,limit=1] Pos[1]', 1.0).split(']: ', 1)[-1])
+run('kill @e[tag=rwhm]', 0.3)
+check('spire: rain does not fall through the machine (the weather heightmap sits on top of the column)', bool(_hm) and float(_hm[0]) > Y + 40, _hm)
+
+# 0.3.7.9 (owner: "You need to refine collision. I'm just walking through beams and things"): every formed machine
+# stands body blocks in the cells its model is drawn in. For each: the body is there; it is turned the way the machine
+# is (the turn in use is the one whose cells the machine's own floors and core fill most); and every one of its blocks
+# has a shape to touch.
+def _body_cells(model, pose):
+    out = []; on = False
+    for line in open(f'/home/claude/pkg/RiftWalk/src/main/resources/riftwalk_shapes/{model}_body.txt'):
+        if line.startswith('#'): on = int(line[1:]) == pose
+        elif on:
+            a = line.split(); out.append((int(a[0]), int(a[1]), int(a[2]), [tuple(int(ch) for ch in b) for b in a[3:]]))
+    return out
+for _k, _model in (('generator', 'rift_generator'), ('spire', 'rift_spire'), ('destabilizer', 'rift_destabilizer')):
+    _mx = MACH[_k][0]
+    run(f'execute positioned {_mx} {Y} 0 run riftwalk body dump', 1.5)
+    _o = run(f'execute positioned {_mx} {Y} 0 run riftwalk body', 2.0)
+    _m = re.search(_model + r'(?:_addon)?(?:_on)? pose=(\d+) cells=(\d+) body=(\d+) solid=(\d+) own=0:(\d+),90:(\d+),180:(\d+),270:(\d+)', _o)
+    check(f'body: the {_k} stands its body blocks', bool(_m) and int(_m.group(3)) >= 20, _o[-200:])
+    if not _m: continue
+    _pose = int(_m.group(1)); _own = {p: int(_m.group(5 + i)) for i, p in enumerate((0, 90, 180, 270))}
+    check(f'body: every body block of the {_k} can be touched (its shape is found where it stands)', _m.group(3) == _m.group(4), (_m.group(3), _m.group(4)))
+    check(f'body: the {_k}\'s body is turned the way the machine is', _own[_pose] == max(_own.values()), (_pose, _own))
+    _cells = _body_cells(_model, _pose); _set = {c[:3] for c in _cells}; _held = []; _tried = 0
+    _sample = []
+    for (cx, cy, cz, bx) in _cells[::max(1, len(_cells) // 40)]:
+        if len(_sample) >= 5: break
+        if 'passed' in run(f'execute if block {_mx + cx} {Y + cy} {cz} riftwalk:rift_body', 0.45): _sample.append((_mx + cx, Y + cy, cz))
+    globals().setdefault('_BODY_SAMPLE', {})[_k] = _sample
+
+check('spire: on all three catwalks a pig shoved outward stops against the rail that is drawn', _n >= 18 and not _worst, _worst[:6])
+
+# 0.3.7.9: a machine broken at its controller (not unformed by its platform) takes its body blocks with it: nothing
+# unseen is left standing where the machine was
+if globals().get('_BODY_SAMPLE', {}).get('destabilizer'):
+    _dx0 = MACH['destabilizer'][0]
+    run(f'setblock {_dx0} {Y} 0 minecraft:air', 4.0)
+    _left = [q for q in _BODY_SAMPLE['destabilizer'] if 'passed' in run(f'execute if block {q[0]} {q[1]} {q[2]} riftwalk:rift_body', 0.45)]
+    check('body: breaking a machine\'s controller takes its body blocks away', not _left, (_left, _BODY_SAMPLE['destabilizer']))
+
+time.sleep(1)
 errs = [l.strip()[:200] for l in s.lines if re.search(r'riftwalk', l, re.I) and re.search(r'ERROR|Exception', l)]
 check('no Rift Walk errors in the log', not errs, errs[:3])
 s.cmd('stop'); time.sleep(10)

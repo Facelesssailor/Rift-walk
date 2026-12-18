@@ -26,6 +26,7 @@ import net.neoforged.neoforge.network.PacketDistributor;
  *   guarded switch  first click lifts the red guard, second throws the switch; right-click shuts the guard
  *   button          click to press
  *   knob            click its right half to turn up, its left half to turn down (shift: five steps), or scroll
+ *   lever, slider   press where the handle should go, or drag it; or scroll
  *   lamps, meters   read the machine
  * The machine's display lines are shown in the strip at the top.
  */
@@ -44,6 +45,93 @@ public class RiftControlDeskScreen extends AbstractContainerScreen<RiftControlDe
       super(var1, var2, var3);
       this.imageWidth = 16 * U + 2 * FACE_X;
       this.imageHeight = FACE_Y + 16 * U + 8;
+   }
+
+   // ---- 0.3.7.9 (owner: "a feature in the original GUI ... when there isn't an add-on, to switch control panels
+   // that are adjacent to it"): a tab for every desk standing in the same run as this one. A click on a tab opens
+   // that desk's screen in place of this one, so a bank of desks is worked without stepping from one to the next.
+   private static final int TAB_H = 14;
+   private List<net.minecraft.core.BlockPos> tabs = List.of();
+   private long tabsAt = Long.MIN_VALUE;
+
+   /** The desks in this one's run (touching, at most eight), left to right as the operator sees them. This desk is among them. */
+   private List<net.minecraft.core.BlockPos> tabs() {
+      if (this.minecraft == null || this.minecraft.level == null) {
+         return List.of();
+      }
+      long now = this.minecraft.level.getGameTime();
+      if (now - this.tabsAt < 10L && now >= this.tabsAt) {
+         return this.tabs;
+      }
+      this.tabsAt = now;
+      net.minecraft.core.BlockPos start = this.menu.getPos();
+      java.util.ArrayList<net.minecraft.core.BlockPos> found = new java.util.ArrayList<>();
+      java.util.ArrayDeque<net.minecraft.core.BlockPos> open = new java.util.ArrayDeque<>();
+      open.add(start);
+      found.add(start);
+      while (!open.isEmpty() && found.size() < 8) {
+         net.minecraft.core.BlockPos at = open.poll();
+         for (net.minecraft.core.Direction d : net.minecraft.core.Direction.values()) {
+            net.minecraft.core.BlockPos n = at.relative(d);
+            if (found.size() < 8 && !found.contains(n) && n.distManhattan(start) <= 8 && this.minecraft.level.getBlockEntity(n) instanceof RiftControlDeskBlockEntity) {
+               found.add(n);
+               open.add(n);
+            }
+         }
+      }
+      net.minecraft.world.level.block.state.BlockState st = this.minecraft.level.getBlockState(start);
+      net.minecraft.core.Direction look = st.hasProperty(com.riftwalk.machine.RiftControlDeskBlock.FACING) ? st.getValue(com.riftwalk.machine.RiftControlDeskBlock.FACING)
+         : net.minecraft.core.Direction.NORTH;
+      net.minecraft.core.Direction right = look.getClockWise();
+      found.sort(java.util.Comparator.<net.minecraft.core.BlockPos>comparingInt(q -> (q.getX() - start.getX()) * right.getStepX() + (q.getZ() - start.getZ()) * right.getStepZ())
+         .thenComparingInt(q -> -q.getY()));
+      this.tabs = found;
+      return found;
+   }
+
+   private String tabName(net.minecraft.core.BlockPos q) {
+      String t = this.minecraft.level.getBlockEntity(q) instanceof RiftControlDeskBlockEntity d ? d.title() : "";
+      if (t.isEmpty()) {
+         t = "Desk";
+      }
+      return this.font.width(t) > 70 ? this.font.plainSubstrByWidth(t, 64) + "\u2026" : t;
+   }
+
+   /** Which tab the pointer is on (an index into tabs()), or -1. Tabs sit in a row on top of the casing. */
+   private int tabAt(double mx, double my) {
+      List<net.minecraft.core.BlockPos> all = this.tabs();
+      if (all.size() < 2 || my < this.topPos - TAB_H || my >= this.topPos) {
+         return -1;
+      }
+      int x = this.leftPos + 2;
+      for (int i = 0; i < all.size(); i++) {
+         int w = this.font.width(this.tabName(all.get(i))) + 10;
+         if (mx >= x && mx < x + w) {
+            return i;
+         }
+         x += w + 2;
+      }
+      return -1;
+   }
+
+   private void drawTabs(GuiGraphics g, int mx, int my) {
+      List<net.minecraft.core.BlockPos> all = this.tabs();
+      if (all.size() < 2) {
+         return;
+      }
+      int x = this.leftPos + 2, y = this.topPos - TAB_H, over = this.tabAt(mx, my);
+      for (int i = 0; i < all.size(); i++) {
+         String name = this.tabName(all.get(i));
+         int w = this.font.width(name) + 10;
+         boolean here = all.get(i).equals(this.menu.getPos());
+         g.fill(x, y + (here ? 0 : 2), x + w, y + TAB_H + (here ? 2 : 0), 0xFF15181D);
+         g.fill(x + 1, y + (here ? 1 : 3), x + w - 1, y + TAB_H + (here ? 2 : 0), here ? 0xFF3A404A : (i == over ? 0xFF2F343C : 0xFF1E2228));
+         if (here) {
+            g.fill(x + 1, y + 1, x + w - 1, y + 3, 0xFFF0C060);       // gold along the top of the tab that is open
+         }
+         g.drawString(this.font, name, x + 5, y + (here ? 4 : 5), here ? 0xF0C060 : (i == over ? 0xE8E8E8 : 0x9AA2AE), false);
+         x += w + 2;
+      }
    }
 
    private RiftControlDeskBlockEntity desk() {
@@ -76,6 +164,7 @@ public class RiftControlDeskScreen extends AbstractContainerScreen<RiftControlDe
    @Override
    protected void renderBg(GuiGraphics g, float pt, int mx, int my) {
       int x0 = this.leftPos, y0 = this.topPos;
+      this.drawTabs(g, mx, my);
       // the casing: dark iron with a lighter rim, the display strip, the face plate
       g.fill(x0, y0, x0 + this.imageWidth, y0 + this.imageHeight, 0xFF15181D);
       g.fill(x0 + 1, y0 + 1, x0 + this.imageWidth - 1, y0 + this.imageHeight - 1, 0xFF3A404A);
@@ -107,7 +196,7 @@ public class RiftControlDeskScreen extends AbstractContainerScreen<RiftControlDe
       for (int i = 0; i < parts.size(); i++) {
          PanelPart p = parts.get(i);
          int x = fx + this.px(p.x()), y = fy + this.px(p.y()), w = this.px(p.w()), h = this.px(p.h());
-         int v = desk.value(i);
+         int v = i == this.dragPart && this.dragTarget >= 0 ? this.dragTarget : desk.value(i);
          boolean hover = p.isInput() && mx >= x && mx < x + w && my >= y && my < y + h;
          String[] shown = desk.lines();
          switch (p.kind()) {
@@ -123,10 +212,16 @@ public class RiftControlDeskScreen extends AbstractContainerScreen<RiftControlDe
             case "lamp" -> {
                int c = colour(p.color());
                g.fill(x + 2, y + 2, x + w - 2, y + h - 2, 0xFF0A0B0E);
-               g.fill(x + 4, y + 4, x + w - 4, y + h - 4, v > 0 ? dim(c, 1.0F) : dim(c, 0.18F));
+               // 0.3.7.11 (owner: "Make it more obvious that things are on or off"): an unlit lamp is nearly black with
+               // a grey rim; a lit one is full colour with a white rim and a glow out past its bezel
+               g.fill(x + 4, y + 4, x + w - 4, y + h - 4, v > 0 ? dim(c, 1.0F) : dim(c, 0.1F));
                if (v > 0) {
                   g.fill(x + 6, y + 6, x + w / 2, y + h / 2, 0xFFFFFFFF);
-                  g.fill(x + 1, y + 1, x + w - 1, y + h - 1, (0x30 << 24) | c);
+                  g.fill(x - 2, y - 2, x + w + 2, y + h + 2, (0x38 << 24) | c);
+                  g.fill(x + 1, y + 1, x + w - 1, y + h - 1, (0x50 << 24) | c);
+                  g.renderOutline(x + 3, y + 3, w - 6, h - 6, 0xFFFFFFFF);
+               } else {
+                  g.renderOutline(x + 3, y + 3, w - 6, h - 6, 0xFF3A404A);
                }
             }
             case "toggle_switch", "covered_switch" -> {
@@ -138,6 +233,16 @@ public class RiftControlDeskScreen extends AbstractContainerScreen<RiftControlDe
                g.fill(x + 6, ky, x + w - 6, ky + 12, on ? dim(c, 1.0F) : 0xFF707884);
                g.fill(x + 6, ky, x + w - 6, ky + 2, on ? 0xFFFFFFFF : 0xFFA8B0BC);
                g.fill(x + w - 5, y + 5, x + w - 3, y + 8, on ? 0xFF40FF60 : 0xFF143018);     // the "on" pip beside the slot
+               // 0.3.7.11: the handle says which way it is thrown, and an on switch has a green edge all round its slot
+               {
+                  String word = on ? "ON" : "OFF";
+                  g.pose().pushPose();
+                  g.pose().translate(x + w / 2.0F, ky + 3.5F, 0.0F);
+                  g.pose().scale(0.6F, 0.6F, 1.0F);
+                  g.drawString(this.font, word, -this.font.width(word) / 2, 0, on ? 0xFF101010 : 0xFF202428, false);
+                  g.pose().popPose();
+                  g.renderOutline(x + 3, y + 2, w - 6, h - 4, on ? 0xFF40FF60 : 0xFF3A404A);
+               }
                if (p.type().equals("covered_switch") && !this.guardOpen.contains(p.id())) {
                   g.fill(x + 2, y + 1, x + w - 2, y + h - 1, 0xC8B01818);
                   g.fill(x + 2, y + 1, x + w - 2, y + 3, 0xFFFF5040);
@@ -203,6 +308,8 @@ public class RiftControlDeskScreen extends AbstractContainerScreen<RiftControlDe
                g.fill(x + 6, y + 6, x + w - 6, y + h - 6, v > 0 ? dim(c, 1.0F) : dim(c, hover ? 0.5F : 0.3F));
                if (v > 0) {
                   g.fill(x + 6, y + 6, x + w - 6, y + 8, 0xFFFFFFFF);
+                  g.fill(x, y, x + w, y + h, (0x30 << 24) | c);
+                  g.renderOutline(x + 3, y + 3, w - 6, h - 6, 0xFFFFFFFF);
                }
             }
             case "bar_meter_v" -> {
@@ -271,6 +378,98 @@ public class RiftControlDeskScreen extends AbstractContainerScreen<RiftControlDe
       }
    }
 
+   // 0.3.7.11 (owner: "he can't drag the throttle. And for the vertical one, you have to click left or right for it to
+   // go up or down"): a lever or slider is set by where it is pressed and follows the mouse while the button is held
+   private int dragPart = -1, dragTarget = -1;
+   private long dragSentAt;
+
+   /** A lever or slider (drawn as a slot with a handle), not a round knob. */
+   private static boolean slides(PanelPart p) {
+      return p.kind().equals("knob") && !p.type().equals("knob");
+   }
+
+   /** The positions a part's machine has: a click or drag lands on the nearest. */
+   private static int snap(PanelPart p, int v) {
+      int[] at = p.id().equals("field") ? new int[]{0, 4, 8, 11, 15} : (p.id().equals("throttle") || p.id().equals("drive") || p.id().equals("mode") ? new int[]{0, 8, 15} : null);
+      if (at == null) {
+         return v;
+      }
+      int best = at[0];
+      for (int a : at) {
+         if (Math.abs(a - v) < Math.abs(best - v)) {
+            best = a;
+         }
+      }
+      return best;
+   }
+
+   /** The value (0 to 15) a slot's handle has under the mouse. */
+   private int slideValue(PanelPart p, double mx, double my) {
+      int x = this.leftPos + FACE_X + this.px(p.x()), y = this.topPos + FACE_Y + this.px(p.y()), w = this.px(p.w()), h = this.px(p.h());
+      double f = p.type().equals("slider_h") ? (mx - (x + 8)) / Math.max(1, w - 16) : ((y + h - 8) - my) / Math.max(1, h - 16);
+      return snap(p, Mth.clamp((int)Math.round(f * 15.0), 0, 15));
+   }
+
+   /** Ask the machine for the dragged position. A notched machine moves one position a message, so it is asked again until it is there. */
+   private void dragSend(RiftControlDeskBlockEntity desk) {
+      if (this.dragPart < 0 || this.dragPart >= desk.parts().size() || this.dragTarget < 0) {
+         return;
+      }
+      long now = this.minecraft.level.getGameTime();
+      if (snap(desk.parts().get(this.dragPart), desk.value(this.dragPart)) != this.dragTarget && now - this.dragSentAt >= 3L) {
+         this.dragSentAt = now;
+         PacketDistributor.sendToServer(new DeskActionPayload(this.menu.getPos(), this.dragPart, this.dragTarget));
+      }
+   }
+
+   @Override
+   public boolean mouseDragged(double mx, double my, int button, double dx, double dy) {
+      RiftControlDeskBlockEntity desk = this.desk();
+      if (button == 0 && this.dragPart >= 0 && desk != null && this.dragPart < desk.parts().size()) {
+         this.dragTarget = this.slideValue(desk.parts().get(this.dragPart), mx, my);
+         this.dragSend(desk);
+         return true;
+      }
+      return super.mouseDragged(mx, my, button, dx, dy);
+   }
+
+   @Override
+   public boolean mouseReleased(double mx, double my, int button) {
+      if (button == 0 && this.dragPart >= 0) {
+         this.dragPart = -1;        // the last position asked for is still sent until the machine is there (containerTick)
+         return true;
+      }
+      return super.mouseReleased(mx, my, button);
+   }
+
+   private int settlePart = -1, settleTarget = -1, settleTries;
+
+   @Override
+   protected void containerTick() {
+      super.containerTick();
+      RiftControlDeskBlockEntity desk = this.desk();
+      if (desk == null) {
+         return;
+      }
+      if (this.dragPart >= 0) {
+         this.settlePart = this.dragPart;
+         this.settleTarget = this.dragTarget;
+         this.settleTries = 12;
+         this.dragSend(desk);
+      } else if (this.settlePart >= 0 && this.settleTries-- > 0 && this.settlePart < desk.parts().size()) {
+         // a few more asks after letting go, so a three-position lever dragged end to end gets there; a machine that
+         // refuses (no power, interlock) is left alone after that
+         int keepPart = this.dragPart, keepTarget = this.dragTarget;
+         this.dragPart = this.settlePart;
+         this.dragTarget = this.settleTarget;
+         this.dragSend(desk);
+         this.dragPart = keepPart;
+         this.dragTarget = keepTarget;
+      } else {
+         this.settlePart = -1;
+      }
+   }
+
    private int hit(RiftControlDeskBlockEntity desk, double mx, double my) {
       int fx = this.leftPos + FACE_X, fy = this.topPos + FACE_Y;
       List<PanelPart> parts = desk.parts();
@@ -293,6 +492,15 @@ public class RiftControlDeskScreen extends AbstractContainerScreen<RiftControlDe
 
    @Override
    public boolean mouseClicked(double mx, double my, int button) {
+      int tab = button == 0 ? this.tabAt(mx, my) : -1;
+      if (tab >= 0) {
+         net.minecraft.core.BlockPos to = this.tabs().get(tab);
+         if (!to.equals(this.menu.getPos())) {
+            this.click(1.0F);
+            PacketDistributor.sendToServer(new DeskActionPayload(to, DeskActionPayload.OPEN, 0));
+         }
+         return true;
+      }
       RiftControlDeskBlockEntity desk = this.desk();
       int i = desk == null ? -1 : this.hit(desk, mx, my);
       if (i < 0) {
@@ -315,9 +523,16 @@ public class RiftControlDeskScreen extends AbstractContainerScreen<RiftControlDe
             }
          }
          case "knob" -> {
+            if (slides(p)) {
+               this.dragPart = i;
+               this.dragTarget = this.slideValue(p, mx, my);
+               this.dragSentAt = 0L;
+               this.click(1.0F);
+               this.dragSend(desk);
+               return true;
+            }
             int x = this.leftPos + FACE_X + this.px(p.x());
-            int y = this.topPos + FACE_Y + this.px(p.y());
-            boolean up = p.type().equals("analog_lever") || p.type().equals("slider_v") ? my < y + this.px(p.h()) / 2.0 : mx >= x + this.px(p.w()) / 2.0;
+            boolean up = mx >= x + this.px(p.w()) / 2.0;
             int step = (Screen.hasShiftDown() ? 5 : 1) * (up ? 1 : -1);
             PacketDistributor.sendToServer(new DeskActionPayload(this.menu.getPos(), i, Mth.clamp(desk.value(i) + step, 0, 15)));
          }

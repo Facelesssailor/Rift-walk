@@ -339,6 +339,8 @@ public class RiftSpireBlockEntity extends BlockEntity implements LinkHost {
    public void onLoad() {
       super.onLoad();
       if (this.level != null) {
+         RailShapes.register(this.level, this.worldPosition, this.getFacing());
+         ModelBody.track(this, this::bodySpec);
          ((Set)LOADED.computeIfAbsent(this.level, var0 -> Collections.synchronizedSet(new HashSet()))).add(this.worldPosition.immutable());
       }
    }
@@ -346,6 +348,7 @@ public class RiftSpireBlockEntity extends BlockEntity implements LinkHost {
    public void setRemoved() {
       super.setRemoved();
       if (this.level != null) {
+         RailShapes.unregister(this.level, this.worldPosition, this.getFacing());
          Set var1 = (Set)LOADED.get(this.level);
          if (var1 != null) {
             var1.remove(this.worldPosition);
@@ -704,7 +707,31 @@ public class RiftSpireBlockEntity extends BlockEntity implements LinkHost {
       return var1;
    }
 
+   // 0.3.7.7: the catwalks' plates and rails are the cells the model's own plates and top rails pass through
+   // (RailShapes, written by tools/gen_rail_shapes.py), each with the shape of what is drawn there. The stair-stepped
+   // ring below (legacyCatwalkParts) is only the fallback for a missing table.
    private static Map<BlockPos, BlockState> catwalkParts(Direction var0) {
+      java.util.List<RailShapes.Cell> cells = RailShapes.spire(var0);
+      if (cells.isEmpty()) {
+         return legacyCatwalkParts(var0);
+      }
+
+      LinkedHashMap<BlockPos, BlockState> out = new LinkedHashMap<>();
+      BlockState plate = (BlockState)((RiftStructureBlock)ModBlocks.RIFT_STRUCTURE.get()).defaultBlockState().setValue(RiftStructureBlock.KIND, Kind.FLOOR);
+      BlockState rail = (BlockState)plate.setValue(RiftStructureBlock.KIND, Kind.RAIL);
+      java.util.Set<BlockPos> ladders = ladderCells(var0).keySet();
+
+      for (RailShapes.Cell c : cells) {
+         BlockPos p = new BlockPos(c.dx(), c.dy(), c.dz());
+         if (!inColumn(c.dx(), c.dy(), c.dz()) && !ladders.contains(p)) {
+            out.put(p, c.rail() ? rail : plate);
+         }
+      }
+
+      return out;
+   }
+
+   private static Map<BlockPos, BlockState> legacyCatwalkParts(Direction var0) {
       LinkedHashMap var1 = new LinkedHashMap();
       BlockState var2 = (BlockState)((RiftStructureBlock)ModBlocks.RIFT_STRUCTURE.get()).defaultBlockState().setValue(RiftStructureBlock.KIND, Kind.FLOOR);
       BlockState var3 = (BlockState)var2.setValue(RiftStructureBlock.KIND, Kind.RAIL);
@@ -1049,8 +1076,14 @@ public class RiftSpireBlockEntity extends BlockEntity implements LinkHost {
       }
    }
 
+   /** 0.3.7.9: where the Spire's model stands, for the blocks that make all of it solid (null: not formed). */
+   public ModelBody.Spec bodySpec() {
+      return this.isFormed() ? new ModelBody.Spec(this.worldPosition, ModelBody.variant("rift_spire"), Math.round(-this.getFacing().toYRot())) : null;
+   }
+
    public static void serverTick(Level var0, BlockPos var1, BlockState var2, RiftSpireBlockEntity var3) {
       if (var0 instanceof ServerLevel var4) {
+         ModelBody.ensure(var3, var3.bodySpec(), null);
          if (var0.getGameTime() % 20L == (var1.asLong() & 15L)) {
             var3.checkRing(var4);
          }

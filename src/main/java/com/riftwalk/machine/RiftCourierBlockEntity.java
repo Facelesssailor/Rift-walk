@@ -269,7 +269,13 @@ public class RiftCourierBlockEntity extends BaseContainerBlockEntity implements 
       super.onLoad();
       if (this.level != null) {
          CourierTube.track(this.level, this.worldPosition, true);
+         ModelBody.track(this, this::bodySpec);
       }
+   }
+
+   /** 0.3.7.9: where the launch tube's model stands, for the blocks that make it solid (null: not formed). */
+   public ModelBody.Spec bodySpec() {
+      return this.tube.formed() ? new ModelBody.Spec(this.worldPosition, "courier_tube", Math.round(-this.tube.deskSide().toYRot())) : null;
    }
 
    public void setRemoved() {
@@ -650,6 +656,7 @@ public class RiftCourierBlockEntity extends BaseContainerBlockEntity implements 
 
    public static void serverTick(Level var0, BlockPos var1, BlockState var2, RiftCourierBlockEntity var3) {
       ServerLevel var4 = (ServerLevel)var0;
+      ModelBody.ensure(var3, var3.bodySpec(), null);
       long var5 = var4.getGameTime();
       if (var3.forceSend) {
          var3.forceSend = false;

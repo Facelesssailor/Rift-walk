@@ -286,11 +286,14 @@ public class RiftDestabilizerRenderer implements BlockEntityRenderer<RiftDestabi
                coreEffects(
                   var3.last().pose(), var19, var59, vec(var8.lens()), var60, var8.tips(), var8.ring(), Math.max(0.55F * var58, var56), var12, var10, var18
                );
+               // 0.3.7.9: the beam stops under a roof built over the machine (it used to go straight through)
+               LightClip.frame(var1.getLevel(), var9, var13, 0.0);
+               float beamTop = LightClip.up(var60, (float)var60.y + (var22 - (float)var60.y) * var55, 900);
                DestabRadiance.draw(
-                  var19, var3.last().pose(), var59, var9, var60, (float)var60.y + (var22 - (float)var60.y) * var55, var55, var23 && var55 > 0.999F, var58, var10
+                  var19, var3.last().pose(), var59, var9, var60, beamTop, var55, var23 && var55 > 0.999F, var58, var10
                );
                if (var55 > 0.01F) {
-                  float var39 = (float)var60.y + (var22 - (float)var60.y) * var55;
+                  float var39 = beamTop;
                   // 2.113: through the last fifteen seconds of an overload the beam gutters
                   float var322 = var1.getOverloadTicks() > 0 && var1.getOverloadTicks() <= 300 ? 0.3F + 0.7F * Fx.hash((long)(var10 / 2.0F), 5) : 1.0F;
                   beam(var3.last().pose(), var19, var59, var60, var39, var23 && var55 > 0.999F, Math.max(0.4F, var55) * Math.max(0.5F, var11) * var322, var10);
@@ -332,6 +335,8 @@ public class RiftDestabilizerRenderer implements BlockEntityRenderer<RiftDestabi
                   flare(var3.last().pose(), var19, var311, var310, 1.6F, new float[]{0.45F, 0.85F, 1.0F}, 0.8F * var316);
                }
             }
+            LightClip.frame(var1.getLevel(), var9, var13, 0.0);
+            com.riftwalk.machine.PlainExterior.frame(var1.getLevel(), var9);
             TowerLights.draw(var19, var3.last().pose(), var17.yRot(-var13 * (float) (Math.PI / 180.0)), TowerLights.take(var3.last().pose()), var10, var9.asLong());
             // 2.109: overload arcs and draw-in, and the frozen detonation, whether or not the machine is still charged
             if (var1.getOverloadTicks() > 0 || var1.getRuptureAt() > 0L && var10 - (float)var1.getRuptureAt() < 700.0F) {

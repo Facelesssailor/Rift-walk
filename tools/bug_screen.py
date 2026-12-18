@@ -116,7 +116,7 @@ report(3, 'JSON resources parse; models and textures exist', f3)
 # 4 ---------------------------------------------------------------- blocks: state, loot, name
 blocks = re.findall(r'BLOCKS\.register(?:Block|SimpleBlock)?\(\s*"([a-z0-9_]+)"', java.get('registry/ModBlocks.java', ''))
 f4 = []
-NO_DROP = {'rift_structure', 'rift_ladder', 'rift_light', 'rift_destabilizer_part', 'rift_pedestal', 'rift_gate_threshold', 'rift_gate_threshold_rail', 'bay_light', 'room_wall', 'room_wall_trim', 'room_pillar', 'room_floor', 'room_ceiling', 'room_screen', 'room_light', 'room_beacon', 'room_camera', 'room_shift', 'room_step', 'room_rail', 'room_glass'}       # 3.6: the room's own blocks, built and taken down by the room
+NO_DROP = {'rift_structure', 'rift_body', 'rift_ladder', 'rift_light', 'rift_destabilizer_part', 'rift_pedestal', 'rift_gate_threshold', 'rift_gate_threshold_rail', 'bay_light', 'room_wall', 'room_wall_trim', 'room_pillar', 'room_floor', 'room_ceiling', 'room_screen', 'room_light', 'room_beacon', 'room_camera', 'room_shift', 'room_step', 'room_rail', 'room_glass'}       # 3.6: the room's own blocks, built and taken down by the room
 for b in blocks:
     if not os.path.exists(A + '/blockstates/%s.json' % b):
         f4.append('no blockstate: ' + b)

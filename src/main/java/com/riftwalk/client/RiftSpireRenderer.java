@@ -237,6 +237,8 @@ public class RiftSpireRenderer implements BlockEntityRenderer<RiftSpireBlockEnti
             Matrix4f var32 = var3.last().pose();
             if (var29.built() >= 1.0F) {
                float[][] marks = TowerLights.take(var32);
+               LightClip.frame(var1.getLevel(), var8, 0.0F, 0.0);
+               com.riftwalk.machine.PlainExterior.frame(var1.getLevel(), var8);
                TowerLights.draw(var31, var32, var30, marks, var9, var8.asLong());
                if (var28 < 3) {
                   StartupFx.spireSky(var31, var32, var30, var1.riftHeight(), var1.openAmount(var2), var9);

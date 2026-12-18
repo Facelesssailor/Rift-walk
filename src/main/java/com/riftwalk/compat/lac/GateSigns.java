@@ -29,6 +29,19 @@ public final class GateSigns {
    private GateSigns() {
    }
 
+   /** Does the gate's model fill a good part of this cell (a third or more)? Trim that only crosses a corner of it does not count. */
+   private static boolean drawn(ServerLevel level, BlockPos at) {
+      net.minecraft.world.phys.shapes.VoxelShape v = com.riftwalk.machine.ModelBody.peek(level, at);
+      if (v == null) {
+         return false;
+      }
+      double vol = 0.0;
+      for (net.minecraft.world.phys.AABB b : v.toAabbs()) {
+         vol += b.getXsize() * b.getYsize() * b.getZsize();
+      }
+      return vol >= 0.34;
+   }
+
    /** Where the boards go: the lowest cell over the opening, front (+1) and back (-1), with the ring solid behind it. */
    public static List<BlockPos> boardCells(ServerLevel level, BlockPos gate, Direction facing, GateShape shape) {
       List<BlockPos> out = new ArrayList<>();
@@ -40,10 +53,14 @@ public final class GateSigns {
                BlockPos behind = gate.offset(GateShape.turn(0, y, side * (k - 1), facing));
                BlockPos at = gate.offset(GateShape.turn(0, y, side * k, facing));
                BlockState here = level.getBlockState(at);
-               if (here.is(ModBlocks.RIFT_STRUCTURE.get())) {
+               // 0.3.7.10 (owner: the sign "is halfway embedded in the supersized gate"): a cell the gate's model is drawn in
+               // counts as the gate, whether or not a structure block stands there, so the board goes on the drawn face
+               boolean drawnHere = drawn(level, at);
+               if (here.is(ModBlocks.RIFT_STRUCTURE.get()) || drawnHere) {
                   continue;
                }
-               if (level.getBlockState(behind).is(ModBlocks.RIFT_STRUCTURE.get()) && (here.canBeReplaced() || LightsControls.is(here, LIT_BOARD))) {
+               if ((level.getBlockState(behind).is(ModBlocks.RIFT_STRUCTURE.get()) || drawn(level, behind))
+                  && (here.canBeReplaced() || LightsControls.is(here, LIT_BOARD))) {
                   out.add(at);
                   break search;
                }

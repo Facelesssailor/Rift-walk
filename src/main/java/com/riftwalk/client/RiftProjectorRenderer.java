@@ -409,6 +409,8 @@ public class RiftProjectorRenderer implements BlockEntityRenderer<RiftProjectorB
                }
             }
 
+            LightClip.frame(var1.getLevel(), var8, var13, 0.0);
+            com.riftwalk.machine.PlainExterior.frame(var1.getLevel(), var8);
             headEffects(var7, var42, var41, var40, var54, var23, var9, var14, var10, var11, var66, var29 > 0.0F || var25, var17, var1.isBreakerOpen() || var60);
             var3.popPose();
          }
@@ -496,7 +498,9 @@ public class RiftProjectorRenderer implements BlockEntityRenderer<RiftProjectorB
 
          Vec3 var54 = new Vec3(var49[0], var49[1], var49[2]);
          Vec3 var29 = new Vec3(var49[3], var49[4], var49[5]);
-         Vec3 var57 = var54.add(var29.scale(7.5));
+         // 0.3.7.9: the cone ends at the first block it meets (a wall round the machine, or its own gantry)
+         float floodReach = com.riftwalk.machine.PlainExterior.on() ? 0.0F : LightClip.reach(var54, var29.normalize(), 7.5F, var40);
+         Vec3 var57 = var54.add(var29.normalize().scale(floodReach));
          Vec3 var59 = var29.cross(var20);
          var59 = var59.lengthSqr() < 1.0E-4 ? var19 : var59.normalize();
          Vec3 var32 = var29.cross(var59).normalize();
@@ -504,13 +508,17 @@ public class RiftProjectorRenderer implements BlockEntityRenderer<RiftProjectorB
          for (int var33 = 0; var33 < 3; var33++) {
             double var34 = var33 * Math.PI / 3.0;
             Vec3 var36 = var59.scale(Math.cos(var34)).add(var32.scale(Math.sin(var34)));
-            quadFan(var1, var2, var54, var57, var36, 0.08F, 1.5F, 0.9F, 0.95F, 1.0F, var38 * var51);
+            if (floodReach > 0.6F) {
+               quadFan(var1, var2, var54, var57, var36, 0.08F, 0.08F + 1.42F * floodReach / 7.5F, 0.9F, 0.95F, 1.0F, var38 * var51);
+            }
          }
 
-         disc(var1, var2, var54, var59, var32, 0.0F, 0.28F, 1.0F, 1.0F, 0.95F, 0.6F * var51, 0.0F);
+         if (!com.riftwalk.machine.PlainExterior.on()) {
+            disc(var1, var2, var54, var59, var32, 0.0F, Math.min(0.28F, 0.08F + LightClip.room(var54, 1.0F, 200 + var40)), 1.0F, 1.0F, 0.95F, 0.6F * var51, 0.0F);
+         }
       }
 
-      if (var6 != State.IDLE) {
+      if (var6 != State.IDLE && !com.riftwalk.machine.PlainExterior.on()) {
          float var44 = var11 ? 0.5F : 0.22F;
 
          for (int var47 = 0; var47 < var0.beacons.length; var47++) {
@@ -520,7 +528,7 @@ public class RiftProjectorRenderer implements BlockEntityRenderer<RiftProjectorB
             for (int var52 = 0; var52 < 2; var52++) {
                float var55 = var9 * var44 + var47 * 1.1F + var52 * (float) Math.PI;
                Vec3 var56 = new Vec3(Mth.cos(var55), 0.0, Mth.sin(var55));
-               Vec3 var58 = var50.add(var56.scale(2.6));
+               Vec3 var58 = var50.add(var56.scale(LightClip.reach(var50, var56, 2.6F, -1)));
                Vec3 var61 = var56.cross(var20).normalize();
                float var62 = var11 ? 1.0F : 1.0F;
                float var63 = var11 ? 0.2F : 0.6F;

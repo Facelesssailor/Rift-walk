@@ -659,6 +659,29 @@ public final class RiftGateTracks {
       return inLane.contains(gate.gatePos());
    }
 
+   /** 0.3.7.9 (owner: "gates close when trains and people are in lane"): is a player on foot in a train lane or a walkway through this gate? */
+   static boolean playerInLane(MinecraftServer server, GlobalPos gate) {
+      ServerLevel corridor = server.getLevel(CORRIDOR);
+      if (corridor == null) {
+         return false;
+      }
+      for (ServerPlayer p : corridor.players()) {
+         if (p.isSpectator() || !p.isAlive()) {
+            continue;
+         }
+         int lane = laneOf(p.blockPosition());
+         GateLines.Line line = GateLines.get(server).byLane(lane);
+         if (line != null && (line.a().equals(gate) || line.b().equals(gate))) {
+            return true;
+         }
+         WalkLanes.Lane walk = line == null ? WalkLanes.get(server).byLane(lane) : null;
+         if (walk != null && (walk.a().equals(gate) || walk.b().equals(gate))) {
+            return true;
+         }
+      }
+      return false;
+   }
+
    static boolean hasLine(ServerLevel level, RiftGateBlockEntity gate) {
       return GateLines.get(level.getServer()).touches(gate.gatePos());
    }

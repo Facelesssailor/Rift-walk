@@ -11,6 +11,8 @@ Every machine is built the same way: lay a floor of **Rift Frames**, place the m
 | [[Ward]] | none | 3 to 16 pylons plus a console |
 | [[Control Rooms]] | none | Place the core; the room builds around it |
 
+A built machine is solid wherever it is drawn: legs, columns, frames, decks and coil banks. Railings, desks and glass are solid too. The way through a gate and ladders stay open. Parts that move are solid where they rest. A block placed in a cell the machine only partly fills takes that cell, so you can wall a machine in. `/riftwalk plain`, run beside a machine, switches its outside lights off or back on.
+
 ## Power
 
 Every machine needs power, and Rift Walk doesn't generate any itself: install a mod that makes Forge Energy, or Create. Only the Rift Generator can run on fuel alone.

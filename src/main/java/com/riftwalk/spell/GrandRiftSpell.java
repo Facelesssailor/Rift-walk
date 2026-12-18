@@ -33,7 +33,7 @@ public class GrandRiftSpell extends AbstractSpell {
    private final ResourceLocation spellId = RiftWalkMod.id("grand_rift");
    private final DefaultConfig defaultConfig = new DefaultConfig()
       .setMinRarity(SpellRarity.LEGENDARY)
-      .setSchoolResource(SchoolRegistry.ENDER_RESOURCE)
+      .setSchoolResource(SchoolRegistry.ELDRITCH_RESOURCE)
       .setMaxLevel(3)
       .setCooldownSeconds(120.0)
       .build();

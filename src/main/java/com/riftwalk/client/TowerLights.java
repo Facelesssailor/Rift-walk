@@ -71,6 +71,10 @@ public final class TowerLights {
       float red = ph < 0.35F ? Mth.sin((float)Math.PI * ph / 0.35F) : 0.0F;
       float sp = ((t + off * 1.3F) % 40.0F);
       float white = sp < 1.5F ? 1.0F : (sp < 4.0F ? 1.0F - (sp - 1.5F) / 2.5F : 0.0F);
+      if (com.riftwalk.machine.PlainExterior.on()) {
+         return;       // 0.3.7.9: a machine set plain shows no obstruction lights
+      }
+      int slot = 300;
       for (float[] l : lights) {
          Vec3 p = new Vec3(l[0], l[1], l[2]);
          float d = (float)cam.distanceTo(p);
@@ -78,14 +82,16 @@ public final class TowerLights {
          if (l[3] > 1.5F) {
             continue;   // kind 2: a charge point for StartupFx, not an obstruction light
          }
+         // 0.3.7.9: a halo is no wider than the room the lamp has (a wall built beside it stops the glow there)
+         float room = Math.max(0.3F, LightClip.room(p, 3.0F, slot++));
          if (l[3] < 0.5F) {
             if (red > 0.01F) {
-               Fx.flare(g, m, cam, p, 1.8F * grow, RED, 0.35F * red);
-               Fx.flare(g, m, cam, p, 0.4F * grow, RED_HOT, red);
+               Fx.flare(g, m, cam, p, Math.min(1.8F * grow, room), RED, 0.35F * red);
+               Fx.flare(g, m, cam, p, Math.min(0.4F * grow, room), RED_HOT, red);
             }
          } else if (white > 0.01F) {
-            Fx.flare(g, m, cam, p, 3.0F * grow, WHITE, 0.3F * white);
-            Fx.flare(g, m, cam, p, 0.55F * grow, WHITE, white);
+            Fx.flare(g, m, cam, p, Math.min(3.0F * grow, room), WHITE, 0.3F * white);
+            Fx.flare(g, m, cam, p, Math.min(0.55F * grow, room), WHITE, white);
          }
       }
    }

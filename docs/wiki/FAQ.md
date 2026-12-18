@@ -29,3 +29,11 @@ Stand near it and run `/riftwalk room update`. It keeps its links and anything y
 ## Something broke.
 
 [Open an issue](https://github.com/Facelesssailor/Rift-walk/issues) with your Rift Walk version, your mod list and your `latest.log`.
+
+## Can I hide a machine inside a build?
+
+Yes. Machines are solid where they are drawn, to an eighth of a block, and a block placed in a cell the machine only partly fills takes that cell, so walls and panels can go right up against it. Floodlight cones, beacon sweeps and the Destabilizer's beam stop at the first block they meet. To switch a machine's outside lights off altogether, stand by it and run `/riftwalk plain`. The same command switches them back on. Any player can use it, and everyone sees the result.
+
+## Why won't my gate seal?
+
+A gate refuses SEAL, POWER off and FIELD down while a train or a person is in the rift corridor between the two gates. Wait for them to come out. The emergency stop still closes it.
