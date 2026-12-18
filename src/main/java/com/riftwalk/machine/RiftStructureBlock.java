@@ -34,10 +34,10 @@ public class RiftStructureBlock extends Block {
    private static final VoxelShape R_S = Block.box(0.0, 8.0, 15.0, 16.0, 24.0, 16.0);
    private static final VoxelShape R_W = Block.box(0.0, 8.0, 0.0, 1.0, 24.0, 16.0);
    private static final VoxelShape R_E = Block.box(15.0, 8.0, 0.0, 16.0, 24.0, 16.0);
-   private static final VoxelShape U_N = Block.box(0.0, 0.0, 0.0, 16.0, 24.0, 1.0);
-   private static final VoxelShape U_S = Block.box(0.0, 0.0, 15.0, 16.0, 24.0, 16.0);
-   private static final VoxelShape U_W = Block.box(0.0, 0.0, 0.0, 1.0, 24.0, 16.0);
-   private static final VoxelShape U_E = Block.box(15.0, 0.0, 0.0, 16.0, 24.0, 16.0);
+   private static final VoxelShape U_N = Block.box(0.0, 0.0, 0.0, 16.0, 17.0, 2.0);
+   private static final VoxelShape U_S = Block.box(0.0, 0.0, 14.0, 16.0, 17.0, 16.0);
+   private static final VoxelShape U_W = Block.box(0.0, 0.0, 0.0, 2.0, 17.0, 16.0);
+   private static final VoxelShape U_E = Block.box(14.0, 0.0, 0.0, 16.0, 17.0, 16.0);
    private static final VoxelShape STEP_BASE = Block.box(0.0, 0.0, 0.0, 16.0, 8.0, 16.0);
    private static final VoxelShape STEP_N = Block.box(0.0, 8.0, 0.0, 16.0, 16.0, 8.0);
    private static final VoxelShape STEP_S = Block.box(0.0, 8.0, 8.0, 16.0, 16.0, 16.0);
@@ -82,26 +82,30 @@ public class RiftStructureBlock extends Block {
    }
 
    protected VoxelShape getShape(BlockState var1, BlockGetter var2, BlockPos var3, CollisionContext var4) {
+      VoxelShape[] custom = RailShapes.at(var2, var3);
+      if (custom != null) {
+         return custom[0];
+      }
+
+      // 0.3.7.9 (the hitbox pass on desks): a desk, panel, lever post or board is the shape the machine's model draws
+      // in its cell, where a model answers for it; the plain boxes below are what is left when none does
+      RiftStructureBlock.Kind kind0 = var1.getValue(KIND);
+      if (kind0 == RiftStructureBlock.Kind.SOLID) {
+         VoxelShape drawn = ModelBody.solid(var2, var3);       // 0.3.7.10: a full block is what is drawn in it
+         if (drawn != null) {
+            return drawn;
+         }
+      }
+      if (kind0 == RiftStructureBlock.Kind.DESK || kind0 == RiftStructureBlock.Kind.PANEL || kind0 == RiftStructureBlock.Kind.LEVER || kind0 == RiftStructureBlock.Kind.BOARD) {
+         VoxelShape drawn = ModelBody.peek(var2, var3);
+         if (drawn != null) {
+            return drawn;
+         }
+      }
+
       switch ((RiftStructureBlock.Kind)var1.getValue(KIND)) {
          case DECK:
-            VoxelShape var8 = DECK_SLAB;
-            if ((Boolean)var1.getValue(RAIL_N)) {
-               var8 = Shapes.or(var8, U_N);
-            }
-
-            if ((Boolean)var1.getValue(RAIL_S)) {
-               var8 = Shapes.or(var8, U_S);
-            }
-
-            if ((Boolean)var1.getValue(RAIL_W)) {
-               var8 = Shapes.or(var8, U_W);
-            }
-
-            if ((Boolean)var1.getValue(RAIL_E)) {
-               var8 = Shapes.or(var8, U_E);
-            }
-
-            return var8;
+            return Shapes.or(DECK_SLAB, tallRails(var1, 8.0, 25.0));
          case DESK:
             return Shapes.or(DESK_BODY, panel(var1, 16.0));
          case PANEL:
@@ -156,6 +160,34 @@ public class RiftStructureBlock extends Block {
                return var5;
             }
       }
+   }
+
+   // 0.3.7.6 / 0.3.7.7: one rule for every guardrail, the one vanilla fences follow. The OUTLINE (getShape) is as tall as
+   // the rail that is drawn, about a block, and two pixels thick; the COLLISION goes a block and a half above the
+   // surface, so it cannot be jumped. Before, the outline was a sheet a block and a half tall and one pixel thick, and a
+   // walkway plate's own rail stopped half a block up. Cells a machine has registered with RailShapes (the Spire's
+   // catwalks) take both shapes from its model instead.
+   private static VoxelShape tallRails(BlockState s, double y0, double y1) {
+      VoxelShape v = Shapes.empty();
+      if (s.getValue(RAIL_N)) v = Shapes.or(v, Block.box(0.0, y0, 0.0, 16.0, y1, 2.0));
+      if (s.getValue(RAIL_S)) v = Shapes.or(v, Block.box(0.0, y0, 14.0, 16.0, y1, 16.0));
+      if (s.getValue(RAIL_W)) v = Shapes.or(v, Block.box(0.0, y0, 0.0, 2.0, y1, 16.0));
+      if (s.getValue(RAIL_E)) v = Shapes.or(v, Block.box(14.0, y0, 0.0, 16.0, y1, 16.0));
+      return v;
+   }
+
+   @Override
+   protected VoxelShape getCollisionShape(BlockState s, BlockGetter g, BlockPos p, CollisionContext c) {
+      VoxelShape[] custom = RailShapes.at(g, p);
+      if (custom != null) {
+         return custom[1];
+      }
+      return switch (s.getValue(KIND)) {
+         case FLOOR -> Shapes.or(PLATE, tallRails(s, 8.0, 32.0));
+         case DECK -> Shapes.or(DECK_SLAB, tallRails(s, 0.0, 32.0));
+         case RAIL -> tallRails(s, 0.0, 24.0);
+         default -> this.getShape(s, g, p, c);
+      };
    }
 
    protected void onRemove(BlockState var1, Level var2, BlockPos var3, BlockState var4, boolean var5) {

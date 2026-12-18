@@ -37,8 +37,8 @@ public class RiftWalkSpell extends AbstractSpell {
       .build();
 
    public RiftWalkSpell() {
-      this.baseManaCost = 60;
-      this.manaCostPerLevel = 10;
+      this.baseManaCost = 90;
+      this.manaCostPerLevel = 15;
       this.baseSpellPower = 4;
       this.spellPowerPerLevel = 4;
       this.castTime = 0;

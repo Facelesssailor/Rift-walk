@@ -1,4 +1,4 @@
-Rift Walk is an addon for [Iron's Spells 'n Spellbooks](https://www.curseforge.com/minecraft/mc-mods/irons-spells-n-spellbooks) about long-distance travel. Two Ender spells rift you up to 20,000 blocks away, into any dimension you've visited. A set of machines goes further: a generator that holds a rift open, a tower that tears the sky, gates for players and Create trains, a loom that stops time, a parcel launcher, a ward, and a control room to run all of them.
+Rift Walk is an addon for [Iron's Spells 'n Spellbooks](https://www.curseforge.com/minecraft/mc-mods/irons-spells-n-spellbooks) about long-distance travel. Two spells rift you up to 20,000 blocks away, into any dimension you've visited. A set of machines goes further: a generator that holds a rift open, a tower that tears the sky, gates for players and Create trains, a loom that stops time, a parcel launcher, a ward, and a control room to run all of them.
 
 ## Start here
 

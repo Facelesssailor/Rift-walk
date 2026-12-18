@@ -107,7 +107,9 @@ public class ModBlocks {
    public static final DeferredBlock<RiftGaugeBlock> RIFT_GAUGE = BLOCKS.register(
       "rift_gauge", () -> new RiftGaugeBlock(machine().pushReaction(PushReaction.BLOCK).noOcclusion().lightLevel(var0 -> 4))
    );
-   public static final DeferredBlock<RiftStructureBlock> RIFT_STRUCTURE = BLOCKS.register("rift_structure", () -> new RiftStructureBlock(ghost()));
+   public static final DeferredBlock<RiftStructureBlock> RIFT_STRUCTURE = BLOCKS.register("rift_structure", () -> new RiftStructureBlock(ghost().dynamicShape().forceSolidOn()));
+   public static final DeferredBlock<com.riftwalk.machine.RiftBodyBlock> RIFT_BODY = BLOCKS.register("rift_body",
+      () -> new com.riftwalk.machine.RiftBodyBlock(ghost().replaceable().dynamicShape().forceSolidOn()));
    public static final DeferredBlock<RiftLadderBlock> RIFT_LADDER = BLOCKS.register("rift_ladder", () -> new RiftLadderBlock(ghost()));
    public static final DeferredBlock<RiftLightBlock> RIFT_LIGHT = BLOCKS.register(
       "rift_light",
@@ -130,7 +132,7 @@ public class ModBlocks {
       )
    );
    public static final DeferredBlock<RiftDestabilizerPartBlock> RIFT_DESTABILIZER_PART = BLOCKS.register(
-      "rift_destabilizer_part", () -> new RiftDestabilizerPartBlock(ghost())
+      "rift_destabilizer_part", () -> new RiftDestabilizerPartBlock(ghost().dynamicShape().forceSolidOn())
    );
    public static final DeferredItem<BlockItem> RIFT_DESTABILIZER_ITEM = ITEMS.register(
       "rift_destabilizer", () -> new BlockItem((Block)RIFT_DESTABILIZER.get(), new net.minecraft.world.item.Item.Properties().rarity(Rarity.EPIC))

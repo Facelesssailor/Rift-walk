@@ -361,7 +361,23 @@ public class RiftGateBlockEntity extends BlockEntity implements LinkHost {
       super.onLoad();
       if (this.level != null) {
          loaded(this.level).computeIfAbsent(this.level.dimension(), var0 -> ConcurrentHashMap.newKeySet()).add(this.worldPosition.immutable());
+         ModelBody.track(this, this::bodySpec);
       }
+   }
+
+   /** 0.3.7.9: where the gate's model stands, for the blocks that make its frame solid (null: not formed). */
+   public ModelBody.Spec bodySpec() {
+      return this.formed ? new ModelBody.Spec(this.worldPosition.above(), (this.shape().large ? "rift_gate_large" : "rift_gate") + (this.bodyOn() ? "_on" : ""), Math.round(-this.facing().toYRot())) : null;
+   }
+
+   /** Powered: the capacitor banks stand raised, and the body that can be touched is the one drawn that way. */
+   private boolean bodyOn() {
+      return this.state != State.OFF && this.state != State.POWERING && this.state != State.POWERDOWN;
+   }
+
+   /** The way through stays open: every cell in line with the opening, at any depth. */
+   private boolean bodySkip(BlockPos off) {
+      return this.shape().inOpening(GateShape.local(off, this.facing())[0], off.getY());
    }
 
    public void setRemoved() {
@@ -1061,6 +1077,9 @@ public class RiftGateBlockEntity extends BlockEntity implements LinkHost {
             }
          }
       } else if (this.powerOn && !this.stopping) {
+         if (this.heldByLane(var1)) {
+            return;
+         }
          this.stop(var1);
       }
    }
@@ -1218,6 +1237,9 @@ public class RiftGateBlockEntity extends BlockEntity implements LinkHost {
             : !this.powerOn || this.state == State.OFF ? "ui.riftwalk.gate.no_power" : this.stopping || this.cutLink ? "ui.riftwalk.gate.stopping" : "ui.riftwalk.gate.field_link");
          return;
       }
+      if (var3 && var4 < this.knob && var4 < MARK && this.heldByLane(var1)) {
+         return;           // 0.3.7.9: the field is not taken from under a train or a walker in the lane: the knob goes back
+      }
       if (var4 != this.knob) {
          this.knob = var4;
          if (var3) {
@@ -1304,12 +1326,34 @@ public class RiftGateBlockEntity extends BlockEntity implements LinkHost {
       this.enter(State.OPENING);
    }
 
-   private void pressSeal(ServerLevel var1) {
+   /**
+    * 0.3.7.9 (owner: "gates close when trains and people are in lane"): what is in the corridor between this gate and
+    * its partner. 0 nothing, 1 a train, 2 someone on foot. The operator's own ways of closing (SEAL, POWER off, the
+    * FIELD knob turned down) are refused while it is not 0. The emergency stop and a failing field still close it.
+    */
+   private int laneBusy(ServerLevel var1) {
       RiftGateBlockEntity var2 = this.partnerNow(var1);
-      if ((this.state == State.OPEN || this.state == State.EASING) && (CreateHook.trainInLane(var1, this) || var2 != null && CreateHook.trainInLane((ServerLevel)var2.level, var2))) {
-         // 3.1 (owner: "keep lane path gates open if a train's in the other dimension"): not with a train in the corridor
-         // between them. (STOP and the emergency stop still close it: the train is then held in the lane, as before)
-         this.refuse(var1, "ui.riftwalk.gate.train_in_lane");
+      if (CreateHook.trainInLane(var1, this) || var2 != null && CreateHook.trainInLane((ServerLevel)var2.level, var2)) {
+         return 1;
+      }
+      return CreateHook.playerInLane(var1, this) || var2 != null && CreateHook.playerInLane((ServerLevel)var2.level, var2) ? 2 : 0;
+   }
+
+   /** Refuse an operator's close with the lane in use. True if it was refused. */
+   private boolean heldByLane(ServerLevel var1) {
+      if (!this.passable()) {
+         return false;
+      }
+      int var2 = this.laneBusy(var1);
+      if (var2 == 0) {
+         return false;
+      }
+      this.refuse(var1, var2 == 1 ? "ui.riftwalk.gate.train_in_lane" : "ui.riftwalk.gate.people_in_lane");
+      return true;
+   }
+
+   private void pressSeal(ServerLevel var1) {
+      if (this.heldByLane(var1)) {
          return;
       }
       if (this.state == State.OPENING || this.state == State.OPEN || this.state == State.EASING || this.state == State.WARNING) {
@@ -1449,6 +1493,7 @@ public class RiftGateBlockEntity extends BlockEntity implements LinkHost {
    // ---- the tick
    public static void serverTick(Level var0, BlockPos var1, BlockState var2, RiftGateBlockEntity var3) {
       ServerLevel var4 = (ServerLevel)var0;
+      ModelBody.ensure(var3, var3.bodySpec(), var3::bodySkip);
       long var5 = var4.getGameTime();
       CreateHook.links(var4, var3, "gate");
       if (var5 % 20L == 5L) {
@@ -2406,6 +2451,7 @@ public class RiftGateBlockEntity extends BlockEntity implements LinkHost {
          }
       } else if (this.state == State.OPEN && this.autoOpened) {
          boolean var6 = CreateHook.trainNear(var1, this) || var4 != null && CreateHook.trainNear((ServerLevel)var4.level, var4);
+         var6 |= CreateHook.playerInLane(var1, this) || var4 != null && CreateHook.playerInLane((ServerLevel)var4.level, var4);
          if (var6) {
             this.autoQuietSince = -1L;
          } else if (this.autoQuietSince < 0L) {

@@ -27,6 +27,7 @@ public class ModNetwork {
       var1.playToClient(
          OpenRiftScreenPayload.TYPE, OpenRiftScreenPayload.STREAM_CODEC, (var0x, var1x) -> var1x.enqueueWork(() -> ClientHooks.openRiftScreen(var0x))
       );
+      var1.playToClient(PlainExteriorPayload.TYPE, PlainExteriorPayload.STREAM_CODEC, (var0x, var1x) -> var1x.enqueueWork(() -> com.riftwalk.machine.PlainExterior.received(var0x)));
       var1.playToClient(MachineLinesPayload.TYPE, MachineLinesPayload.STREAM_CODEC, (var0x, var1x) -> var1x.enqueueWork(() -> com.riftwalk.compat.MachineLines.received(var0x)));
       var1.playToServer(ProjectorActionPayload.TYPE, ProjectorActionPayload.STREAM_CODEC, (var0x, var1x) -> var1x.enqueueWork(() -> {
          if (var1x.player() instanceof ServerPlayer var2) {
@@ -34,6 +35,16 @@ public class ModNetwork {
          }
       }));
       var1.playToServer(DeskActionPayload.TYPE, DeskActionPayload.STREAM_CODEC, (var0x, var1x) -> var1x.enqueueWork(() -> {
+         if (var0x.part() == DeskActionPayload.OPEN) {
+            // 0.3.7.9: a tab in the desk screen: the screen of a desk in the same run, for a player who has one of them open
+            if (var1x.player() instanceof ServerPlayer var2x && var2x.containerMenu instanceof com.riftwalk.machine.RiftControlDeskMenu var3x && var3x.stillValid(var2x)
+               && var0x.pos().distManhattan(var3x.getPos()) <= 8 && var2x.distanceToSqr(var0x.pos().getX() + 0.5, var0x.pos().getY() + 0.5, var0x.pos().getZ() + 0.5) < 64.0
+               && var2x.level().getBlockEntity(var0x.pos()) instanceof com.riftwalk.machine.RiftControlDeskBlockEntity var4x) {
+               var4x.refresh();
+               var2x.openMenu(var4x, var0x.pos());
+            }
+            return;
+         }
          if (var1x.player() instanceof ServerPlayer var2x && var2x.containerMenu instanceof com.riftwalk.machine.RiftControlDeskMenu var3x && var3x.getPos().equals(var0x.pos())
             && var3x.stillValid(var2x) && var2x.level().getBlockEntity(var0x.pos()) instanceof com.riftwalk.machine.RiftControlDeskBlockEntity var4x) {
             var4x.press(var0x.part(), var0x.value());

@@ -72,6 +72,9 @@ public final class RiftPonderPlugin implements PonderPlugin {
       s.world().showSection(u.select().position(g), Direction.DOWN);
       s.idle(15);
       say(s, u.vector().topOf(g), "Place the Rift Gate in the middle. The side you place it from is its front, where the control desk stands", 90, null, true);
+      // 0.3.7.11 (owner: Ponder models "are invisible for the Rift gates and the spire"): nothing ticks in a Ponder
+      // scene, so the gate never formed there and its renderer drew nothing
+      s.world().modifyBlockEntityNBT(u.select().position(g), com.riftwalk.machine.RiftGateBlockEntity.class, t -> t.putBoolean("Formed", true));
       s.effects().indicateSuccess(g);
       s.overlay().chaseBoundingBoxOutline(PonderPalette.WHITE, "space", new AABB(1.0, 2.0, 7.0, 16.0, 16.0, 10.0), 90);
       say(s, u.vector().of(8.5, 10.0, 8.5), "It stands up over the floor, 14 blocks tall. Keep the space clear. A Power Port in the floor feeds it", 90, null, true);
@@ -366,6 +369,9 @@ public final class RiftPonderPlugin implements PonderPlugin {
          .placeNearTarget()
          .attachKeyFrame();
       var0.idle(100);
+      // 0.3.7.11: the same for the Spire, which draws from its block's FORMED and its own formed flag
+      var0.world().modifyBlock(var5, st -> (BlockState)st.setValue(com.riftwalk.machine.RiftSpireBlock.FORMED, true), false);
+      var0.world().modifyBlockEntityNBT(var1.select().position(var5), com.riftwalk.machine.RiftSpireBlockEntity.class, t -> t.putBoolean("Formed", true));
       var0.effects().indicateSuccess(var5);
       var0.overlay().chaseBoundingBoxOutline(PonderPalette.WHITE, "space", new AABB(-1.0, 1.0, -1.0, 16.0, 12.0, 20.0), 100);
       var0.overlay()

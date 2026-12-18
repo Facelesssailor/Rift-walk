@@ -5,13 +5,13 @@ issueTrackerURL="https://github.com/Facelesssailor/Rift-walk/issues"
 
 [[mods]]
 modId="riftwalk"
-version="0.3.7.4"
+version="0.3.7.11"
 displayName="Rift Walk"
 logoFile="riftwalk_logo.png"
 displayURL="https://github.com/Facelesssailor/Rift-walk"
 credits="Built on Iron's Spells 'n Spellbooks by Iron431. Made with AI assistance (Claude by Anthropic)."
 authors="FacelessSailor"
-description='''An Iron's Spells 'n Spellbooks addon about rifts. Two Ender spells, Rift Walk and Grand Rift, fling you to any coordinates or any dimension you've visited. A set of big machines does the rest: the Rift Generator and its Destabilizer, the Rift Lance, the sky-tearing Rift Spire, the Chrono Loom, the Courier Bay, the Ward, and Rift Gates (small and supersized) for players and Create trains, all run from Create Controlling consoles or a control room.'''
+description='''An Iron's Spells 'n Spellbooks addon about rifts. Two spells, Rift Walk (Ender) and Grand Rift (Eldritch), fling you to any coordinates or any dimension you've visited. A set of big machines does the rest: the Rift Generator and its Destabilizer, the Rift Lance, the sky-tearing Rift Spire, the Chrono Loom, the Courier Bay, the Ward, and Rift Gates (small and supersized) for players and Create trains, all run from Create Controlling consoles or a control room.'''
 
 [[dependencies.riftwalk]]
     modId="neoforge"

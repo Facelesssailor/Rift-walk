@@ -582,7 +582,19 @@ public class RiftDestabilizerBlockEntity extends BlockEntity implements LinkHost
       }
    }
 
+   /** 0.3.7.9: where the Destabilizer's model stands, for the blocks that make all of it solid (null: not formed). */
+   public ModelBody.Spec bodySpec() {
+      return this.isFormed() ? new ModelBody.Spec(this.worldPosition, ModelBody.variant("rift_destabilizer"), Math.round(-this.getFacing().toYRot())) : null;
+   }
+
+   @Override
+   public void onLoad() {
+      super.onLoad();
+      ModelBody.track(this, this::bodySpec);
+   }
+
    public static void serverTick(Level var0, BlockPos var1, BlockState var2, RiftDestabilizerBlockEntity var3) {
+      ModelBody.ensure(var3, var3.bodySpec(), null);
       var3.tickServer((ServerLevel)var0);
    }
 

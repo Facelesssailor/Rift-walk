@@ -1,19 +1,19 @@
 # Rift Walk - Iron's Spells Addon
 
-An addon for [Iron's Spells 'n Spellbooks](https://www.curseforge.com/minecraft/mc-mods/irons-spells-n-spellbooks) about getting anywhere. Two Ender spells rift you to any coordinates, in any dimension you've visited. A set of big rift machines does the heavy lifting: gates for players and Create trains, a tower that tears the sky open, a loom that stops time, and a control room to run them all.
+An addon for [Iron's Spells 'n Spellbooks](https://www.curseforge.com/minecraft/mc-mods/irons-spells-n-spellbooks) about getting anywhere. Two spells rift you to any coordinates, in any dimension you've visited. A set of big rift machines does the heavy lifting: gates for players and Create trains, a tower that tears the sky open, a loom that stops time, and a control room to run them all.
 
 **The machines need power.** The spells work with Iron's Spells alone, but every machine runs on Forge Energy from any energy mod or on rotation from Create, so install one of those to use them.
 
 ## The spells
 
-- **Rift Walk** (Rare, levels 1 to 5). Type in X, Y, Z and a dimension. A rift tears open in front of you, lifts you in and throws you out at the other end. Up to 10,000 blocks at level 5, further with Ender spell power.
-- **Grand Rift** (Legendary, levels 1 to 3). The slow, loud version, up to 20,000 blocks: a gold rift 13 blocks tall, your tamed pets come along, and you land like a meteor.
+- **Rift Walk** (Rare, levels 1 to 5). Type in X, Y, Z and a dimension. A rift tears open in front of you, lifts you in and throws you out at the other end. An Ender spell: up to 5,000 blocks at level 5, further with Ender spell power.
+- **Grand Rift** (Legendary, levels 1 to 3). An Eldritch spell, learned the way Iron's other Eldritch spells are. The slow, loud version, up to 20,000 blocks: a gold rift 13 blocks tall, your tamed pets come along, and you land like a meteor.
 
-Rifts never break blocks, you never land inside one, and claims are respected. The scrolls turn up with the rest of Iron's Spells' scrolls.
+Rifts never break blocks, you never land inside one, and claims are respected. Rift Walk scrolls turn up with the rest of Iron's Spells' scrolls.
 
 ## The machines
 
-Set a machine's block on a floor of Rift Frames and it builds the rest itself, consoles included. Power comes from Forge Energy or Create rotation through ports in the floor; the Rift Generator can also burn fuel such as ender pearls. Every machine starts up step by step, refuses a step out of turn, and looks after itself unless you take its safety off.
+Set a machine's block on a floor of Rift Frames and it builds the rest itself, consoles included. Power comes from Forge Energy or Create rotation through ports in the floor; the Rift Generator can also burn fuel such as ender pearls. Every machine starts up step by step, refuses a step out of turn, and looks after itself unless you take its safety off. Machines are solid where they are drawn, and you can build walls right up against them; `/riftwalk plain` switches a machine's outside lights off if you want it hidden in a build.
 
 - **Rift Generator and Destabilizer.** Hold a big two-way rift open to any destination. The Destabilizer's field wears reality thin enough for it.
 - **Rift Lance.** The Generator's fire control. Lock onto a player or a mob, and a lance pours out of a rift beside them.

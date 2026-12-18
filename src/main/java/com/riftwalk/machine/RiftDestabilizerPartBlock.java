@@ -71,6 +71,15 @@ public class RiftDestabilizerPartBlock extends Block {
    }
 
    protected VoxelShape getShape(BlockState var1, BlockGetter var2, BlockPos var3, CollisionContext var4) {
+      // 0.3.7.9 (the hitbox pass on desks): the desk pedestal, its panel and the frame's legs are the shape the model
+      // draws in their cell, where the model answers for it
+      RiftDestabilizerPartBlock.Kind kind0 = var1.getValue(KIND);
+      if (kind0 != RiftDestabilizerPartBlock.Kind.TOWER && kind0 != RiftDestabilizerPartBlock.Kind.DECK) {
+         VoxelShape drawn = ModelBody.peek(var2, var3);
+         if (drawn != null) {
+            return drawn;
+         }
+      }
       return switch ((RiftDestabilizerPartBlock.Kind)var1.getValue(KIND)) {
          case TOWER -> Shapes.block();
          default -> POST;

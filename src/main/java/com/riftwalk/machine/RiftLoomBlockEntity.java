@@ -261,7 +261,13 @@ public class RiftLoomBlockEntity extends BlockEntity implements LinkHost, MenuPr
       super.onLoad();
       if (this.level != null) {
          loaded(this.level).computeIfAbsent(this.level.dimension(), var0 -> java.util.concurrent.ConcurrentHashMap.newKeySet()).add(this.worldPosition.immutable());
+         ModelBody.track(this, this::bodySpec);
       }
+   }
+
+   /** 0.3.7.9: where the Loom's model stands, for the blocks that make its tower solid (null: not formed). */
+   public ModelBody.Spec bodySpec() {
+      return this.isFormed() ? new ModelBody.Spec(this.worldPosition, "chrono_loom", 0) : null;
    }
 
    public void setRemoved() {
@@ -783,6 +789,7 @@ public class RiftLoomBlockEntity extends BlockEntity implements LinkHost, MenuPr
 
    public static void serverTick(Level var0, BlockPos var1, BlockState var2, RiftLoomBlockEntity var3) {
       ServerLevel var4 = (ServerLevel)var0;
+      ModelBody.ensure(var3, var3.bodySpec(), null);
       long var5 = var4.getGameTime();
       CreateHook.links(var4, var3, "loom");
       if (var5 % 20L == 3L) {

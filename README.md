@@ -1,6 +1,6 @@
 # Rift Walk
 
-An addon for [Iron's Spells 'n Spellbooks](https://www.curseforge.com/minecraft/mc-mods/irons-spells-n-spellbooks) on Minecraft 1.21.1 with NeoForge. Two Ender spells rift you to any coordinates in any dimension you've visited, and a set of big rift machines does the heavy lifting: gates for players and Create trains, a tower that tears the sky open, a loom that stops time, a parcel launcher, a ward, and control rooms to run them all.
+An addon for [Iron's Spells 'n Spellbooks](https://www.curseforge.com/minecraft/mc-mods/irons-spells-n-spellbooks) on Minecraft 1.21.1 with NeoForge. Two spells rift you to any coordinates in any dimension you've visited, and a set of big rift machines does the heavy lifting: gates for players and Create trains, a tower that tears the sky open, a loom that stops time, a parcel launcher, a ward, and control rooms to run them all.
 
 See [docs/CURSEFORGE.md](docs/CURSEFORGE.md) for the player-facing description, [docs/CURSEFORGE-full.md](docs/CURSEFORGE-full.md) for the long version, and the `docs/CHANGELOG-*.md` files for what changed in each build.
 

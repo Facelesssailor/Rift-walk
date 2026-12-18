@@ -60,6 +60,7 @@ public class RiftGateRenderer implements BlockEntityRenderer<RiftGateBlockEntity
     * large model's opening, ring and arms are the small model's times 13/7 exactly, so they line up. If the large
     * model cannot be read, the small one is drawn scaled, as in 2.166.
     */
+   private static final java.util.Map<Long, long[]> LIT_HELD = new java.util.HashMap<>();
    public static final ResourceLocation MODEL_LARGE = RiftWalkMod.id("machine/rift_gate_large.json");
    private static final float[] VIOLET = {0.62F, 0.36F, 1.0F}, PALE = {0.84F, 0.72F, 1.0F}, WHITE = {1.0F, 1.0F, 1.0F}, GOLD = {1.0F, 0.84F, 0.36F},
       ORANGE = {1.0F, 0.56F, 0.16F}, HOT = {1.0F, 0.93F, 0.72F}, LAMP = {1.0F, 0.95F, 0.82F};
@@ -427,6 +428,18 @@ public class RiftGateRenderer implements BlockEntityRenderer<RiftGateBlockEntity
          lit = Math.max(lit, l & 0xFFFF);
          sky = Math.max(sky, l >> 16 & 0xFFFF);
       }
+      // 0.3.7.10 (owner: "the blinking that ... makes it look like the entire gate is being lit up and unlit"): a lamp
+      // blinking beside the gate (its own lane lamp, a warning light on a buttress) changed the block light at these
+      // points and the whole model went bright and dim with it. The block light now holds its brightest reading for
+      // two seconds, so a blink no longer reaches the gate; a lamp put out for good still darkens it.
+      long litKey = pos.asLong();
+      long litNow = be.getLevel().getGameTime();
+      long[] held = LIT_HELD.get(litKey);
+      if (held == null || lit >= held[0] || litNow >= held[1] || litNow < held[1] - 40L) {
+         held = new long[]{lit, litNow + 40L};
+         LIT_HELD.put(litKey, held);
+      }
+      lit = (int)held[0];
       lit |= sky << 16;
 
       ps.pushPose();

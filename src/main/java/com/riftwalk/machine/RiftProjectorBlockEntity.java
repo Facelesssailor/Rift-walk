@@ -981,7 +981,19 @@ public class RiftProjectorBlockEntity extends BlockEntity implements LinkHost, M
       };
    }
 
+   /** 0.3.7.9: where the Generator's model stands, for the blocks that make all of it solid (null: not formed). */
+   public ModelBody.Spec bodySpec() {
+      return this.formed ? new ModelBody.Spec(this.worldPosition, ModelBody.variant("rift_generator"), Math.round(180.0F - this.getFacing().toYRot())) : null;
+   }
+
+   @Override
+   public void onLoad() {
+      super.onLoad();
+      ModelBody.track(this, this::bodySpec);
+   }
+
    public static void serverTick(Level var0, BlockPos var1, BlockState var2, RiftProjectorBlockEntity var3) {
+      ModelBody.ensure(var3, var3.bodySpec(), null);
       var3.reportHeat(var0);
       var3.tickServer((ServerLevel)var0);
       var3.tickStartup((ServerLevel)var0);

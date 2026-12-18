@@ -124,9 +124,85 @@ public final class TimeBubble {
    }
 
    /** A line above the hotbar, unless the player stands in an uncontrolled bubble (see quiet). Every machine line goes through here. */
+   // 0.3.7.9 (owner's video: a Generator message ran off both edges of the screen): the action bar is one line and
+   // cannot wrap. A message longer than BAR_MAX is shown in parts, one after the other; a newer message drops what is
+   // left of an older one.
+   private static final int BAR_MAX = 64, BAR_GAP = 45;
+   private record BarRest(List<Component> parts, long at) {
+   }
+   private static final Map<UUID, BarRest> BAR_REST = new HashMap<>();
+   private static final Map<UUID, String[]> BAR_LAST = new HashMap<>();
+
+   static List<String> barParts(String s) {
+      List<String> out = new ArrayList<>();
+      s = s.trim();
+      while (s.length() > BAR_MAX) {
+         int cut = -1;
+         for (String stop : new String[]{". ", "; ", ": ", ", ", " "}) {
+            int i = s.lastIndexOf(stop, BAR_MAX - 1);
+            if (i >= BAR_MAX / 3) {
+               cut = i + stop.length() - 1;
+               break;
+            }
+         }
+         if (cut < 0) {
+            cut = BAR_MAX;
+         }
+         out.add(s.substring(0, cut).trim());
+         s = s.substring(cut).trim();
+      }
+      if (!s.isEmpty()) {
+         out.add(s);
+      }
+      return out;
+   }
+
    public static void bar(Player p, Component c) {
       if (p != null && !quiet(p.level(), p.blockPosition())) {
+         if (p instanceof ServerPlayer sp) {
+            String s = c.getString();
+            long now = sp.serverLevel().getGameTime();
+            String[] last = BAR_LAST.get(sp.getUUID());
+            if (last != null && last[0].equals(s) && now < Long.parseLong(last[1])) {
+               return;          // the same long message again while its parts are still being shown: it carries on
+            }
+            BAR_LAST.remove(sp.getUUID());
+            BAR_REST.remove(sp.getUUID());
+            if (s.length() > BAR_MAX) {
+               List<String> parts = barParts(s);
+               BAR_LAST.put(sp.getUUID(), new String[]{s, Long.toString(now + (long)parts.size() * BAR_GAP)});
+               List<Component> rest = new ArrayList<>();
+               for (int i = 1; i < parts.size(); i++) {
+                  rest.add(Component.literal("\u2026 " + parts.get(i) + (i < parts.size() - 1 ? " \u2026" : "")).withStyle(c.getStyle()));
+               }
+               sp.displayClientMessage(Component.literal(parts.get(0) + " \u2026").withStyle(c.getStyle()), true);
+               BAR_REST.put(sp.getUUID(), new BarRest(rest, now + BAR_GAP));
+               return;
+            }
+         }
          p.displayClientMessage(c, true);
+      }
+   }
+
+   @SubscribeEvent
+   public static void onBarTick(net.neoforged.neoforge.event.tick.ServerTickEvent.Post ev) {
+      if (BAR_REST.isEmpty()) {
+         return;
+      }
+      for (Iterator<Map.Entry<UUID, BarRest>> it = BAR_REST.entrySet().iterator(); it.hasNext(); ) {
+         Map.Entry<UUID, BarRest> e = it.next();
+         ServerPlayer sp = ev.getServer().getPlayerList().getPlayer(e.getKey());
+         if (sp == null || e.getValue().parts().isEmpty()) {
+            it.remove();
+         } else if (sp.serverLevel().getGameTime() >= e.getValue().at()) {
+            List<Component> parts = new ArrayList<>(e.getValue().parts());
+            sp.displayClientMessage(parts.remove(0), true);
+            if (parts.isEmpty()) {
+               it.remove();
+            } else {
+               e.setValue(new BarRest(parts, sp.serverLevel().getGameTime() + BAR_GAP));
+            }
+         }
       }
    }
 
