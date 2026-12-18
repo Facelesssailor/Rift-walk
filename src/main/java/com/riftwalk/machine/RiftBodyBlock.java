@@ -21,7 +21,10 @@ public class RiftBodyBlock extends Block {
 
    @Override
    protected VoxelShape getShape(BlockState s, BlockGetter g, BlockPos p, CollisionContext c) {
-      return ModelBody.at(g, p);
+      // 0.3.7.12 (owner: "Interactable panels are not able to be accessed because the collision box is surrounding
+      // it"): the body stops a walker, not the crosshair. With an outline it was what a click landed on, in front of
+      // the desk, lever or panel behind it. It has none now, so a click goes through to the part that is drawn there
+      return net.minecraft.world.phys.shapes.Shapes.empty();
    }
 
    @Override

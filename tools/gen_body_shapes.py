@@ -80,6 +80,10 @@ def flatten(model, name, addon=False, pose=None):
             return
         if n.get('name') in skip:
             return
+        # 0.3.7.12 (owner: "door to spire control room is blocked"): a door that slides open for whoever walks up to
+        # it is not part of the body. Taken at rest (shut) it was a wall across its own doorway
+        if str(n.get('anim') or '').startswith('slide'):
+            return
         T2 = T + R @ np.array(n.get('pos', [0, 0, 0]), dtype=float); R2 = R @ rxyz(n.get('rot', [0, 0, 0]))
         d = delta.get(n.get('name'))
         if d is not None:
@@ -160,6 +164,18 @@ def headroom(v, walk):
         a[x0:x0 + G, b0:b1, z0:z0 + G] &= ~hanging[:, None, :]
     return np.argwhere(a) + lo
 
+def shaft(v, ladders):
+    """0.3.7.12 (owner: "Can't get to the top of the ladder"): a climber's way. Nothing in a ladder's own cells, nor in
+    the two cells over the top of a ladder run, where a climber's body is as he comes off it (the stiles that stand
+    up past a deck, a cage hoop, a rung drawn past the last ladder block)."""
+    if not ladders:
+        return v
+    clear = set()
+    for (cx, cy, cz) in ladders:
+        clear.update(((cx, cy, cz), (cx, cy + 1, cz), (cx, cy + 2, cz)))
+    keep = np.array([(int(x) >> 3, int(y) >> 3, int(z) >> 3) not in clear for x, y, z in v])
+    return v[keep]
+
 def opening(v, model):
     """A gate's way through: nothing in line with its opening, at any depth."""
     cells_ = (model.get('gate') or {}).get('opening')
@@ -225,7 +241,7 @@ def main():
         for addon in ((False, True) if has_variant(model) else (False,)):
             for suffix, pose in POSES.get(base, {'': None}).items():
                 boxes = flatten(model, base, addon, pose); v0 = voxels(boxes); full = len(v0)
-                v0 = opening(headroom(v0, walk), model); lines = []; n = 0
+                v0 = shaft(opening(headroom(v0, walk), model), ladders); lines = []; n = 0
                 name = base + ('_addon' if addon else '') + suffix
                 for turn_ in (0, 90, 180, 270):
                     c = cells(turn(v0, turn_)); n = len(c)

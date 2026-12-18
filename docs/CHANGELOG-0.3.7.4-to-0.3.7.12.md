@@ -1,4 +1,4 @@
-# Rift Walk 0.3.7.11 (beta): changes since 0.3.7.4
+# Rift Walk 0.3.7.12 (beta): changes since 0.3.7.4
 
 ## Spells
 
@@ -8,9 +8,9 @@
 ## Machines you can touch
 
 - Every machine is now solid where it is drawn, to an eighth of a block: legs, columns, frames, decks, railings, coil banks, capacitor banks, both gate frames, the Loom's tower and the Courier tube. Before, only floors, some rails and the core were solid.
-- Desks, panels and boards have the shape that is drawn in place of plain boxes.
+- Desks, panels and boards have the shape that is drawn in place of plain boxes, and can be clicked through the solid parts around them.
 - Guardrails stand where they are drawn, and the Spire's catwalk rails follow its octagons.
-- The way through a gate and ladders stay open. Parts that move are solid where they rest.
+- The way through a gate, ladder shafts and the Spire's sliding door stay open. The Spire has a small landing between its first and second ladders. Parts that move are solid where they rest.
 - Machines already built pick this up when the world loads. Nothing needs rebuilding.
 
 ## Hiding a machine in a build
