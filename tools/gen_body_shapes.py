@@ -176,6 +176,17 @@ def shaft(v, ladders):
     keep = np.array([(int(x) >> 3, int(y) >> 3, int(z) >> 3) not in clear for x, y, z in v])
     return v[keep]
 
+def treads(v, own):
+    """0.3.7.13 (owner: "we can't walk up the stairs. On the Rift generator, you have to jump up manually"): a stair
+    cell's own block is two half-block steps, each just within a walker's reach. A tread drawn an eighth proud of
+    it, at the nose of the upper step, made that rise five eighths, which cannot be walked. Nothing stands in the
+    first quarter block over a stair cell; rails and stringers beside the stair are still there above that."""
+    over = {(c[0], c[1] + 1, c[2]) for c, k in own.items() if k == 'step'}
+    if not over:
+        return v
+    keep = np.array([not ((int(x) >> 3, int(y) >> 3, int(z) >> 3) in over and (int(y) & 7) < 2) for x, y, z in v])
+    return v[keep]
+
 def opening(v, model):
     """A gate's way through: nothing in line with its opening, at any depth."""
     cells_ = (model.get('gate') or {}).get('opening')
@@ -241,7 +252,7 @@ def main():
         for addon in ((False, True) if has_variant(model) else (False,)):
             for suffix, pose in POSES.get(base, {'': None}).items():
                 boxes = flatten(model, base, addon, pose); v0 = voxels(boxes); full = len(v0)
-                v0 = shaft(opening(headroom(v0, walk), model), ladders); lines = []; n = 0
+                v0 = treads(shaft(opening(headroom(v0, walk), model), ladders), own); lines = []; n = 0
                 name = base + ('_addon' if addon else '') + suffix
                 for turn_ in (0, 90, 180, 270):
                     c = cells(turn(v0, turn_)); n = len(c)

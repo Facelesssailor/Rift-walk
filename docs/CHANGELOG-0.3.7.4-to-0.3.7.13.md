@@ -1,4 +1,4 @@
-# Rift Walk 0.3.7.12 (beta): changes since 0.3.7.4
+# Rift Walk 0.3.7.13 (beta): changes since 0.3.7.4
 
 ## Spells
 
