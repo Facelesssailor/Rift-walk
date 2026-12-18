@@ -27,6 +27,9 @@ public final class RoomCommands {
    static void onCommands(RegisterCommandsEvent e) {
       e.getDispatcher().register(Commands.literal("riftwalk").then(Commands.literal("room")
          .then(Commands.literal("update").executes(c -> update(c, false)).then(Commands.literal("confirm").executes(c -> update(c, true))))
+         // 0.3.7.14 (owner: "a command to refresh the control room ... while at the same time keeping the connections"):
+         // the same as update, under the name he looked for
+         .then(Commands.literal("refresh").executes(c -> update(c, false)).then(Commands.literal("confirm").executes(c -> update(c, true))))
          .then(Commands.literal("relink").executes(RoomCommands::relink))));
    }
 

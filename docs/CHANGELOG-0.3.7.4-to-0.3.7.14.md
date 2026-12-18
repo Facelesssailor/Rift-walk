@@ -1,4 +1,4 @@
-# Rift Walk 0.3.7.13 (beta): changes since 0.3.7.4
+# Rift Walk 0.3.7.14 (beta): changes since 0.3.7.4
 
 ## Spells
 
@@ -29,6 +29,11 @@
 - Without Create Controlling, a desk's screen has a tab for each desk standing beside it.
 - On that screen, levers and sliders can be dragged or set with one press, and it is easier to see what is on and what is off.
 - The breaker's CLOSED and OPEN lamps now show the right one.
+
+## Control rooms
+
+- The overview wall shows a linked, idle machine as blue STANDBY and a working one as green RUNNING, with a block running along its bar.
+- /riftwalk room refresh puts a control room up again to the newest design and keeps its links.
 
 ## Fixes
 

@@ -1170,7 +1170,7 @@
   "ui.riftwalk.spire.status.override_arm": "Lift the guard and switch ARM on first",
   "ui.riftwalk.room.none_near": "No control room within %s blocks",
   "ui.riftwalk.room.update_old": "The control room at %s is the old hall: break its core and build a new room with the Builder Stick (its machines link again by themselves)",
-  "ui.riftwalk.room.update_ask": "This puts the control room at %s up again to the newest design, with its links kept and your own blocks left alone. Run /riftwalk room update confirm within 30 seconds",
+  "ui.riftwalk.room.update_ask": "This puts the control room at %s up again to the newest design, with its links kept and your own blocks left alone. Run /riftwalk room update confirm (or refresh confirm) within 30 seconds",
   "ui.riftwalk.room.updated": "Control room updated: %s stations, %s linked",
   "ui.riftwalk.room.relinked": "Control room relinked: %s linked, %s waiting, %s to pick, %s held",
   "ui.riftwalk.gate.lane_side_none": "No train line runs through these gates yet",
