@@ -217,6 +217,23 @@ public class WardPylonBlockEntity extends BlockEntity {
     * Client, once a tick: move everything on show one step toward where the pylon's state says it should be. The
     * first tick after the pylon is loaded goes straight there (nothing replays when you come back to it).
     */
+   // 0.3.7.15 (owner: "pylons need collision rework badly"): the pylon is solid where it is drawn, like the machines.
+   // Its old unseen cells (a one-block column and a three-wide foot) take the drawn shape; the rest of what is drawn
+   // (the shoulders, the arms, the crown) gets body blocks
+   public ModelBody.Spec bodySpec() {
+      return this.isRemoved() ? null : new ModelBody.Spec(this.worldPosition, "ward_pylon", 0);
+   }
+
+   @Override
+   public void onLoad() {
+      super.onLoad();
+      ModelBody.track(this, this::bodySpec);
+   }
+
+   public void serverTick() {
+      ModelBody.ensure(this, this.bodySpec(), null);
+   }
+
    public void clientTick() {
       if (this.level == null) {
          return;

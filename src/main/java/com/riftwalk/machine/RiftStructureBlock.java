@@ -259,6 +259,9 @@ public class RiftStructureBlock extends Block {
 
       RiftSpireBlockEntity var6 = RiftSpireBlockEntity.near(var2, var3);
       if (var6 != null) {
+         if (!var6.clickable(var5.getLocation())) {
+            return InteractionResult.PASS;          // 0.3.7.15: not a console, panel or screen: nothing to press here
+         }
          if (!var2.isClientSide && var4 instanceof ServerPlayer var7) {
             var6.click(var7, var5.getLocation());
          }
@@ -302,7 +305,8 @@ public class RiftStructureBlock extends Block {
       }
       RiftSpireBlockEntity var3 = RiftSpireBlockEntity.near(var0, var1);
       if (var3 != null) {
-         if (var2 instanceof ServerPlayer var8) {
+         // 0.3.7.15: the Spire's screen opens at its outside console and the screens inside only
+         if (var2 instanceof ServerPlayer var8 && var3.clickable(net.minecraft.world.phys.Vec3.atCenterOf(var1))) {
             var3.openScreen(var8);
          }
 

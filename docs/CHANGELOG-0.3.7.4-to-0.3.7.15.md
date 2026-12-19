@@ -1,4 +1,4 @@
-# Rift Walk 0.3.7.14 (beta): changes since 0.3.7.4
+# Rift Walk 0.3.7.15 (beta): changes since 0.3.7.4
 
 ## Spells
 
@@ -11,6 +11,8 @@
 - Desks, panels and boards have the shape that is drawn in place of plain boxes, and can be clicked through the solid parts around them.
 - Guardrails stand where they are drawn, and the Spire's catwalk rails follow its octagons.
 - The way through a gate, ladder shafts and the Spire's sliding door stay open. The Spire has a small landing between its first and second ladders. Parts that move are solid where they rest.
+- Ward Pylons are solid where they are drawn too, and their ground cables keep to the ground.
+- The Rift Spire's screen opens at its outside console and the screens in its control room, not from anywhere on its body.
 - Machines already built pick this up when the world loads. Nothing needs rebuilding.
 
 ## Hiding a machine in a build

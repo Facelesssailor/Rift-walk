@@ -24,7 +24,7 @@ import json, math, os, sys
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 RES = os.path.join(HERE, '..', 'src', 'main', 'resources')
-MODELS = ['rift_spire', 'rift_generator', 'rift_destabilizer', 'rift_gate', 'rift_gate_large', 'chrono_loom', 'courier_tube']
+MODELS = ['rift_spire', 'rift_generator', 'rift_destabilizer', 'rift_gate', 'rift_gate_large', 'chrono_loom', 'courier_tube', 'ward_pylon']
 G = 8                                   # voxels per block
 STILL = ('lift',)                       # node animations small enough to stand in for the part at rest
 MOVE_T, MOVE_R = 0.6, 0.2               # a clip that carries a node further than this (blocks, radians) makes it a moving part

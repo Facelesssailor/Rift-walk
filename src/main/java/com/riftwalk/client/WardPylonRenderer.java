@@ -207,7 +207,7 @@ public class WardPylonRenderer implements BlockEntityRenderer<WardPylonBlockEnti
             Vec3 d = new Vec3(n.getX() - pos.getX(), n.getY() - pos.getY(), n.getZ() - pos.getZ());
             Vec3 mid = lamp.add(d.scale(0.5));
             double half = Math.max(0.5, d.length() * 0.5), sag = 0.035 * d.length();
-            int seg = 10;
+            int seg = 24;            // 0.3.7.15: was 10; the sag is a curve, and ten straight pieces showed their corners
             for (int layer = -1; layer < 4; layer++) {
                // under the line, one finer stroke for each layer that is on: it runs out along the line as the layer comes up
                float on = layer < 0 ? 1.0F : Mth.lerp(pt, be.bandO[layer], be.band[layer]);
@@ -530,17 +530,24 @@ public class WardPylonRenderer implements BlockEntityRenderer<WardPylonBlockEnti
       double endOff = console ? 0.58 : 1.2, endUp = console ? 0.34 : 0.42, downAt = console ? 0.95 : 1.65;
       java.util.List<double[]> run = new java.util.ArrayList<>();
       run.add(new double[]{1.2, 0.42});
-      int n = Math.max(1, (int)Math.round(len - 1.65 - downAt));
+      // 0.3.7.15 (owner: "the wires need to be less jumpy. Like some of them are just floating in the middle of the air
+      // because the polygons and the faces are too sparse"): the ground is read every eighth of a block, not once a
+      // block, and the cable keeps to it: level along each stretch, straight up or down at each step. Before, one
+      // straight piece joined the ground a block apart, so over a step or a dip it cut across through the air
+      double span = len - 1.65 - downAt;
+      int n = Math.max(1, (int)Math.ceil(span * 8.0));
       BlockPos.MutableBlockPos q = new BlockPos.MutableBlockPos();
+      double lastH = Double.NaN, lastS = 1.65;
       for (int i = 0; i <= n; i++) {
-         double s = 1.65 + (len - 1.65 - downAt) * i / n;
+         double s = 1.65 + span * i / n;
          double x = pos.getX() + 0.5 + ux * s, z = pos.getZ() + 0.5 + uz * s;
          int y0 = pos.getY() + (int)Math.round(dy * s / len) + 3;
          double top = Double.NaN;
          for (int y = y0; y >= y0 - 9; y--) {
             q.set(Mth.floor(x), y, Mth.floor(z));
             net.minecraft.world.level.block.state.BlockState st = lv.getBlockState(q);
-            if (st.isAir() || st.is(com.riftwalk.registry.ModBlocks.RIFT_STRUCTURE.get()) || st.is(net.minecraft.tags.BlockTags.LEAVES)) {
+            if (st.isAir() || st.is(com.riftwalk.registry.ModBlocks.RIFT_STRUCTURE.get()) || st.is(com.riftwalk.registry.ModBlocks.RIFT_BODY.get())
+               || st.is(net.minecraft.tags.BlockTags.LEAVES)) {
                continue;
             }
             net.minecraft.world.phys.shapes.VoxelShape sh = st.getCollisionShape(lv, q);
@@ -549,7 +556,19 @@ public class WardPylonRenderer implements BlockEntityRenderer<WardPylonBlockEnti
                break;
             }
          }
-         run.add(new double[]{s, (Double.isNaN(top) ? dy * s / len : top) + CABLE * 0.5 + 0.01});
+         double h = (Double.isNaN(top) ? dy * s / len : top) + CABLE * 0.5 + 0.01;
+         if (Double.isNaN(lastH)) {
+            run.add(new double[]{s, h});
+         } else if (Math.abs(h - lastH) > 0.01) {
+            // a step between the last reading and this one: along to it at the old height, then straight to the new
+            double edge = (lastS + s) * 0.5;
+            run.add(new double[]{edge, lastH});
+            run.add(new double[]{edge, h});
+         } else if (i == n) {
+            run.add(new double[]{s, h});
+         }
+         lastH = h;
+         lastS = s;
       }
       run.add(new double[]{len - endOff, dy + endUp});
       float[] pts = new float[run.size() * 3];

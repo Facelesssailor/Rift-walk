@@ -226,7 +226,7 @@ public class ModBlocks {
    public static final DeferredItem<BlockItem> RIFT_COURIER_ITEM = ITEMS.registerSimpleBlockItem(RIFT_COURIER);
    // 2.153: the Ward Pylon and the Ward Console's desk
    public static final DeferredBlock<com.riftwalk.machine.WardPylonBlock> WARD_PYLON = BLOCKS.register(
-      "ward_pylon", () -> new com.riftwalk.machine.WardPylonBlock(machine().noOcclusion().pushReaction(PushReaction.BLOCK))
+      "ward_pylon", () -> new com.riftwalk.machine.WardPylonBlock(machine().noOcclusion().pushReaction(PushReaction.BLOCK).dynamicShape().forceSolidOn())
    );
    public static final DeferredItem<BlockItem> WARD_PYLON_ITEM = ITEMS.registerSimpleBlockItem(WARD_PYLON);
    public static final DeferredBlock<com.riftwalk.machine.WardConsoleBlock> WARD_CONSOLE = BLOCKS.register(
