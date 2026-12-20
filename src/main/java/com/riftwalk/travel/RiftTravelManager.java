@@ -672,7 +672,7 @@ public class RiftTravelManager {
          var4 = var0.getBlockState(var3);
       }
 
-      if (var4.isAir()) {
+      if (com.riftwalk.machine.ModelBody.air(var4)) {     // 0.3.7.16: an unseen body block has nothing to throw up as dust
          var4 = Blocks.STONE.defaultBlockState();
       }
 
@@ -734,7 +734,7 @@ public class RiftTravelManager {
       var2.impactPos = var3;
       removeFlight(var1);
       BlockState var4 = var0.getBlockState(var1.blockPosition().below());
-      if (var4.isAir()) {
+      if (com.riftwalk.machine.ModelBody.air(var4)) {     // 0.3.7.16: an unseen body block has nothing to throw up as dust
          var4 = Blocks.STONE.defaultBlockState();
       }
 

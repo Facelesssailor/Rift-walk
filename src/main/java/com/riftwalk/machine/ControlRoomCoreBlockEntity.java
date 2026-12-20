@@ -1660,7 +1660,10 @@ public class ControlRoomCoreBlockEntity extends BlockEntity {
       l.playSound(null, this.worldPosition, net.minecraft.sounds.SoundEvents.ANVIL_PLACE, net.minecraft.sounds.SoundSource.BLOCKS, 0.8F, 0.7F);
       for (ServerPlayer p : l.getPlayers(q -> q.distanceToSqr(this.worldPosition.getCenter()) < 48.0 * 48.0)) {
          BlockPos feet = p.blockPosition();
-         if (l.getBlockState(feet).blocksMotion() || l.getBlockState(feet.above()).blocksMotion()) {
+         // 0.3.7.16 (review of what a machine's body blocks changed): only someone a block of the new room has closed in is
+         // moved to its door. blocksMotion() is true of every body block, whatever its shape, so a player standing on
+         // any machine within 48 blocks was taken there too
+         if (!l.noCollision(p, p.getBoundingBox().deflate(0.05))) {
             BlockPos to = this.worldPosition.relative(f.getOpposite());
             p.teleportTo(l, to.getX() + 0.5, to.getY(), to.getZ() + 0.5, java.util.Set.of(), p.getYRot(), p.getXRot());
          }
@@ -1837,7 +1840,7 @@ public class ControlRoomCoreBlockEntity extends BlockEntity {
                if (seen.add(n)) {
                   todo.add(n);
                }
-            } else if (!ns.isAir()) {
+            } else if (!ModelBody.air(ns)) {             // 0.3.7.16: a cable that passes a machine's body is not plugged into it
                RiftLinkEvents.Machine m = RiftLinkEvents.machineAt(l, n);
                if (m != null) {
                   found.putIfAbsent(m.pos().immutable(), m.kind());

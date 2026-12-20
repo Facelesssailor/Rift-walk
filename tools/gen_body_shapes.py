@@ -261,6 +261,23 @@ def main():
                         lines.append('%d %d %d %s' % (dx, dy, dz, ' '.join('%d%d%d%d%d%d' % b for b in bx)))
                 path = os.path.join(RES, 'riftwalk_shapes', name + '_body.txt')
                 open(path, 'w').write('\n'.join(lines) + '\n')
+                if base == 'chrono_loom' and not addon and not suffix:
+                    # 0.3.7.16 (CurseForge issue 3: the Loom's console has the wrong hitbox): the Loom's desk is drawn on
+                    # whichever side the block entity stood it, so it gets a body of its own for each side: the model
+                    # without the desk, plus the desk turned as the renderer turns it (YP by -deskSide.toYRot())
+                    keep = SKIP_NAMES.pop(base); desk_and_all = voxels(flatten(model, base, addon, pose)); SKIP_NAMES[base] = keep
+                    rest = set(map(tuple, voxels(boxes)))
+                    desk = np.array([t for t in map(tuple, desk_and_all) if t not in rest], dtype=int).reshape(-1, 3)
+                    for d in (0, 90, 180, 270):
+                        both = np.concatenate([v0, turn(desk, d)]) if len(desk) else v0
+                        both = np.unique(both, axis=0)
+                        dl = []
+                        for turn_ in (0, 90, 180, 270):
+                            dl.append('# %d' % turn_)
+                            for (dx, dy, dz), bx in sorted(cells(turn(both, turn_)).items()):
+                                dl.append('%d %d %d %s' % (dx, dy, dz, ' '.join('%d%d%d%d%d%d' % b for b in bx)))
+                        open(os.path.join(RES, 'riftwalk_shapes', '%s_d%d_body.txt' % (base, d)), 'w').write('\n'.join(dl) + '\n')
+                    print('%-24s desk %d voxels, four sides' % (base, len(desk)))
                 drawn = set(cells(v0).keys())
                 bare = sorted(c for c, k in own.items() if k == 'solid' and c not in drawn)
                 print('%-24s %5d boxes  %7d voxels (%d cut)  %5d cells  %4d KB  walk cells %d  solid cells with nothing drawn %d' % (

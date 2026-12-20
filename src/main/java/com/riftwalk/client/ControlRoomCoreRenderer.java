@@ -30,6 +30,9 @@ public class ControlRoomCoreRenderer implements BlockEntityRenderer<ControlRoomC
 
    @Override
    public void render(ControlRoomCoreBlockEntity be, float pt, PoseStack ps, MultiBufferSource buf, int light, int overlay) {
+      if (!InWorld.is(be)) {
+         return;          // 0.3.7.16: a guide book's stand-in, not a machine in the world
+      }
       if (be.designed() && be.getLevel() != null) {
          this.overviewWall(be, ps, buf, be.getLevel().getGameTime() + pt);
       }

@@ -50,6 +50,9 @@ public class RiftCourierRenderer implements BlockEntityRenderer<RiftCourierBlock
 
    @Override
    public void render(RiftCourierBlockEntity be, float pt, PoseStack ps, MultiBufferSource buffers, int light, int overlay) {
+      if (!InWorld.is(be)) {
+         return;          // 0.3.7.16: a guide book's stand-in, not a machine in the world
+      }
       CourierTube tube = be.tube;
       if (!tube.formed() || be.getLevel() == null) {
          return;

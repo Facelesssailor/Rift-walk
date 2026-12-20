@@ -1,4 +1,4 @@
-# Rift Walk 0.3.7.15 (beta): changes since 0.3.7.4
+# Rift Walk 0.3.7.16 (beta): changes since 0.3.7.4
 
 ## Spells
 
@@ -39,6 +39,10 @@
 
 ## Fixes
 
+- The Rift Generator opens its rift and the Rift Lance fires again (0.3.7.14 refused both, taking the machine's own gangway for something in the way).
+- The Chrono Loom's control desk has the shape that is drawn, and its mast has no unseen blocks.
+- Turning to a floor plan in the guide book no longer draws a stand-in machine, which is the likely cause of a crash reported there.
+- A new control room no longer moves players standing on nearby machines to its door.
 - Rain no longer falls through machines.
 - The Ponder scenes for the Rift Gate and the Rift Spire show the machine.
 - Long messages are shown in parts and no longer run off the screen.

@@ -31,6 +31,9 @@ public class RiftDisplayRenderer implements BlockEntityRenderer<RiftDisplayBlock
    }
 
    public void render(RiftDisplayBlockEntity var1, float var2, PoseStack var3, MultiBufferSource var4, int var5, int var6) {
+      if (!InWorld.is(var1)) {
+         return;          // 0.3.7.16: a guide book's stand-in, not a machine in the world
+      }
       var3.pushPose();
       PanelDraw.toFace(var3, var1.getBlockState(), 4);
       Pose var7 = var3.last();

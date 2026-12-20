@@ -1407,6 +1407,11 @@ for _k, _model in (('generator', 'rift_generator'), ('spire', 'rift_spire'), ('d
 
 check('spire: on all three catwalks a pig shoved outward stops against the rail that is drawn', _n >= 18 and not _worst, _worst[:6])
 
+# 0.3.7.16 (CurseForge issue 2: "Rift cannot generate due to requirement for open air in front being blocked by its own
+# hitbox"): with its body standing, the Generator's own check of the air at its rift point passes
+_w = run(f'riftwalk body way {MACH["generator"][0]} {Y} 0', 1.0)
+check('generator: its own body does not block its rift point (the Lance uses the same point)', 'WAY rift point clear' in _w, _w[-80:])
+
 # 0.3.7.9: a machine broken at its controller (not unformed by its platform) takes its body blocks with it: nothing
 # unseen is left standing where the machine was
 if globals().get('_BODY_SAMPLE', {}).get('destabilizer'):

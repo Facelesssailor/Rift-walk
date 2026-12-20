@@ -218,8 +218,8 @@ public class LanceTearEntity extends Entity {
    }
 
    public static boolean stopsLance(BlockState var0, double var1) {
-      if (var0.isAir()) {
-         return false;
+      if (var0.isAir() || var0.is(com.riftwalk.registry.ModBlocks.RIFT_BODY.get())) {
+         return false;               // 0.3.7.16: a machine's own unseen body never stops its Lance
       } else {
          return !var0.is(Blocks.BEDROCK) && !var0.is(Blocks.BARRIER) ? var0.getBlock().getExplosionResistance() >= var1 : true;
       }

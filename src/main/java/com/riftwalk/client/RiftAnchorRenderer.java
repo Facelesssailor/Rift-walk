@@ -20,6 +20,9 @@ public class RiftAnchorRenderer implements BlockEntityRenderer<RiftAnchorBlockEn
    }
 
    public void render(RiftAnchorBlockEntity var1, float var2, PoseStack var3, MultiBufferSource var4, int var5, int var6) {
+      if (!InWorld.is(var1)) {
+         return;          // 0.3.7.16: a guide book's stand-in, not a machine in the world
+      }
       if (var1.getLevel() != null) {
          BlockPos var7 = var1.getBlockPos();
          double[] var8 = new double[1];

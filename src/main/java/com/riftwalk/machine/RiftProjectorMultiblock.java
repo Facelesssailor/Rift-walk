@@ -83,7 +83,7 @@ public final class RiftProjectorMultiblock {
    private static final int[] OLD_CORE_CONSOLE = {-2, 5, 6};
 
    private static void railBack(Level l, BlockPos ctrl, Direction f, BlockPos p) {
-      if (!l.getBlockState(p).isAir()) {
+      if (!ModelBody.air(l.getBlockState(p))) {
          return;
       }
       for (RiftProjectorMultiblock.Ghost g : ghosts(ctrl, f)) {
@@ -396,7 +396,7 @@ public final class RiftProjectorMultiblock {
 
          for (int var12 = 1; var12 <= 3; var12++) {
             BlockPos var13 = at(var1, var2, var5 * var12, 4, -6);
-            if (var0.getBlockState(var13).isAir() && isGhost(var0.getBlockState(var13.below()))) {
+            if (ModelBody.air(var0.getBlockState(var13)) && isGhost(var0.getBlockState(var13.below()))) {
                var3 = true;
             }
          }
@@ -826,7 +826,7 @@ public final class RiftProjectorMultiblock {
                if ((Integer)var8.getValue(RiftLightBlock.LEVEL) != var9) {
                   var0.setBlock(var7, (BlockState)var8.setValue(RiftLightBlock.LEVEL, var9), 2);
                }
-            } else if (var8.isAir()) {
+            } else if (ModelBody.air(var8)) {             // 0.3.7.16: a light takes its cell from a body block
                var0.setBlock(var7, (BlockState)var4.setValue(RiftLightBlock.LEVEL, var9), 2);
             }
          }
@@ -838,7 +838,10 @@ public final class RiftProjectorMultiblock {
    }
 
    public static boolean isGhost(BlockState var0) {
-      return var0.is((Block)ModBlocks.RIFT_STRUCTURE.get()) || var0.is((Block)ModBlocks.RIFT_LADDER.get());
+      // 0.3.7.16 (CurseForge issue 2: "Rift cannot generate due to requirement for open air in front being blocked by its
+      // own hitbox"): the body blocks that make a machine solid where it is drawn are the machine's own too. They were
+      // left out here, so the Generator took its own gangway rail for something standing in the rift's way
+      return var0.is((Block)ModBlocks.RIFT_STRUCTURE.get()) || var0.is((Block)ModBlocks.RIFT_LADDER.get()) || var0.is((Block)ModBlocks.RIFT_BODY.get());
    }
 
    public static BlockPos findController(Level var0, BlockPos var1) {

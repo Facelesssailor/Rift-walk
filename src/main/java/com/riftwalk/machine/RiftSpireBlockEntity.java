@@ -990,7 +990,7 @@ public class RiftSpireBlockEntity extends BlockEntity implements LinkHost {
 
       for (BlockPos var27 : lightCells(this.getFacing())) {
          BlockPos var28 = this.worldPosition.offset(var27);
-         if (var1.getBlockState(var28).isAir()) {
+         if (ModelBody.air(var1.getBlockState(var28))) {      // 0.3.7.16: a light takes its cell from a body block
             var1.setBlock(var28, ((RiftLightBlock)ModBlocks.RIFT_LIGHT.get()).defaultBlockState(), 3);
          }
       }
