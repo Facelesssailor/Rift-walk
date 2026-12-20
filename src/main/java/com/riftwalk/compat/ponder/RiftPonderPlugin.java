@@ -43,6 +43,36 @@ public final class RiftPonderPlugin implements PonderPlugin {
       var1.forComponents(new ResourceLocation[]{ModBlocks.CONTROL_ROOM_CORE.getId(), ModBlocks.RIFT_RELAY.getId()}).addStoryBoard("control_room", RiftPonderPlugin::controlRoom);
    }
 
+   // 0.3.7.17 (owner: "make a related items category. Like create has, so you can just look at the other ponders. Just
+   // from pondering one item"): one tag for every Rift Walk machine. It is in Ponder's index, and it shows beside
+   // any of these items' scenes, so each scene is one click from the rest
+   public static final ResourceLocation TAG_MACHINES = ResourceLocation.fromNamespaceAndPath("riftwalk", "rift_machines");
+
+   public void registerTags(net.createmod.ponder.api.registration.PonderTagRegistrationHelper<ResourceLocation> h) {
+      h.registerTag(TAG_MACHINES)
+         .addToIndex()
+         .item(ModBlocks.RIFT_PROJECTOR.get(), true, false)
+         .title("Rift Machines")
+         .description("The machines of Rift Walk: what each is for, how it is built and how it is run")
+         .register();
+      h.addToTag(TAG_MACHINES)
+         .add(ModBlocks.RIFT_DESTABILIZER.getId())
+         .add(ModBlocks.RIFT_PROJECTOR.getId())
+         .add(ModBlocks.RIFT_LANCE.getId())
+         .add(ModBlocks.RIFT_SPIRE.getId())
+         .add(ModBlocks.RIFT_GATE.getId())
+         .add(ModBlocks.RIFT_GATE_LARGE.getId())
+         .add(ModBlocks.CHRONO_LOOM.getId())
+         .add(ModBlocks.RIFT_COURIER.getId())
+         .add(ModBlocks.WARD_PYLON.getId())
+         .add(ModBlocks.WARD_CONSOLE.getId())
+         .add(ModBlocks.CONTROL_ROOM_CORE.getId())
+         .add(ModBlocks.RIFT_RELAY.getId())
+         .add(ModBlocks.RIFT_FRAME.getId())
+         .add(ModBlocks.RIFT_ANCHOR.getId())
+         .add(ModBlocks.TEMPORAL_CORE.getId());
+   }
+
    /** A line of text pointed at a spot, held for its reading time, with a key frame when it starts a new step. */
    private static void say(SceneBuilder s, Vec3 at, String text, int ticks, PonderPalette color, boolean key) {
       var t = s.overlay().showText(ticks).pointAt(at).text(text).placeNearTarget();
@@ -58,7 +88,9 @@ public final class RiftPonderPlugin implements PonderPlugin {
    private static void gate(SceneBuilder s, SceneBuildingUtil u) {
       s.title("gate_build", "Building and running the Rift Gate");
       s.configureBasePlate(0, 0, 17);
-      s.scaleSceneView(0.45F);
+      // 0.3.7.17 (seen in a client): at 0.45 the top of the gate was off the screen
+      s.scaleSceneView(0.33F);
+      s.setSceneOffsetY(-2.0F);
       s.showBasePlate();
       s.idle(10);
       for (int z = 5; z <= 11; z++) {
@@ -90,7 +122,8 @@ public final class RiftPonderPlugin implements PonderPlugin {
    private static void ward(SceneBuilder s, SceneBuildingUtil u) {
       s.title("ward", "Raising a Ward");
       s.configureBasePlate(0, 0, 11);
-      s.scaleSceneView(0.6F);
+      s.scaleSceneView(0.44F);            // 0.3.7.17 (seen in a client): the back pylons ran off the top at 0.6
+      s.setSceneOffsetY(-1.5F);
       s.showBasePlate();
       s.idle(10);
       for (BlockPos p : new BlockPos[]{u.grid().at(2, 1, 2), u.grid().at(8, 1, 2), u.grid().at(8, 1, 8), u.grid().at(2, 1, 8)}) {
@@ -147,7 +180,8 @@ public final class RiftPonderPlugin implements PonderPlugin {
    private static void destabilizer(SceneBuilder var0, SceneBuildingUtil var1) {
       var0.title("destabilizer_build", "Building and powering the Rift Destabilizer");
       var0.configureBasePlate(0, 0, 7);
-      var0.scaleSceneView(0.7F);
+      var0.scaleSceneView(0.5F);          // 0.3.7.17 (seen in a client): the towers and the ring ran off the top at 0.7
+      var0.setSceneOffsetY(-1.5F);
       var0.showBasePlate();
       var0.idle(10);
       Selection var2 = var1.select().fromTo(1, 1, 1, 5, 1, 5);
@@ -242,7 +276,10 @@ public final class RiftPonderPlugin implements PonderPlugin {
    private static void riftMachine(SceneBuilder var0, SceneBuildingUtil var1) {
       var0.title("rift_machine_build", "Building the Rift machine");
       var0.configureBasePlate(0, 0, 15);
-      var0.scaleSceneView(0.45F);
+      // 0.3.7.17 (owner: "Ponder models are skewed for the Rift generator"; seen in a client): at 0.45 the machine ran
+      // off the top of the screen and under the title
+      var0.scaleSceneView(0.33F);
+      var0.setSceneOffsetY(-2.0F);
       var0.showBasePlate();
       var0.idle(10);
 
@@ -342,7 +379,9 @@ public final class RiftPonderPlugin implements PonderPlugin {
    private static void spire(SceneBuilder var0, SceneBuildingUtil var1) {
       var0.title("spire_build", "Building and running the Rift Spire");
       var0.configureBasePlate(0, 0, 15);
-      var0.scaleSceneView(0.45F);
+      // 0.3.7.17 (seen in a client): the Spire is over fifty blocks tall; at 0.45 only its foot was on the screen
+      var0.scaleSceneView(0.085F);
+      var0.setSceneOffsetY(-20.0F);
       var0.showBasePlate();
       var0.idle(10);
 
@@ -457,7 +496,8 @@ public final class RiftPonderPlugin implements PonderPlugin {
    private static void loom(SceneBuilder var0, SceneBuildingUtil var1) {
       var0.title("loom_build", "Building and running the Chrono Loom");
       var0.configureBasePlate(0, 0, 15);
-      var0.scaleSceneView(0.4F);
+      var0.scaleSceneView(0.2F);          // 0.3.7.17 (seen in a client): the pylons and the upper ring ran off the top at 0.4
+      var0.setSceneOffsetY(-4.0F);
       var0.showBasePlate();
       var0.idle(10);
 
@@ -553,7 +593,7 @@ public final class RiftPonderPlugin implements PonderPlugin {
    private static void courier(SceneBuilder var0, SceneBuildingUtil var1) {
       var0.title("courier", "Sending parcels with the Courier Bay");
       var0.configureBasePlate(0, 0, 7);
-      var0.scaleSceneView(0.5F);
+      var0.scaleSceneView(0.42F);         // 0.3.7.17 (seen in a client): the top of the tube was off the screen at 0.5
       var0.setSceneOffsetY(-4.0F);
       var0.showBasePlate();
       var0.idle(10);

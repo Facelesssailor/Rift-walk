@@ -1,4 +1,6 @@
 {
+  "riftwalk.ponder.tag.rift_machines": "Rift Machines",
+  "riftwalk.ponder.tag.rift_machines.description": "The machines of Rift Walk: what each is for, how it is built and how it is run",
   "riftwalk.ponder.gate_build.header": "Building and running the Rift Gate",
   "riftwalk.ponder.gate_build.text_1": "Lay a floor of Rift Frames 15 wide and 7 deep",
   "riftwalk.ponder.gate_build.text_2": "Place the Rift Gate in the middle. The side you place it from is its front, where the control desk stands",

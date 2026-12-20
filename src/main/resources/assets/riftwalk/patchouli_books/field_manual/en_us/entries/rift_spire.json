@@ -14,7 +14,7 @@
       "name": "Spire Foundation",
       "multiblock": {
         "mapping": {
-          "F": "#riftwalk:machine_floor",
+          "F": "riftwalk:rift_frame",
           "0": "riftwalk:rift_spire"
         },
         "pattern": [

@@ -10,8 +10,7 @@ three bugs reached players that the checks had passed (CurseForge issues 2, 3 an
    Generator to do its job afterwards.
 2. The Chrono Loom's console and mast had the wrong shapes. The Loom's desk was left out of the body data because it
    can stand on any side, and no check compared a desk's shape with what is drawn.
-3. Turning a page in the guide book crashed the game (also in 0.3.7.4). No check opens the book. Nothing here can:
-   there is no game client in the test environment.
+3. Opening a machine's entry in the guide book crashed the game (also in 0.3.7.4). No check opened the book.
 
 The pattern: the checks tested that a change did what it was meant to. They did not test that everything else still
 worked after it.
@@ -50,8 +49,27 @@ Ten minutes, in a test world with one of each machine:
 - run each machine to its main effect once (rift open, gate open, Loom engaged, Courier sent, Lance fired, ward live)
 - break one machine and build it again
 
+## The client lab (since 20 December 2026)
+
+A real Minecraft client runs here on a virtual screen (Xvfb, software OpenGL), joined to the test server. It is slow
+(a few frames a second) but it draws everything, and screenshots of it can be looked at.
+
+- `tools/clientlab/smoke.sh <jar>`: starts server and client, opens every entry and page of the guide book and
+  every Ponder scene, checks the client is still alive, and leaves `smoke_book.png` and `smoke_ponder.png`.
+  LOOK at both sheets. Run it before any build leaves.
+- `lab.sh up <jar>` / `client` / `c <server command>` / `shot <name>` / `down`; `x.py key|click|move|hold|btn` sends
+  keys and the mouse; `ponder.sh <hotbar slot> <name> <seconds...>`. `start.sh <jar>` does up + three machines + client.
+- It holds `test.lock`: never while a test run is going. `Server()` in the test run kills every launcher, the client
+  included.
+- Set-up, if the machine is new: `/home/claude/client` (Mojang's client and assets, NeoForge installed into it with
+  `--installClient`, `mkcmd.py` writes the launch command). Escape closes Ponder AND the inventory. A pointer move
+  needs a second small move to register.
+- First finds: the guide book crash was reproduced in two minutes and was not what had been guessed; seven Ponder
+  scenes ran off the screen.
+
 ## Known gaps
 
-- No client here: nothing drawn, no screen, no guide book and no Ponder scene is ever exercised by the test run.
+- The client lab does not yet walk the machines, click their desks or run them; the owner's client pass still covers that.
+
 - The test run does not restart the server (rule 7 is not automated yet).
 - The Generator's full run-up to an open rift is not in the test run; only its rift point check is.

@@ -94,6 +94,7 @@ public class WardConsoleBlockEntity extends BlockEntity implements LinkHost {
    private List<Vec3> lastRing = List.of();
    private int layersShown;
    private boolean intrudersWasLive;
+   private final Map<java.util.UUID, double[]> pushedAt = new java.util.HashMap<>();   // INTRUDERS: where each mob was at its last push
    private boolean testLink;      // operators only (a /data command): press LINK. Used by the automated test
 
    public WardConsoleBlockEntity(BlockPos var1, BlockState var2) {
@@ -763,6 +764,18 @@ public class WardConsoleBlockEntity extends BlockEntity implements LinkHost {
          Vec3 var21 = var20.position();
          if (Wards.covers(var1, var21, Wards.INTRUDERS)) {
             double var22 = var21.x - var11, var24 = var21.z - var13, var26 = Math.max(0.2, Math.sqrt(var22 * var22 + var24 * var24));
+            // 0.3.7.17: a mob pushed straight at a corner pylon was held against it (a pylon is solid where it is drawn
+            // since 0.3.7.15). One that has not moved since the last push is sent round whatever it is against
+            double[] was = this.pushedAt.get(var20.getUUID());
+            boolean stuck = was != null && (was[0] - var21.x) * (was[0] - var21.x) + (was[1] - var21.z) * (was[1] - var21.z) < 0.01;
+            this.pushedAt.put(var20.getUUID(), new double[]{var21.x, var21.z});
+            if (stuck) {
+               double side = (var20.getUUID().getLeastSignificantBits() & 1L) == 0L ? 1.0 : -1.0;
+               double sx = -var24 / var26 * side, sz = var22 / var26 * side;
+               var22 = var22 * 0.35 + sx * var26;
+               var24 = var24 * 0.35 + sz * var26;
+               var26 = Math.max(0.2, Math.sqrt(var22 * var22 + var24 * var24));
+            }
             var20.setDeltaMovement(var22 / var26 * 0.9, 0.3, var24 / var26 * 0.9);
             var20.hurtMarked = true;
             var28.add(var20.getUUID());
@@ -772,6 +785,7 @@ public class WardConsoleBlockEntity extends BlockEntity implements LinkHost {
          }
       }
       this.pushed.keySet().retainAll(var28);
+      this.pushedAt.keySet().retainAll(var28);
    }
 
    /**
