@@ -744,7 +744,7 @@ public class RiftDestabilizerBlockEntity extends BlockEntity implements LinkHost
 
                Vec3 var10 = var7.getDeltaMovement();
                double var11 = 0.02 * Math.sin((var2 + var7.getId() * 37L) * 0.06);
-               boolean var13 = !var1.getBlockState(var7.blockPosition().below()).isAir() && var7.getY() - Math.floor(var7.getY()) < 0.6;
+               boolean var13 = !ModelBody.air(var1.getBlockState(var7.blockPosition().below())) && var7.getY() - Math.floor(var7.getY()) < 0.6;
                var7.setDeltaMovement(
                   var10.x * 0.85 + (var1.random.nextDouble() - 0.5) * 0.006, var13 ? 0.035 : var11, var10.z * 0.85 + (var1.random.nextDouble() - 0.5) * 0.006
                );

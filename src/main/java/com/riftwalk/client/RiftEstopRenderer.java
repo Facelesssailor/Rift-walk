@@ -29,6 +29,9 @@ public class RiftEstopRenderer implements BlockEntityRenderer<RiftEstopBlockEnti
    }
 
    public void render(RiftEstopBlockEntity var1, float var2, PoseStack var3, MultiBufferSource var4, int var5, int var6) {
+      if (!InWorld.is(var1)) {
+         return;          // 0.3.7.16: a guide book's stand-in, not a machine in the world
+      }
       if (var1.getLevel() != null) {
          float var7 = (float)var1.getLevel().getGameTime() + var2;
          float var8 = ((float)var1.getLockUntil() - var7) / 20.0F;

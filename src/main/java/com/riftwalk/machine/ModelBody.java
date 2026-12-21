@@ -203,14 +203,15 @@ public final class ModelBody {
       if (!inside) {
          return null;
       }
-      BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos();
-      for (net.minecraft.core.Direction d : net.minecraft.core.Direction.values()) {
-         BlockState st = g.getBlockState(m.setWithOffset(p, d));
-         if (st.isAir() || isBody(st)) {
-            return Shapes.empty();
-         }
-      }
-      return null;
+      // 0.3.7.16 (CurseForge issue 3: "Many parts of the chrono loom still have incorrect hitboxes"): nothing drawn,
+      // nothing to touch, wherever the cell is. A cell with other machine cells on every side used to stay a full
+      // unseen block (the Loom's mast between its rings)
+      return Shapes.empty();
+   }
+
+   /** Air, or a body block: a cell a machine may put something of its own in (a light, a rail). */
+   public static boolean air(BlockState st) {
+      return st.isAir() || isBody(st);
    }
 
    /**

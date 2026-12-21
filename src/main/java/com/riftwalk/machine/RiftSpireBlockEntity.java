@@ -990,7 +990,7 @@ public class RiftSpireBlockEntity extends BlockEntity implements LinkHost {
 
       for (BlockPos var27 : lightCells(this.getFacing())) {
          BlockPos var28 = this.worldPosition.offset(var27);
-         if (var1.getBlockState(var28).isAir()) {
+         if (ModelBody.air(var1.getBlockState(var28))) {      // 0.3.7.16: a light takes its cell from a body block
             var1.setBlock(var28, ((RiftLightBlock)ModBlocks.RIFT_LIGHT.get()).defaultBlockState(), 3);
          }
       }
@@ -1651,10 +1651,34 @@ public class RiftSpireBlockEntity extends BlockEntity implements LinkHost {
             this.panel(var3, var1, var2);
          } else if (var7 < -2.15 && var7 > -2.8 && Math.abs(var9) < 0.5 && var6.y > 1.0 && var6.y < 2.6 && var14) {
             this.breaker(var3, var2);
-         } else {
+         } else if (var11 || screenSpot(var7, var9, var6.y)) {
+            // 0.3.7.15 (owner: "move the Spire GUI. So it only does it at the outside console and the screens inside.
+            // Not the entire body"): anywhere else on the Spire a click does nothing
             this.openScreen(var1, var12 && var7 <= 0.0 && var7 >= -0.6);
          }
       }
+   }
+
+   /** The two screens in the control room (the cells of {@link #consoleCells}): across, depth and height from the foot of the Spire's block. */
+   private static boolean screenSpot(double across, double depth, double y) {
+      return Math.abs(across) > 0.3 && Math.abs(across) < 1.7 && depth > 1.3 && depth < 2.7 && y > 0.8 && y < 3.2;
+   }
+
+   /**
+    * Whether a click here on the Spire's body does anything: its outside console, its service panel, its breaker or
+    * the screens inside. Worked out the same on both sides, so that elsewhere the click is left to whatever is in
+    * hand (a block set against the Spire).
+    */
+   public boolean clickable(Vec3 var2) {
+      Direction var15 = this.getFacing();
+      Direction var5 = var15.getCounterClockWise();
+      Vec3 var6 = var2.subtract(Vec3.atBottomCenterOf(this.worldPosition));
+      double var7 = var6.x * var5.getStepX() + var6.z * var5.getStepZ();
+      double var9 = var6.x * var15.getStepX() + var6.z * var15.getStepZ();
+      return var9 > 10.2 && var9 < 11.6 && Math.abs(var7) < 1.6 && var6.y < 4.2
+         || var9 < -1.85 && var9 > -2.8 && Math.abs(var7) < 0.75 && var6.y > 0.9 && var6.y < 2.8
+         || var7 < -2.15 && var7 > -2.8 && Math.abs(var9) < 0.5 && var6.y > 1.0 && var6.y < 2.6
+         || screenSpot(var7, var9, var6.y);
    }
 
    private void breaker(ServerLevel var1, Vec3 var2) {

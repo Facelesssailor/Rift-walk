@@ -36,6 +36,12 @@ public class WardPylonBlock extends BaseEntityBlock {
       return RenderShape.ENTITYBLOCK_ANIMATED;
    }
 
+   // 0.3.7.15: the pylon's own block is the shape of what is drawn in its cell (its foot), not a full cube
+   protected net.minecraft.world.phys.shapes.VoxelShape getShape(BlockState s, net.minecraft.world.level.BlockGetter g, BlockPos p, net.minecraft.world.phys.shapes.CollisionContext c) {
+      net.minecraft.world.phys.shapes.VoxelShape v = ModelBody.peek(g, p);
+      return v != null ? v : net.minecraft.world.phys.shapes.Shapes.block();
+   }
+
    @Nullable
    public BlockEntity newBlockEntity(BlockPos var1, BlockState var2) {
       return new WardPylonBlockEntity(var1, var2);
@@ -105,6 +111,7 @@ public class WardPylonBlock extends BaseEntityBlock {
 
    @Nullable
    public <T extends BlockEntity> net.minecraft.world.level.block.entity.BlockEntityTicker<T> getTicker(Level var1, BlockState var2, net.minecraft.world.level.block.entity.BlockEntityType<T> var3) {
-      return var1.isClientSide ? createTickerHelper(var3, com.riftwalk.registry.ModBlockEntities.WARD_PYLON.get(), (l, p, st, be) -> be.clientTick()) : null;
+      return var1.isClientSide ? createTickerHelper(var3, com.riftwalk.registry.ModBlockEntities.WARD_PYLON.get(), (l, p, st, be) -> be.clientTick())
+         : createTickerHelper(var3, com.riftwalk.registry.ModBlockEntities.WARD_PYLON.get(), (l, p, st, be) -> be.serverTick());
    }
 }

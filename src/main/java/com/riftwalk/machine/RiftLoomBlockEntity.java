@@ -267,7 +267,12 @@ public class RiftLoomBlockEntity extends BlockEntity implements LinkHost, MenuPr
 
    /** 0.3.7.9: where the Loom's model stands, for the blocks that make its tower solid (null: not formed). */
    public ModelBody.Spec bodySpec() {
-      return this.isFormed() ? new ModelBody.Spec(this.worldPosition, "chrono_loom", 0) : null;
+      if (!this.isFormed()) {
+         return null;
+      }
+      // 0.3.7.16: with its own desk (no console add-ons), the body that has the desk on the side it stands on
+      int d = ((Math.round(-this.deskSide().toYRot()) % 360) + 360) % 360;
+      return new ModelBody.Spec(this.worldPosition, com.riftwalk.compat.AddonControls.cc() ? "chrono_loom" : "chrono_loom_d" + d, 0);
    }
 
    public void setRemoved() {

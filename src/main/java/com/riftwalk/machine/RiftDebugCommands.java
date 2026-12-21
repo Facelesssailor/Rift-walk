@@ -55,6 +55,15 @@ public final class RiftDebugCommands {
                .then(
                   Commands.literal("body")
                      .requires(var0x -> var0x.hasPermission(2))
+                     // 0.3.7.16: the checks a machine makes of the world before it will work, asked of the machine at pos,
+                     // so a test can see that a machine's own body is not what fails them
+                     .then(Commands.literal("way").then(Commands.argument("pos", net.minecraft.commands.arguments.coordinates.BlockPosArgument.blockPos()).executes(var0x -> {
+                        net.minecraft.server.level.ServerLevel lv = var0x.getSource().getLevel();
+                        net.minecraft.world.level.block.entity.BlockEntity be = lv.getBlockEntity(net.minecraft.commands.arguments.coordinates.BlockPosArgument.getBlockPos(var0x, "pos"));
+                        String out = be instanceof RiftProjectorBlockEntity g ? "rift point " + (g.lanceEntrance(lv) != null ? "clear" : "blocked") : "no machine with a way check";
+                        var0x.getSource().sendSuccess(() -> net.minecraft.network.chat.Component.literal("WAY " + out), false);
+                        return 1;
+                     })))
                      .then(Commands.literal("fits").then(Commands.argument("pos", net.minecraft.commands.arguments.coordinates.BlockPosArgument.blockPos()).executes(var0x -> {
                         boolean ok = ModelBody.fits(var0x.getSource().getLevel(), net.minecraft.commands.arguments.coordinates.BlockPosArgument.getBlockPos(var0x, "pos"));
                         var0x.getSource().sendSuccess(() -> net.minecraft.network.chat.Component.literal(ok ? "BODY fits" : "BODY blocked"), false);

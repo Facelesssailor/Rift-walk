@@ -74,6 +74,9 @@ public class RiftDestabilizerRenderer implements BlockEntityRenderer<RiftDestabi
    }
 
    public void render(RiftDestabilizerBlockEntity var1, float var2, PoseStack var3, MultiBufferSource var4, int var5, int var6) {
+      if (!InWorld.is(var1)) {
+         return;          // 0.3.7.16: a guide book's stand-in, not a machine in the world
+      }
       long perf0 = System.nanoTime();
       try {
          this.render0(var1, var2, var3, var4, var5, var6);

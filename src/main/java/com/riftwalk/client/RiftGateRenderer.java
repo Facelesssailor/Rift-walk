@@ -304,6 +304,9 @@ public class RiftGateRenderer implements BlockEntityRenderer<RiftGateBlockEntity
 
    @Override
    public void render(RiftGateBlockEntity be, float pt, PoseStack ps, MultiBufferSource buffers, int light, int overlay) {
+      if (!InWorld.is(be)) {
+         return;          // 0.3.7.16: a guide book's stand-in, not a machine in the world
+      }
       if (!be.formed() || be.getLevel() == null) {
          return;
       }

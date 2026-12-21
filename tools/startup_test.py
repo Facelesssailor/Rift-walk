@@ -76,7 +76,7 @@ def body_check(name, at, model):
     if not ms: return
     m = ms[0]; pose = int(m.group(1)); own = {p: int(m.group(5 + i)) for i, p in enumerate((0, 90, 180, 270))}
     check(f'body: every body block of {name} can be touched', m.group(3) == m.group(4), (m.group(3), m.group(4)))
-    check(f'body: {name}\'s body is turned the way the machine is (a gate is the same front and back: its long side is what tells)', own[pose] >= 0.97 * max(own.values()) or model == 'chrono_loom', (pose, own))
+    check(f'body: {name}\'s body is turned the way the machine is (a gate is the same front and back: its long side is what tells)', own[pose] >= 0.97 * max(own.values()) or model in ('chrono_loom', 'ward_pylon'), (pose, own))
     if 'gate' in model:
         blocked = [(d, h) for d in range(-3, 4) for h in (2, 3, 4) if 'passed' in run(f'execute if block {at[0]} {at[1] + h} {at[2] + d} riftwalk:rift_body', 0.45)
                    or 'passed' in run(f'execute if block {at[0] + d} {at[1] + h} {at[2]} riftwalk:rift_body', 0.45)]
@@ -397,6 +397,8 @@ run(f'setblock {wc[0]} {wc[1]} {wc[2]} riftwalk:ward_console'); time.sleep(4)
 body = run(f'execute if block {wp[0][0]} {Y + 5} {wp[0][2]} riftwalk:rift_structure')
 foot = run(f'execute if block {wp[0][0] + 1} {Y} {wp[0][2] + 1} riftwalk:rift_structure')
 check('ward: a pylon stands its tower and its foot', 'passed' in body and 'passed' in foot, (body[-40:], foot[-40:]))
+# 0.3.7.15 (owner: "pylons need collision rework badly"): a pylon is solid where it is drawn, like the machines
+body_check('a ward pylon', wp[0], 'ward_pylon')
 # 2.159: cables: each pylon is given the next one round the ring, and exactly one is the console's nearest
 cab = [pyl(i, 'CableTo') for i in range(4)]; fed = [pyl(i, 'Feeder') for i in range(4)]
 check('ward: a cable from each pylon to the next, and the console\'s cable to one of them', all(cab) and len(set(cab)) == 4 and sum(1 for f in fed if f == '1b') == 1, (cab, fed))
@@ -1404,6 +1406,11 @@ for _k, _model in (('generator', 'rift_generator'), ('spire', 'rift_spire'), ('d
     globals().setdefault('_BODY_SAMPLE', {})[_k] = _sample
 
 check('spire: on all three catwalks a pig shoved outward stops against the rail that is drawn', _n >= 18 and not _worst, _worst[:6])
+
+# 0.3.7.16 (CurseForge issue 2: "Rift cannot generate due to requirement for open air in front being blocked by its own
+# hitbox"): with its body standing, the Generator's own check of the air at its rift point passes
+_w = run(f'riftwalk body way {MACH["generator"][0]} {Y} 0', 1.0)
+check('generator: its own body does not block its rift point (the Lance uses the same point)', 'WAY rift point clear' in _w, _w[-80:])
 
 # 0.3.7.9: a machine broken at its controller (not unformed by its platform) takes its body blocks with it: nothing
 # unseen is left standing where the machine was

@@ -24,7 +24,7 @@ import json, math, os, sys
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 RES = os.path.join(HERE, '..', 'src', 'main', 'resources')
-MODELS = ['rift_spire', 'rift_generator', 'rift_destabilizer', 'rift_gate', 'rift_gate_large', 'chrono_loom', 'courier_tube']
+MODELS = ['rift_spire', 'rift_generator', 'rift_destabilizer', 'rift_gate', 'rift_gate_large', 'chrono_loom', 'courier_tube', 'ward_pylon']
 G = 8                                   # voxels per block
 STILL = ('lift',)                       # node animations small enough to stand in for the part at rest
 MOVE_T, MOVE_R = 0.6, 0.2               # a clip that carries a node further than this (blocks, radians) makes it a moving part
@@ -79,6 +79,10 @@ def flatten(model, name, addon=False, pose=None):
         if addon and hide.startswith('addon:') and hide[6:] in STRUCT:
             return
         if n.get('name') in skip:
+            return
+        # 0.3.7.12 (owner: "door to spire control room is blocked"): a door that slides open for whoever walks up to
+        # it is not part of the body. Taken at rest (shut) it was a wall across its own doorway
+        if str(n.get('anim') or '').startswith('slide'):
             return
         T2 = T + R @ np.array(n.get('pos', [0, 0, 0]), dtype=float); R2 = R @ rxyz(n.get('rot', [0, 0, 0]))
         d = delta.get(n.get('name'))
@@ -160,6 +164,29 @@ def headroom(v, walk):
         a[x0:x0 + G, b0:b1, z0:z0 + G] &= ~hanging[:, None, :]
     return np.argwhere(a) + lo
 
+def shaft(v, ladders):
+    """0.3.7.12 (owner: "Can't get to the top of the ladder"): a climber's way. Nothing in a ladder's own cells, nor in
+    the two cells over the top of a ladder run, where a climber's body is as he comes off it (the stiles that stand
+    up past a deck, a cage hoop, a rung drawn past the last ladder block)."""
+    if not ladders:
+        return v
+    clear = set()
+    for (cx, cy, cz) in ladders:
+        clear.update(((cx, cy, cz), (cx, cy + 1, cz), (cx, cy + 2, cz)))
+    keep = np.array([(int(x) >> 3, int(y) >> 3, int(z) >> 3) not in clear for x, y, z in v])
+    return v[keep]
+
+def treads(v, own):
+    """0.3.7.13 (owner: "we can't walk up the stairs. On the Rift generator, you have to jump up manually"): a stair
+    cell's own block is two half-block steps, each just within a walker's reach. A tread drawn an eighth proud of
+    it, at the nose of the upper step, made that rise five eighths, which cannot be walked. Nothing stands in the
+    first quarter block over a stair cell; rails and stringers beside the stair are still there above that."""
+    over = {(c[0], c[1] + 1, c[2]) for c, k in own.items() if k == 'step'}
+    if not over:
+        return v
+    keep = np.array([not ((int(x) >> 3, int(y) >> 3, int(z) >> 3) in over and (int(y) & 7) < 2) for x, y, z in v])
+    return v[keep]
+
 def opening(v, model):
     """A gate's way through: nothing in line with its opening, at any depth."""
     cells_ = (model.get('gate') or {}).get('opening')
@@ -225,7 +252,7 @@ def main():
         for addon in ((False, True) if has_variant(model) else (False,)):
             for suffix, pose in POSES.get(base, {'': None}).items():
                 boxes = flatten(model, base, addon, pose); v0 = voxels(boxes); full = len(v0)
-                v0 = opening(headroom(v0, walk), model); lines = []; n = 0
+                v0 = treads(shaft(opening(headroom(v0, walk), model), ladders), own); lines = []; n = 0
                 name = base + ('_addon' if addon else '') + suffix
                 for turn_ in (0, 90, 180, 270):
                     c = cells(turn(v0, turn_)); n = len(c)
@@ -234,6 +261,23 @@ def main():
                         lines.append('%d %d %d %s' % (dx, dy, dz, ' '.join('%d%d%d%d%d%d' % b for b in bx)))
                 path = os.path.join(RES, 'riftwalk_shapes', name + '_body.txt')
                 open(path, 'w').write('\n'.join(lines) + '\n')
+                if base == 'chrono_loom' and not addon and not suffix:
+                    # 0.3.7.16 (CurseForge issue 3: the Loom's console has the wrong hitbox): the Loom's desk is drawn on
+                    # whichever side the block entity stood it, so it gets a body of its own for each side: the model
+                    # without the desk, plus the desk turned as the renderer turns it (YP by -deskSide.toYRot())
+                    keep = SKIP_NAMES.pop(base); desk_and_all = voxels(flatten(model, base, addon, pose)); SKIP_NAMES[base] = keep
+                    rest = set(map(tuple, voxels(boxes)))
+                    desk = np.array([t for t in map(tuple, desk_and_all) if t not in rest], dtype=int).reshape(-1, 3)
+                    for d in (0, 90, 180, 270):
+                        both = np.concatenate([v0, turn(desk, d)]) if len(desk) else v0
+                        both = np.unique(both, axis=0)
+                        dl = []
+                        for turn_ in (0, 90, 180, 270):
+                            dl.append('# %d' % turn_)
+                            for (dx, dy, dz), bx in sorted(cells(turn(both, turn_)).items()):
+                                dl.append('%d %d %d %s' % (dx, dy, dz, ' '.join('%d%d%d%d%d%d' % b for b in bx)))
+                        open(os.path.join(RES, 'riftwalk_shapes', '%s_d%d_body.txt' % (base, d)), 'w').write('\n'.join(dl) + '\n')
+                    print('%-24s desk %d voxels, four sides' % (base, len(desk)))
                 drawn = set(cells(v0).keys())
                 bare = sorted(c for c, k in own.items() if k == 'solid' and c not in drawn)
                 print('%-24s %5d boxes  %7d voxels (%d cut)  %5d cells  %4d KB  walk cells %d  solid cells with nothing drawn %d' % (

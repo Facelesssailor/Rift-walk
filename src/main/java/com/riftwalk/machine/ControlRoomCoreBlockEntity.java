@@ -100,6 +100,7 @@ public class ControlRoomCoreBlockEntity extends BlockEntity {
       String title = "";
       // not saved
       boolean live, connected = true;
+      boolean run;       // 0.3.7.14: the machine is doing something (charging, open, field up), not just linked
       @Nullable
       ResourceKey<Level> ticketDim;
       long ticketChunk = Long.MIN_VALUE;
@@ -1295,6 +1296,26 @@ public class ControlRoomCoreBlockEntity extends BlockEntity {
       return alarm;
    }
 
+   /**
+    * 0.3.7.14 (owner: the wall is "green if it's connected, but just a prompt if it's online or running"): whether a
+    * linked machine is at work. Read off the outputs every machine already reports to its lamps: a rift or gate
+    * open, a charge running up, a field up, a Lance armed, a tube or a ward switched on, a Loom spun up.
+    */
+   private static final java.util.Set<String> RUN_KEYS = java.util.Set.of("rift_open", "charging", "closing", "bubble", "armed", "locked", "cooling",
+      "courier_on", "courier_flight", "ward_on", "ward_live", "gate_on", "gate_pass", "loom_spun", "loom_hold");
+
+   private boolean runningOf(ServerLevel l, Bay b) {
+      ServerLevel ml = l.getServer().getLevel(b.dim);
+      if (ml != null && ml.isLoaded(b.machine) && ml.getBlockEntity(b.machine) instanceof LinkHost h) {
+         for (LinkHost.Channel c : h.linkChannels()) {
+            if (!c.input() && RUN_KEYS.contains(c.key()) && h.linkOutput(c) > 0) {
+               return true;
+            }
+         }
+      }
+      return false;
+   }
+
    private boolean roomAlarm;
 
    /**
@@ -1313,8 +1334,10 @@ public class ControlRoomCoreBlockEntity extends BlockEntity {
             l1 = got.length > 2 ? got[2] : "";
             alarm = this.alarmOf(l, b);
          }
+         boolean run = !b.free() && b.live && this.runningOf(l, b);
          any |= alarm;
-         if (alarm != b.alarm || !l0.equals(b.line0) || !l1.equals(b.line1)) {
+         if (alarm != b.alarm || run != b.run || !l0.equals(b.line0) || !l1.equals(b.line1)) {
+            b.run = run;
             b.alarm = alarm;
             b.line0 = l0;
             b.line1 = l1;
@@ -1344,13 +1367,13 @@ public class ControlRoomCoreBlockEntity extends BlockEntity {
    }
 
    /** For the renderer: what the overview wall shows for one bay. */
-   public record WallBay(String kind, String title, String line0, String line1, boolean free, boolean live, boolean alarm, boolean station, boolean hold) {
+   public record WallBay(String kind, String title, String line0, String line1, boolean free, boolean live, boolean alarm, boolean station, boolean hold, boolean running) {
    }
 
    public List<WallBay> wallBays() {
       List<WallBay> out = new ArrayList<>();
       for (Bay b : this.bays) {
-         out.add(new WallBay(!b.station.isEmpty() ? b.station : b.kind, b.title, b.line0, b.line1, b.free(), b.live, b.alarm, !b.station.isEmpty(), b.hold));
+         out.add(new WallBay(!b.station.isEmpty() ? b.station : b.kind, b.title, b.line0, b.line1, b.free(), b.live, b.alarm, !b.station.isEmpty(), b.hold, b.run && b.live));
       }
       return out;
    }
@@ -1637,7 +1660,10 @@ public class ControlRoomCoreBlockEntity extends BlockEntity {
       l.playSound(null, this.worldPosition, net.minecraft.sounds.SoundEvents.ANVIL_PLACE, net.minecraft.sounds.SoundSource.BLOCKS, 0.8F, 0.7F);
       for (ServerPlayer p : l.getPlayers(q -> q.distanceToSqr(this.worldPosition.getCenter()) < 48.0 * 48.0)) {
          BlockPos feet = p.blockPosition();
-         if (l.getBlockState(feet).blocksMotion() || l.getBlockState(feet.above()).blocksMotion()) {
+         // 0.3.7.16 (review of what a machine's body blocks changed): only someone a block of the new room has closed in is
+         // moved to its door. blocksMotion() is true of every body block, whatever its shape, so a player standing on
+         // any machine within 48 blocks was taken there too
+         if (!l.noCollision(p, p.getBoundingBox().deflate(0.05))) {
             BlockPos to = this.worldPosition.relative(f.getOpposite());
             p.teleportTo(l, to.getX() + 0.5, to.getY(), to.getZ() + 0.5, java.util.Set.of(), p.getYRot(), p.getXRot());
          }
@@ -1814,7 +1840,7 @@ public class ControlRoomCoreBlockEntity extends BlockEntity {
                if (seen.add(n)) {
                   todo.add(n);
                }
-            } else if (!ns.isAir()) {
+            } else if (!ModelBody.air(ns)) {             // 0.3.7.16: a cable that passes a machine's body is not plugged into it
                RiftLinkEvents.Machine m = RiftLinkEvents.machineAt(l, n);
                if (m != null) {
                   found.putIfAbsent(m.pos().immutable(), m.kind());
@@ -1948,6 +1974,7 @@ public class ControlRoomCoreBlockEntity extends BlockEntity {
          e.putString("Station", b.station);
          e.putBoolean("Hold", b.hold);
          e.putBoolean("Alarm", b.alarm);
+         e.putBoolean("Run", b.run);
          e.putString("L0", b.line0);
          e.putString("L1", b.line1);
          if (b.machine != null && b.dim != null) {
@@ -1995,6 +2022,7 @@ public class ControlRoomCoreBlockEntity extends BlockEntity {
          b.station = e.getString("Station");
          b.hold = e.getBoolean("Hold");
          b.alarm = e.getBoolean("Alarm");
+         b.run = e.getBoolean("Run");
          b.line0 = e.getString("L0");
          b.line1 = e.getString("L1");
          if (e.contains("Machine")) {

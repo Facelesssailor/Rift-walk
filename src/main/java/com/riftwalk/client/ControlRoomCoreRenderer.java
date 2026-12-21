@@ -30,6 +30,9 @@ public class ControlRoomCoreRenderer implements BlockEntityRenderer<ControlRoomC
 
    @Override
    public void render(ControlRoomCoreBlockEntity be, float pt, PoseStack ps, MultiBufferSource buf, int light, int overlay) {
+      if (!InWorld.is(be)) {
+         return;          // 0.3.7.16: a guide book's stand-in, not a machine in the world
+      }
       if (be.designed() && be.getLevel() != null) {
          this.overviewWall(be, ps, buf, be.getLevel().getGameTime() + pt);
       }
@@ -102,7 +105,7 @@ public class ControlRoomCoreRenderer implements BlockEntityRenderer<ControlRoomC
       for (int i = 0; i < n; i++) {
          var b = bays.get(i);
          alarms += b.alarm() ? 1 : 0;
-         int c = b.alarm() ? (flash ? RED_HI : RED) : (b.free() ? IDLE : (b.live() ? GREEN : AMBER_C));
+         int c = tone(b, flash, time);
          rect(q, m, 0.15F + i * tw + 0.05F, 0.15F, 0.15F + (i + 1) * tw - 0.05F, 0.85F, 0.004F, c);
       }
       // the cards
@@ -112,10 +115,15 @@ public class ControlRoomCoreRenderer implements BlockEntityRenderer<ControlRoomC
       for (int i = 0; i < n; i++) {
          var b = bays.get(i);
          float x0 = 0.15F + (i % cols) * cw + 0.08F, y0 = 1.85F + (i / cols) * ch + 0.08F, x1 = x0 + cw - 0.16F, y1 = y0 + ch - 0.16F;
-         int c = b.alarm() ? (flash ? RED_HI : RED) : (b.free() ? IDLE : (b.live() ? GREEN : AMBER_C));
+         int c = tone(b, flash, time);
          rect(q, m, x0, y0, x1, y1, 0.004F, c);
          rect(q, m, x0 + 0.06F, y0 + 0.06F, x1 - 0.06F, y1 - 0.06F, 0.006F, CARD);
          rect(q, m, x0 + 0.12F, y1 - 0.42F, x1 - 0.12F, y1 - 0.12F, 0.008F, c);
+         if (b.running() && !b.alarm()) {
+            // a bright block runs along the state bar of a machine at work
+            float bw = x1 - x0 - 0.24F, seg = Math.min(0.5F, bw * 0.25F), at = (time * 0.035F + i * 0.37F) % 1.0F * (bw - seg);
+            rect(q, m, x0 + 0.12F + at, y1 - 0.42F, x0 + 0.12F + at + seg, y1 - 0.12F, 0.009F, 0xFFD8FFE2);
+         }
       }
       // the words (after the quads, drawn a little nearer)
       net.minecraft.client.gui.Font font = net.minecraft.client.Minecraft.getInstance().font;
@@ -134,10 +142,33 @@ public class ControlRoomCoreRenderer implements BlockEntityRenderer<ControlRoomC
             text(font, ps, buf, b.line0(), x0 + 0.18F, y0 + 0.62F, 0.26F, DIM, tw2);
             text(font, ps, buf, b.line1(), x0 + 0.18F, y0 + 0.98F, 0.26F, DIM, tw2);
          }
-         String state = b.alarm() ? "ALARM" : (b.free() ? (b.hold() ? "UNLINKED" : "FREE") : (b.live() ? "ONLINE" : "NO SIGNAL"));
+         String state = b.alarm() ? "ALARM" : (b.free() ? (b.hold() ? "UNLINKED" : "FREE") : (b.live() ? (b.running() ? "RUNNING" : "STANDBY") : "NO SIGNAL"));
          text(font, ps, buf, state, (x0 + x1) / 2.0F - font.width(state) * 0.24F / 18.0F, y1 - 0.37F, 0.24F, 0xFF081014, tw2);
       }
       ps.popPose();
+   }
+
+   // 0.3.7.14 (owner: "a more obvious way to show things are online. Or like running"): linked and idle is a quiet
+   // blue STANDBY; green is kept for a machine at work, and it breathes. Amber is still no signal, red an alarm
+   private static final int STANDBY = 0xFF3A6E96, RUN_LO = 0xFF2FA85C, RUN_HI = 0xFF7CFF9E;
+
+   private static int tone(ControlRoomCoreBlockEntity.WallBay b, boolean flash, float time) {
+      if (b.alarm()) {
+         return flash ? RED_HI : RED;
+      }
+      if (b.free()) {
+         return IDLE;
+      }
+      if (!b.live()) {
+         return AMBER_C;
+      }
+      if (!b.running()) {
+         return STANDBY;
+      }
+      float k = 0.5F + 0.5F * net.minecraft.util.Mth.sin(time * 0.16F);
+      int r = (int)net.minecraft.util.Mth.lerp(k, RUN_LO >> 16 & 255, RUN_HI >> 16 & 255), g = (int)net.minecraft.util.Mth.lerp(k, RUN_LO >> 8 & 255, RUN_HI >> 8 & 255),
+         bl = (int)net.minecraft.util.Mth.lerp(k, RUN_LO & 255, RUN_HI & 255);
+      return 0xFF000000 | r << 16 | g << 8 | bl;
    }
 
    private static void rect(VertexConsumer q, org.joml.Matrix4f m, float x0, float y0, float x1, float y1, float z, int argb) {

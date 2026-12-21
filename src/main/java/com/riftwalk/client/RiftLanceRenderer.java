@@ -71,6 +71,9 @@ public class RiftLanceRenderer implements BlockEntityRenderer<RiftLanceBlockEnti
    }
 
    public void render(RiftLanceBlockEntity var1, float var2, PoseStack var3, MultiBufferSource var4, int var5, int var6) {
+      if (!InWorld.is(var1)) {
+         return;          // 0.3.7.16: a guide book's stand-in, not a machine in the world
+      }
       if (var1.getLevel() != null) {
          this.framePt = var2;
          BlockState var7 = var1.getBlockState();

@@ -32,6 +32,9 @@ public class CorridorMouthRenderer implements BlockEntityRenderer<CorridorMouthB
 
    @Override
    public void render(CorridorMouthBlockEntity be, float pt, PoseStack ps, MultiBufferSource buffers, int light, int overlay) {
+      if (!com.riftwalk.client.InWorld.is(be)) {
+         return;          // 0.3.7.16: a guide book's stand-in, not a machine in the world
+      }
       GatePortal.Shape shape = RiftGateRenderer.portalShape();
       if (shape == null || be.getLevel() == null || StartupFx.level() < 1) {
          return;

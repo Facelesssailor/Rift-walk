@@ -983,7 +983,8 @@ public class RiftProjectorBlockEntity extends BlockEntity implements LinkHost, M
 
    /** 0.3.7.9: where the Generator's model stands, for the blocks that make all of it solid (null: not formed). */
    public ModelBody.Spec bodySpec() {
-      return this.formed ? new ModelBody.Spec(this.worldPosition, ModelBody.variant("rift_generator"), Math.round(180.0F - this.getFacing().toYRot())) : null;
+      // 0.3.7.16: a wrecked Generator is drawn as its wreck, and its deck has fallen: no body of the whole machine over it
+      return this.formed && !this.isWrecked() ? new ModelBody.Spec(this.worldPosition, ModelBody.variant("rift_generator"), Math.round(180.0F - this.getFacing().toYRot())) : null;
    }
 
    @Override
