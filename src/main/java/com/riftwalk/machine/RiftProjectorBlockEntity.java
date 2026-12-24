@@ -2879,6 +2879,7 @@ public class RiftProjectorBlockEntity extends BlockEntity implements LinkHost, M
 
    // 2.137: the other creatures an ALL shot strikes. Each gets its own exit tear when the far side opens
    private final java.util.List<UUID> lanceExtras = new java.util.ArrayList<>();
+   private boolean lanceWarded;
 
    public void lanceExtras(java.util.List<UUID> var1) {
       this.lanceExtras.clear();
@@ -2898,6 +2899,7 @@ public class RiftProjectorBlockEntity extends BlockEntity implements LinkHost, M
          return false;
       }
 
+      this.lanceWarded = false;
       this.lanceExtras.clear();
       this.lanceMode = true;
       this.lanceShooter = var1.getUUID();
@@ -2945,6 +2947,11 @@ public class RiftProjectorBlockEntity extends BlockEntity implements LinkHost, M
       if (var3 != null && var3.isAlive()) {
          ServerLevel var11 = (ServerLevel)var3.level();
          Vec3 var12 = var3.position().add(0.0, var3.getBbHeight() * 0.6, 0.0);
+         if (Wards.covers(var11, var3.position().add(0.0, 0.1, 0.0), Wards.RIFTS)) {
+            // 1.0.0: the Lance does not reach into a ward that keeps rifts out; the shot is refused and the ward takes no load
+            this.lanceWarded = true;
+            return false;
+         }
          Vec3 var7 = orbitalSpot(var11, var3, var12);
          boolean orbital = var7 != null;
          if (var7 == null) {
@@ -2975,6 +2982,9 @@ public class RiftProjectorBlockEntity extends BlockEntity implements LinkHost, M
                   continue;
                }
                ServerLevel olv = (ServerLevel)other.level();
+               if (Wards.covers(olv, other.position().add(0.0, 0.1, 0.0), Wards.RIFTS)) {
+                  continue;      // 1.0.0: a warded creature is left alone, and the ward feels nothing
+               }
                Vec3 aim = other.position().add(0.0, other.getBbHeight() * 0.6, 0.0);
                Vec3 from = orbitalSpot(olv, other, aim);
                if (from == null) {
@@ -3062,7 +3072,8 @@ public class RiftProjectorBlockEntity extends BlockEntity implements LinkHost, M
       if (var2 && this.lanceCost > 0) {
          this.setEnergyStored(this.energy.getEnergyStored() + this.lanceCost);
          if (this.lancePanel != null && var1.getBlockEntity(this.lancePanel) instanceof RiftLanceBlockEntity var8) {
-            var8.onLanceResult(false, "ui.riftwalk.lance.status.aborted", "");
+            // 1.0.0: say why, when it was a ward that turned the shot away
+            var8.onLanceResult(false, this.lanceWarded ? "ui.riftwalk.lance.status.warded" : "ui.riftwalk.lance.status.aborted", this.lanceWarded ? this.lanceTargetName : "");
          }
       }
 

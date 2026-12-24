@@ -66,7 +66,11 @@
     {
       "type": "patchouli:text",
       "title": "Overload",
-      "text": "If its store sits full while open with nothing drawing the power off, strain builds (the right-hand gauge on its status board) and it overloads: alarms sound and the controls lock. Walk in through the sliding door at the front of the plinth, open the door in the back wall of the room and pull the $(item)override lever$() within a minute, or the sky cracks: the head is blown off, the column snaps and topples, pylons and catwalks come down, and the Spire lies wrecked and burnt out for two minutes before it rebuilds."
+      "text": "If its store sits full while open with nothing drawing the power off, strain builds (the right-hand gauge on its status board) and it overloads: alarms sound and the controls lock."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Walk in through the sliding door at the front of the plinth, open the door in the back wall of the room and pull the $(item)override lever$() within a minute, or the sky cracks: the head is blown off, the column snaps and topples, pylons and catwalks come down, and the Spire lies wrecked and burnt out for two minutes before it rebuilds."
     },
     {
       "type": "patchouli:text",
@@ -81,7 +85,11 @@
     {
       "type": "patchouli:text",
       "title": "Under the Tear",
-      "text": "Gravity is light under an open tear: you fall slower and jump higher, and dropped items float. A wind blows in toward the line beneath it, carrying leaves, grass and dust (it never pushes you). Animals stare and bolt, endermen gather, villagers hide. In rain the drops fall upward.$(br2)$(item)Rift Crystals$() grow on the ground there; mine them for $(item)Rift Shards$(). They crack apart once it closes. Now and then endermites, or a cache from the far side, come through."
+      "text": "Gravity is light under an open tear: you fall slower and jump higher, and dropped items float. A wind blows in toward the line beneath it, carrying leaves, grass and dust (it never pushes you). Animals stare and bolt, endermen gather, villagers hide. In rain the drops fall upward."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(item)Rift Crystals$() grow on the ground there; mine them for $(item)Rift Shards$(). They crack apart once it closes. Now and then endermites, or a cache from the far side, come through."
     },
     {
       "type": "patchouli:text",
@@ -106,7 +114,11 @@
     {
       "type": "patchouli:text",
       "title": "Lights & Controls",
-      "text": "With $(l)Create Controlling$() the desk goes flat with a console in its middle: gauges for its charge and strain, charging, sky open and fault lamps, the guarded TEAR switch. Its switches follow the machine. With $(l)Create: Lights & Controls$() the room's breaker is a gear switch in a frame on the wall, the desk's stop its $(item)Emergency Button$() with a caged lamp on the other side, and two more lamps hang from the room's ceiling: red for a fault, orange while the sky is torn."
+      "text": "With $(l)Create Controlling$() the desk goes flat with a console in its middle: gauges for its charge and strain, charging, sky open and fault lamps, the guarded TEAR switch. Its switches follow the machine."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "With $(l)Create: Lights & Controls$() the room's breaker is a gear switch in a frame on the wall, the desk's stop its $(item)Emergency Button$() with a caged lamp on the other side, and two more lamps hang from the room's ceiling: red for a fault, orange while the sky is torn."
     }
   ]
 }

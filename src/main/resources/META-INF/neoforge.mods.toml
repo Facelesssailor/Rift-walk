@@ -5,7 +5,7 @@ issueTrackerURL="https://github.com/Facelesssailor/Rift-walk/issues"
 
 [[mods]]
 modId="riftwalk"
-version="0.3.7.17"
+version="1.0.0"
 displayName="Rift Walk"
 logoFile="riftwalk_logo.png"
 displayURL="https://github.com/Facelesssailor/Rift-walk"

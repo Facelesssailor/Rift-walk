@@ -454,7 +454,15 @@ public final class Fx {
     * Smoke-light ribbons: broad bands with a soft body and one bright edge, sweeping round an upright axis and rising.
     * centre is the foot of the swirl; radius, rise and width are in blocks.
     */
+   /** Ribbons round an upright axis (rising). */
    public static void ribbons(VertexConsumer g, Matrix4f m, Vec3 cam, Vec3 centre, float radius, float rise, float width, int count, float[] glow, float[] edge, float alpha, float t, long seed) {
+      ribbons(g, m, cam, centre, radius, rise, width, count, glow, edge, alpha, t, seed, new Vec3(0, 1, 0));
+   }
+
+   /** 0.3.7.20: ribbons spiralling round any axis: they wind round it and travel along it (the Generator's lie along its beam). */
+   public static void ribbons(VertexConsumer g, Matrix4f m, Vec3 cam, Vec3 centre, float radius, float rise, float width, int count, float[] glow, float[] edge, float alpha, float t, long seed, Vec3 axis) {
+      Vec3 ru = axis.cross(Math.abs(axis.y) > 0.9 ? new Vec3(0, 0, 1) : new Vec3(0, 1, 0)).normalize();
+      Vec3 rv = ru.cross(axis).normalize();
       if (alpha <= 0.003F) {
          return;
       }
@@ -474,10 +482,10 @@ public final class Fx {
             float f = j / 32.0F;
             double ang = ph + spin * (t * 0.04F + f * span);
             float rr = r0 * (0.55F + 0.75F * f), up = rs * (f * 0.8F + life * 0.7F);
-            Vec3 p = centre.add(Math.cos(ang) * rr, up, Math.sin(ang) * rr);
+            Vec3 out = ru.scale(Math.cos(ang)).add(rv.scale(Math.sin(ang)));
+            Vec3 p = centre.add(out.scale(rr)).add(axis.scale(up));
             float ww = w * swell(f);
-            Vec3 out = new Vec3(Math.cos(ang), 0.0, Math.sin(ang));
-            Vec3 pe = p.add(out.scale(ww * 0.45F)).add(0.0, ww * 0.2F, 0.0);
+            Vec3 pe = p.add(out.scale(ww * 0.45F)).add(axis.scale(ww * 0.2F));
             if (prev != null) {
                taper(g, m, cam, prev, p, pw, ww, glow, 0.28F * al);
                taper(g, m, cam, prevEdge, pe, pw * 0.12F + 0.02F, ww * 0.12F + 0.02F, edge, 0.9F * al);

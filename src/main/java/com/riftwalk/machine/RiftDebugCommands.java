@@ -53,6 +53,42 @@ public final class RiftDebugCommands {
                   return 1;
                }))
                .then(
+                  // 0.3.7.18: work a machine's controls from a command, as its desks would: the machine at pos, an input
+                  // by its key, a value 0 to 15. With no key, lists the machine's inputs and outputs. For tests and for
+                  // setting up screenshots; operators only, like the rest of these
+                  Commands.literal("link").then(Commands.argument("pos", net.minecraft.commands.arguments.coordinates.BlockPosArgument.blockPos())
+                     .executes(c -> {
+                        net.minecraft.server.level.ServerLevel lv = c.getSource().getLevel();
+                        if (!(lv.getBlockEntity(net.minecraft.commands.arguments.coordinates.BlockPosArgument.getBlockPos(c, "pos")) instanceof LinkHost h)) {
+                           c.getSource().sendSuccess(() -> net.minecraft.network.chat.Component.literal("LINK no machine"), false);
+                           return 0;
+                        }
+                        StringBuilder sb = new StringBuilder("LINK");
+                        for (LinkHost.Channel ch : h.linkChannels()) {
+                           sb.append(' ').append(ch.input() ? "in:" : "out:").append(ch.key()).append('=').append(ch.input() ? h.linkSwitch(ch) : h.linkOutput(ch));
+                        }
+                        c.getSource().sendSuccess(() -> net.minecraft.network.chat.Component.literal(sb.toString()), false);
+                        return 1;
+                     })
+                     .then(Commands.argument("key", com.mojang.brigadier.arguments.StringArgumentType.word())
+                        .then(Commands.argument("value", com.mojang.brigadier.arguments.IntegerArgumentType.integer(0, 15)).executes(c -> {
+                           net.minecraft.server.level.ServerLevel lv = c.getSource().getLevel();
+                           String key = com.mojang.brigadier.arguments.StringArgumentType.getString(c, "key");
+                           int v = com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(c, "value");
+                           if (lv.getBlockEntity(net.minecraft.commands.arguments.coordinates.BlockPosArgument.getBlockPos(c, "pos")) instanceof LinkHost h) {
+                              for (LinkHost.Channel ch : h.linkChannels()) {
+                                 if (ch.input() && ch.key().equals(key)) {
+                                    h.linkInput(ch, v > 0 ? 0 : 15, v, v > 0 ? 0L : 100L);
+                                    c.getSource().sendSuccess(() -> net.minecraft.network.chat.Component.literal("LINK " + key + " <- " + v), false);
+                                    return 1;
+                                 }
+                              }
+                           }
+                           c.getSource().sendSuccess(() -> net.minecraft.network.chat.Component.literal("LINK no such input"), false);
+                           return 0;
+                        }))))
+               )
+               .then(
                   Commands.literal("body")
                      .requires(var0x -> var0x.hasPermission(2))
                      // 0.3.7.16: the checks a machine makes of the world before it will work, asked of the machine at pos,

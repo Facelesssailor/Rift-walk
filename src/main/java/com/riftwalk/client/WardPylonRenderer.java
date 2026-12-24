@@ -336,11 +336,11 @@ public class WardPylonRenderer implements BlockEntityRenderer<WardPylonBlockEnti
        * into a circle and closes over the middle.
        */
       Vec3 at(double s, double phi) {
+         // 1.0.0 (owner: "adjust ward's field to just shoot straight up and down like a wall"): the veil stands straight
+         // up from the line between the pylons, which is the shape the ward really guards (everything above the ring).
+         // Before, it leaned in and closed over the middle like a dome.
          double bx = this.d.x * 0.5 * s, by = this.d.y * 0.5 * s, bz = this.d.z * 0.5 * s;
-         double rx = bx - this.cx, rz = bz - this.cz, len = Math.max(1.0E-4, Math.sqrt(rx * rx + rz * rz));
-         double k = smooth((float)(phi / Mth.HALF_PI / 0.6));
-         double hor = (len + (this.r - len) * k) * Math.pow(Math.max(0.0, Math.cos(phi)), this.power) / len;
-         return new Vec3(this.cx + rx * hor, by + (this.apexY - by) * Math.sin(phi), this.cz + rz * hor);
+         return new Vec3(bx, by + (this.apexY - by) * (phi / Mth.HALF_PI), bz);
       }
    }
 
@@ -380,7 +380,8 @@ public class WardPylonRenderer implements BlockEntityRenderer<WardPylonBlockEnti
             pz[k] = (float)p.z;
             float v = fade <= 0.0F && hem <= 0.01F ? 0.0F : veilAt(p.x + ox, p.y + oy, p.z + oz, time, scale);
             // pressed: the veil brightens low down on the side that took the blow
-            al[k] = lineOut * (v * fade * (1.0F + 1.6F * hit * Mth.cos(phi)) + 0.3F * hem);
+            // the wall thins out toward its top edge; it has no roof to close it
+            al[k] = lineOut * (v * fade * (1.0F + 1.6F * hit * Mth.cos(phi)) + 0.3F * hem) * Mth.clamp((Mth.HALF_PI - phi) / (0.22F * Mth.HALF_PI), 0.0F, 1.0F);
             wh[k] = Mth.clamp((v - 0.2F) * 2.2F, 0.0F, 0.75F);
             hm[k] = Mth.clamp(hem * 1.4F, 0.0F, 1.0F);
          }

@@ -456,7 +456,7 @@ public class RiftLanceBlockEntity extends BlockEntity implements LinkHost {
             int var10 = 0;
 
             for (LivingEntity var12 : (java.lang.Iterable<LivingEntity>)(Object)(var9)) {
-               if (var10++ >= 12 || var2.size() >= 48) {
+               if (var10++ >= (Integer)RiftConfig.get(RiftConfig.LANCE_CREATURES_PER_PLAYER) || var2.size() >= (Integer)RiftConfig.get(RiftConfig.LANCE_CREATURES_LISTED)) {
                   break;
                }
 
