@@ -230,11 +230,13 @@ public class LanceTearEntity extends Entity {
       Vec3 var3 = new Vec3(this.getBeam());
       Vec3 var4 = var2.add(var3);
       Entity var5 = this.target != null ? var1.getEntity(this.target) : null;
+      boolean sees = false;
       if (var5 != null && var5.isAlive() && var5.distanceToSqr(var2) < 1024.0) {
          Vec3 var6 = var5.position().add(0.0, var5.getBbHeight() * 0.6, 0.0);
          BlockHitResult var7 = clipSolid(var1, var2, var6);
          if (var7.getType() == Type.MISS) {
             var4 = var6;
+            sees = true;
          }
       }
 
@@ -242,7 +244,15 @@ public class LanceTearEntity extends Entity {
       Vec3 var18 = var4.add(var17.scale(3.0));
       BlockHitResult var8 = clipSolid(var1, var2, var18);
       Vec3 var9 = var8.getType() == Type.MISS ? var18 : var8.getLocation();
-      EntityHitResult var10 = ProjectileUtil.getEntityHitResult(
+      // 1.0.0 (owner: ALL "didn't kill all targeted"): a beam with a target it can see strikes that target. Before, it
+      // struck the first creature along its line, so in a herd two beams could land on one animal and a third go unhit.
+      final Entity aimed = sees ? var5 : null;
+      EntityHitResult var10 = aimed == null ? null : ProjectileUtil.getEntityHitResult(
+         var1, this, var2, var9, new AABB(var2, var9).inflate(1.0), var0 -> var0 == aimed && !var0.isSpectator()
+            && !(var0 instanceof Player var1x && var1x.isCreative()), 0.4F
+      );
+      if (var10 == null) {
+         var10 = ProjectileUtil.getEntityHitResult(
          var1,
          this,
          var2,
@@ -255,6 +265,12 @@ public class LanceTearEntity extends Entity {
             && !(var0 instanceof Player var1x && var1x.isCreative()),
          0.4F
       );
+      }
+      // 1.0.0 (owner: "make sure that it can't break the ward"): a ward with RIFTS on stops the Lance at its edge. Nothing
+      // inside is struck, and the ward takes no load from it (covers, not blocks), so no number of beams can trip a pylon.
+      if (var10 != null && com.riftwalk.machine.Wards.covers(var1, var10.getEntity().position().add(0.0, 0.1, 0.0), com.riftwalk.machine.Wards.RIFTS)) {
+         var10 = null;
+      }
       if (var10 != null) {
          var9 = var10.getLocation();
       }

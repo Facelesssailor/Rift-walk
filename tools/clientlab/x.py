@@ -18,3 +18,6 @@ elif a[0]=='click':
     xtest.fake_input(d,X.ButtonPress,b); d.sync(); time.sleep(0.1); xtest.fake_input(d,X.ButtonRelease,b); d.sync()
 elif a[0]=='btn':
     b=int(a[1]); xtest.fake_input(d,X.ButtonPress,b); d.sync(); time.sleep(0.12); xtest.fake_input(d,X.ButtonRelease,b); d.sync()
+elif a[0]=='press':      # press <x> <y> <seconds>: hold the left button down on a spot
+    xtest.fake_input(d,X.MotionNotify,x=int(a[1]),y=int(a[2])); d.sync(); time.sleep(0.25)
+    xtest.fake_input(d,X.ButtonPress,1); d.sync(); time.sleep(float(a[3])); xtest.fake_input(d,X.ButtonRelease,1); d.sync()

@@ -298,4 +298,12 @@ try:
 except ImportError:
     print('9 SKIPPED (numpy missing)')
 
+# 10 (0.3.7.19): a lone % in a lang string. The game reads every translated string as a format, and a % that is not
+# %s, %1$s or %% makes the whole line show as "Format error: ..." (seen in the Loom's Ponder: "At 85% the Loom").
+f10 = []
+for k, v in json.load(open(os.path.join(A, 'lang/en_us.json'))).items():
+    if re.search(r'%(?!(\d+\$)?s|%)', re.sub(r'%%', '', v)):
+        f10.append('%s: %s' % (k, v[:90]))
+report(10, 'lang: no lone % (shows as "Format error")', f10)
+
 print('RESULT:', 'CLEAN' if not bad else '%d checks have findings' % bad)

@@ -35,7 +35,7 @@
         ]
       },
       "enable_visualize": true,
-      "text": "A 5 by 5 floor of Rift Frames with the Destabilizer in the middle. The side you place it from becomes its front, where the controls go."
+      "text": "A 5 by 5 floor of Rift Frames, the Destabilizer in the middle. Its front is the side you place it from."
     },
     {
       "type": "patchouli:text",
@@ -50,7 +50,11 @@
     {
       "type": "patchouli:text",
       "title": "Remote Control",
-      "text": "With Create it has its own $(l)Redstone Link$() channels: sneak-use $(item)Rift Shards$() on it to tune them. A $(item)Lever$() runs it while on, a $(item)Stone Button$() is its emergency stop; hold Shift over a tuned shard for what it sends.$(br2)With $(l)Create Controlling$() its posts and board give way to a console stand at its front: gauges for its bubble and power, ready, no-power and fault lamps, its switch and stop; with $(l)Lights & Controls$() too, lamps either side, green ready and red fault."
+      "text": "With Create it has its own $(l)Redstone Link$() channels: sneak-use $(item)Rift Shards$() on it to tune them. A $(item)Lever$() runs it while on, a $(item)Stone Button$() is its emergency stop; hold Shift over a tuned shard for what it sends."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "With $(l)Create Controlling$() its posts and board give way to a console stand at its front: gauges for its bubble and power, ready, no-power and fault lamps, its switch and stop; with $(l)Lights & Controls$() too, lamps either side, green ready and red fault."
     },
     {
       "type": "patchouli:text",

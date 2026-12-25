@@ -72,4 +72,36 @@ A real Minecraft client runs here on a virtual screen (Xvfb, software OpenGL), j
 - The client lab does not yet walk the machines, click their desks or run them; the owner's client pass still covers that.
 
 - The test run does not restart the server (rule 7 is not automated yet).
-- The Generator's full run-up to an open rift is not in the test run; only its rift point check is.
+- The Generator's full run-up to an open rift is in the test run since 0.3.7.19.
+
+## Page screenshots (20 December 2026)
+
+`tools/clientlab/make_shots.py` writes a copy of the test run with camera stops in it: the test run brings each
+machine to its working state by its own steps, and at each stop a spectator client (1600 x 900, `run_client_hd.sh`,
+display :78, HUD off) is put at four corners by day and by night and a still is taken. About 100 minutes.
+Framing: at a 50 degree field of view, stand about 0.55 of the subject's size out on each axis. Not reached yet:
+a Generator with a rift open, a Spire with its tear, the inside of a control room.
+
+## Page screenshots, second pass (20 December 2026, after the owner's notes)
+
+`tools/clientlab/showcase.py <jar> [gen spire gates ward loom]`: a natural world (seed 8423159), each machine alone on
+a levelled site 600 blocks from the next (Generator and Destabilizer together), run to its working state with
+`/riftwalk link <pos> <input> <value>` (0.3.7.18), shot from four corners at 11500, 12450 and 13600. 2560 x 1440,
+scaled to 1920 x 1080 for the page. Owner's rules for the set: one machine a picture (the Generator and Destabilizer
+are a pair), machines working, sunset or better light, nothing plain. A gate seals itself after a few minutes: shoot
+it first. A site cut into a hill shows a raw cliff: pick the corners that face away from it.
+
+## Added 21 Dec (0.3.7.19)
+
+- `tools/clientlab/pages.sh <jar>` photographs every guide book page whole (bk0.png ...) and the Loom Ponder's last
+  captions (lm.png). Look at them: text off the bottom of a page and "Format error" captions only show there.
+- `bug_screen.py` check 10: no lone % in a lang string (the game shows the whole line as "Format error").
+- The client lab's player must be in creative and must not be clicked while no screen is open: a stray click digs
+  straight down through the flat world.
+
+- `tools/restart_test.py` (21 Dec): the server-restart check. Run it with `/home/claude/logs/runrs.sh` on the jar that
+  is leaving. It does not yet include the Rift Gate, the ward or the control room.
+
+- Client lab camera work is done in spectator mode (`gamemode spectator Tester`): a creative player teleported into the
+  air falls to the ground before the still is taken. `tools/clientlab/b1.sh` and `b2.sh` are the check-list batches for
+  the Destabilizer and Generator, and for the Spire and Rift Gates: each still is logged with the server's state.

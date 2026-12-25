@@ -135,7 +135,7 @@ public final class RiftPonderPlugin implements PonderPlugin {
       s.world().showSection(u.select().position(c), Direction.DOWN);
       s.idle(15);
       say(s, u.vector().topOf(c), "Put the Ward Console within 128 blocks of them, and a Power Port or Kinetic Port touching it to feed it", 100, null, true);
-      say(s, u.vector().topOf(c), "MAINS wakes the pylons one by one. LINK joins them into a ring, crown to crown, and a veil closes over the top", 100, PonderPalette.GREEN, true);
+      say(s, u.vector().topOf(c), "MAINS wakes the pylons one by one. LINK joins them into a ring, crown to crown, and a wall of light rises along it", 100, PonderPalette.GREEN, true);
       say(s, u.vector().of(5.5, 4.0, 5.5), "Four layers switch on separately: RIFTS keeps rifts from being set down inside, TIME keeps Loom fields and time bubbles off, FIELDS keeps out a Destabilizer's field, INTRUDERS keeps hostile mobs out", 130, null, true);
       say(s, u.vector().of(8.5, 4.0, 2.5), "Whatever it keeps out loads the nearest pylons. One at full load trips and comes back by itself; trip it too often and it locks out until you reset it", 110, PonderPalette.RED, true);
       say(s, u.vector().of(8.5, 4.0, 2.5), "The guarded HOLD keeps it up past its limit, and then a pylon burns out and throws its load onto its neighbours", 100, PonderPalette.RED, false);
@@ -583,7 +583,7 @@ public final class RiftPonderPlugin implements PonderPlugin {
          .showText(120)
          .pointAt(var1.vector().of(7.5, 10.0, 7.5))
          .colored(PonderPalette.RED)
-         .text("Holding builds strain. At 85% the Loom lets go by itself and rests. With BYPASS thrown (red lamps) it holds on to 100% and tears itself out of true: the core is lost, time snaps forward, and it is down for two minutes")
+         .text("Holding builds strain. At 85 percent the Loom lets go by itself and rests. With BYPASS thrown (red lamps) it holds on to 100 percent and tears itself out of true: the core is lost, time snaps forward, and it is down for two minutes")
          .placeNearTarget()
          .attachKeyFrame();
       var0.idle(130);

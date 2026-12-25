@@ -80,6 +80,8 @@ public class RiftConfig {
    public static final IntValue LANCE_PANEL_RANGE;
    public static final BooleanValue LANCE_HITS_CREATURES;
    public static final IntValue LANCE_CREATURE_CHUNKS;
+   public static final IntValue LANCE_CREATURES_PER_PLAYER;
+   public static final IntValue LANCE_CREATURES_LISTED;
    public static final BooleanValue LANCE_HITS_BOSSES;
    public static final BooleanValue SPIRE_ENABLED;
    public static final BooleanValue BLOOM;
@@ -408,6 +410,16 @@ public class RiftConfig {
          .define("hitsCreatures", true);
       LANCE_CREATURE_CHUNKS = var0.comment("How many chunks round each player to list creatures from (only chunks that are loaded and ticking).")
          .defineInRange("creatureChunkRadius", 2, 0, 8);
+      // 1.0.0 (owner: "expand the target amount for the ALL on the lance"): the list was fixed at 12 round each player, 48 in all
+      LANCE_CREATURES_PER_PLAYER = var0.comment(
+            new String[]{
+               "How many creatures round each player the Lance lists, nearest first. ALL fires a beam at every creature",
+               "on the list, so this is also how many it can hit round one player in a single shot."
+            }
+         )
+         .defineInRange("creaturesPerPlayer", 32, 1, 128);
+      LANCE_CREATURES_LISTED = var0.comment("The most creatures the Lance lists in all, across every player. ALL never fires at more than this.")
+         .defineInRange("creaturesListed", 96, 1, 256);
       LANCE_HITS_BOSSES = var0.comment("Whether bosses (the Wither, the Ender Dragon and modded bosses) can be targeted.").define("hitsBosses", false);
       var0.pop();
       var0.push("riftSpire");

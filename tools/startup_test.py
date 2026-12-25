@@ -1412,6 +1412,21 @@ check('spire: on all three catwalks a pig shoved outward stops against the rail 
 _w = run(f'riftwalk body way {MACH["generator"][0]} {Y} 0', 1.0)
 check('generator: its own body does not block its rift point (the Lance uses the same point)', 'WAY rift point clear' in _w, _w[-80:])
 
+# 0.3.7.19 (TESTING.md rule 1): the Generator does its whole job with its body standing. Destabilizer field up, pumps,
+# pre-charge, a target, OPEN: the rift is asked for through the machine's own link inputs, as a player's desk would.
+_gx = MACH['generator'][0]; _dx = MACH['destabilizer'][0]
+def _lk(x, key, v, wait=1.0): return run(f'riftwalk link {x} {Y} 0 {key} {v}', wait)
+run(f'data merge block {_dx} {Y} 0 {{Energy:2000000}}', 0.5); run(f'data merge block {_gx} {Y} 0 {{Energy:2000000}}', 0.5)
+_lk(_dx, 'open', 15, 2); _lk(_dx, 'caps', 15); _lk(_gx, 'pumps', 15); _lk(_gx, 'precharge', 15, 28); _lk(_dx, 'ignite', 15, 27)
+run(f'data merge block {_gx} {Y} 0 {{TargetDim:"minecraft:overworld",TX:{_gx + 3000}.5d,TY:80.0d,TZ:0.5d}}', 0.6)
+_lk(_gx, 'open', 15, 3); _gs = ''
+for _i in range(45):
+    _gs = nbt(_gx, Y, 0, 'State') or ''
+    if 'OPEN' in _gs: break
+    time.sleep(2)
+check('generator: with its body standing it runs up and opens a rift (field, pumps, pre-charge, target, OPEN)', 'OPEN' in _gs, (_gs, (nbt(_gx, Y, 0, 'Status') or '')[-120:]))
+_lk(_gx, 'open', 0, 4); _lk(_dx, 'ignite', 0, 2)
+
 # 0.3.7.9: a machine broken at its controller (not unformed by its platform) takes its body blocks with it: nothing
 # unseen is left standing where the machine was
 if globals().get('_BODY_SAMPLE', {}).get('destabilizer'):

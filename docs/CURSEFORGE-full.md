@@ -79,7 +79,7 @@ A destabilizer only covers its own side's generator. Two rival ones within 64 bl
 
 The generator's fire-control panel, built into its control station. Pick any online player and press Seek: each sweep narrows the search (256 m, 64 m, 16 m, lock), and the Creatures tab can lock onto a mob in one sweep. Turn the key, lift the guard and press fire. The projector powers up in red while a crack runs open at its rift point, a second crack splits open near the target a few seconds early so they can see it coming, and then a red-white lance pours through. Whatever it hits dies, totems and all, and it burns through blocks except blast-proof ones like obsidian, so an obsidian room is real cover. Nothing breaks.
 
-A shot costs 250k FE with a 15-second recharge. Fire without a lock and it picks a random target, never you. It strikes on unclaimed land, your claims and your party's, never another team's claims, and party members are fair game. Pets, bosses, players with PvP off and anyone more than 20 blocks underground are safe. When idle, the scope is a radar of everything within 48 blocks.
+A shot costs 250k FE with a 15-second recharge. Fire without a lock and it picks a random target, never you. It strikes on unclaimed land, your claims and your party's, never another team's claims, and party members are fair game. Pets, bosses, players with PvP off, anyone more than 20 blocks underground and anything inside a ward with RIFTS on are safe. When idle, the scope is a radar of everything within 48 blocks.
 
 If the target is standing under a sky rift a Rift Spire is holding open, the second crack opens in the sky right above them instead, and the lance comes straight down out of the rift. That needs a clear drop to them; otherwise it opens beside them as usual. Turn off orbitalStrikes to keep every shot at ground level.
 
@@ -132,9 +132,9 @@ It runs off its own store (a million FE, 50,000 a shot). Nothing goes wrong unle
 
 ## The Ward
 
-A ring of pylons that keeps rift effects out of an area. Place three to sixteen Ward Pylons round the area, no more than 64 blocks apart, and a Ward Console within 128 blocks of them. MAINS wakes the pylons one after another; LINK joins them into a ring, strung crown to crown with lines of light, and a veil rises from the lines and closes over the top.
+A ring of pylons that keeps rift effects out of an area. Place three to sixteen Ward Pylons round the area, no more than 64 blocks apart, and a Ward Console within 128 blocks of them. MAINS wakes the pylons one after another; LINK joins them into a ring, strung crown to crown with lines of light, and a wall of light rises straight up from the lines, open to the sky.
 
-Four layers can be switched on separately: RIFTS stops rift generators from setting a rift down inside, TIME keeps Loom fields and core bubbles off anyone inside, FIELDS keeps out a Destabilizer's field, and INTRUDERS keeps hostile mobs out. Whatever the ward keeps out loads the nearest pylons. One at full load trips and comes back by itself after a while; trip it too often and it locks out until you reset it. Hold it up past its limit with the guarded HOLD and a pylon burns out and throws its load onto its neighbours.
+Four layers can be switched on separately: RIFTS stops rift generators from setting a rift down inside and turns the Rift Lance away from anything inside (the Lance puts no load on the ward), TIME keeps Loom fields and core bubbles off anyone inside, FIELDS keeps out a Destabilizer's field, and INTRUDERS keeps hostile mobs out. Whatever the ward keeps out loads the nearest pylons. One at full load trips and comes back by itself after a while; trip it too often and it locks out until you reset it. Hold it up past its limit with the guarded HOLD and a pylon burns out and throws its load onto its neighbours.
 
 ## The Rift Gate
 

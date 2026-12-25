@@ -1,0 +1,105 @@
+name: Package and release
+
+# Every push and pull request: check the jar in release/ against the source, and build the source zip.
+# Both files can be downloaded from the run's Artifacts.
+# A tag v<version> (or a manual run with a tag name): the same, then a GitHub release with the two files attached.
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Make a release for this tag (for example v1.0.0). Leave empty to only package.'
+        required: false
+        default: ''
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.ver.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Read the version
+        id: ver
+        run: |
+          v=$(sed -n 's/^[[:space:]]*version[[:space:]]*=[[:space:]]*"\([^"]*\)".*/\1/p' src/main/resources/META-INF/neoforge.mods.toml | head -1)
+          test -n "$v" || { echo "::error::no version in neoforge.mods.toml"; exit 1; }
+          echo "version=$v" >> "$GITHUB_OUTPUT"
+          echo "Version $v"
+
+      - name: Check the resource files
+        run: |
+          python3 - <<'PY'
+          import json, pathlib, sys
+          bad = 0
+          for p in pathlib.Path('src/main/resources').rglob('*.json'):
+              try:
+                  json.loads(p.read_text(encoding='utf-8'))
+              except Exception as e:
+                  print(f'::error file={p}::{e}'); bad += 1
+          print('json files with errors:', bad)
+          sys.exit(1 if bad else 0)
+          PY
+
+      - name: Check the jar
+        env:
+          V: ${{ steps.ver.outputs.version }}
+        run: |
+          jar="release/riftwalk-1.21.1-$V.jar"
+          test -f "$jar" || { echo "::error::$jar is missing. Copy the tested jar into release/."; exit 1; }
+          (cd release && sha256sum -c SHA256SUMS)
+          jv=$(unzip -p "$jar" META-INF/neoforge.mods.toml | sed -n 's/^[[:space:]]*version[[:space:]]*=[[:space:]]*"\([^"]*\)".*/\1/p' | head -1)
+          test "$jv" = "$V" || { echo "::error::the jar says version $jv, the source says $V"; exit 1; }
+          # the jar's resources must be the ones in this source tree
+          mkdir -p /tmp/jar && unzip -q "$jar" -d /tmp/jar
+          n=0
+          while IFS= read -r -d '' f; do
+            rel="${f#src/main/resources/}"
+            if ! cmp -s "$f" "/tmp/jar/$rel"; then echo "::error file=$f::differs from the copy in the jar"; n=$((n+1)); fi
+          done < <(find src/main/resources -type f -print0)
+          test "$n" = 0 || { echo "$n resource files differ: the jar was not built from this source"; exit 1; }
+          test -f "docs/CHANGELOG-$V.md" || { echo "::error::docs/CHANGELOG-$V.md is missing"; exit 1; }
+
+      - name: Make the source zip
+        env:
+          V: ${{ steps.ver.outputs.version }}
+        run: |
+          mkdir -p dist
+          git archive --format=zip --prefix="RiftWalk-$V-source/" -o "dist/RiftWalk-$V-source.zip" HEAD
+          cp "release/riftwalk-1.21.1-$V.jar" dist/
+          (cd dist && sha256sum * > SHA256SUMS.txt && cat SHA256SUMS.txt)
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: riftwalk-${{ steps.ver.outputs.version }}
+          path: dist/
+          if-no-files-found: error
+
+  release:
+    needs: package
+    if: startsWith(github.ref, 'refs/tags/v') || (github.event_name == 'workflow_dispatch' && inputs.tag != '')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: riftwalk-${{ needs.package.outputs.version }}
+          path: dist
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          V: ${{ needs.package.outputs.version }}
+          TAG: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
+        run: |
+          test "$TAG" = "v$V" || { echo "::error::tag $TAG does not match version $V"; exit 1; }
+          gh release create "$TAG" dist/* --target "$GITHUB_SHA" --title "Rift Walk $V" --notes-file "docs/CHANGELOG-$V.md"

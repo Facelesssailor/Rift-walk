@@ -72,7 +72,11 @@
     {
       "type": "patchouli:text",
       "title": "Lights & Controls",
-      "text": "With $(l)Create Controlling$() its desk stands on a pedestal: two consoles, its controls (gauges for its power and field, ready, rift open and fault lamps, the guarded rift switch and the stop) and its status board. Their switches follow the machine. With $(l)Create: Lights & Controls$() its breaker is an $(item)Industrial Gear Switch$() on the cabinet and the deck's stop its $(item)Emergency Button$()."
+      "text": "With $(l)Create Controlling$() its desk stands on a pedestal: two consoles, its controls (gauges for its power and field, ready, rift open and fault lamps, the guarded rift switch and the stop) and its status board. Their switches follow the machine."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "With $(l)Create: Lights & Controls$() its breaker is an $(item)Industrial Gear Switch$() on the cabinet and the deck's stop its $(item)Emergency Button$()."
     }
   ]
 }
