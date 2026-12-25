@@ -55,6 +55,9 @@ public final class Wards {
    private Wards() {
    }
 
+   /** How far above its pylons a ward reaches, and how tall its wall is drawn. */
+   public static final double HEIGHT = 160.0;
+
    static void declare(Level lv, WardConsoleBlockEntity console, List<Vec3> ring, int layers) {
       double[] xs = new double[ring.size()], zs = new double[ring.size()];
       double lo = Double.MAX_VALUE, hi = -Double.MAX_VALUE;
@@ -65,7 +68,7 @@ public final class Wards {
          hi = Math.max(hi, ring.get(i).y);
       }
       ACTIVE.computeIfAbsent(lv.dimension(), k -> new ConcurrentHashMap<>())
-         .put(console.getBlockPos().immutable(), new Ward(console, xs, zs, lo - 8.0, hi + 48.0, layers, lv.getGameTime()));
+         .put(console.getBlockPos().immutable(), new Ward(console, xs, zs, lo - 8.0, hi + HEIGHT, layers, lv.getGameTime()));
    }
 
    static void drop(Level lv, BlockPos console) {
