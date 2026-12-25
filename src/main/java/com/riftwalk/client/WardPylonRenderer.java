@@ -297,9 +297,15 @@ public class WardPylonRenderer implements BlockEntityRenderer<WardPylonBlockEnti
    // ---- 2.162: the veil
    private static final ImprovedNoise VEIN = new ImprovedNoise(RandomSource.create(7213L)), DRIFT = new ImprovedNoise(RandomSource.create(99173L));
 
-   /** How high the veil closes over a ring that reaches r from its middle. */
+   /** The wall thins out toward its top: full to 35 percent of the way up, then away smoothly to nothing at the top edge (owner, 24 Dec: "more fade out"). */
+   private static float topFade(float phi) {
+      float t = Mth.clamp((Mth.HALF_PI - phi) / (0.65F * Mth.HALF_PI), 0.0F, 1.0F);
+      return t * t * (3.0F - 2.0F * t);
+   }
+
+   /** How high the wall stands over its pylons: the same for every ring, and the same as the height it protects (owner, 24 Dec: "needs to extend higher"). */
    public static float veilHeight(float r) {
-      return Mth.clamp(1.15F * r, 30.0F, 150.0F);
+      return (float)com.riftwalk.machine.Wards.HEIGHT;
    }
 
    /**
@@ -352,7 +358,7 @@ public class WardPylonRenderer implements BlockEntityRenderer<WardPylonBlockEnti
       // the ring so the pieces meet row for row
       float cell = Mth.clamp(0.04F * r, 1.0F, 5.0F);
       double scale = Mth.clamp(r / 3.5F, 7.0F, 26.0F);
-      int rows = Mth.clamp(Mth.ceil(1.4F * h / (1.2F * cell)), 12, 40);
+      int rows = Mth.clamp(Mth.ceil(1.4F * h / (1.2F * cell)), 12, 96);
       int cols = Mth.clamp(Mth.ceil((float)Math.sqrt(d.x * d.x + d.z * d.z) * 0.5F / cell), 2, 16);
       // it spreads from the line: down to the ground in the first fifth of the way, up to the top over the whole of it
       float step = Mth.HALF_PI / rows, soft = 1.5F * step;
@@ -381,7 +387,7 @@ public class WardPylonRenderer implements BlockEntityRenderer<WardPylonBlockEnti
             float v = fade <= 0.0F && hem <= 0.01F ? 0.0F : veilAt(p.x + ox, p.y + oy, p.z + oz, time, scale);
             // pressed: the veil brightens low down on the side that took the blow
             // the wall thins out toward its top edge; it has no roof to close it
-            al[k] = lineOut * (v * fade * (1.0F + 1.6F * hit * Mth.cos(phi)) + 0.3F * hem) * Mth.clamp((Mth.HALF_PI - phi) / (0.22F * Mth.HALF_PI), 0.0F, 1.0F);
+            al[k] = lineOut * (v * fade * (1.0F + 1.6F * hit * Mth.cos(phi)) + 0.3F * hem) * topFade(phi);
             wh[k] = Mth.clamp((v - 0.2F) * 2.2F, 0.0F, 0.75F);
             hm[k] = Mth.clamp(hem * 1.4F, 0.0F, 1.0F);
          }

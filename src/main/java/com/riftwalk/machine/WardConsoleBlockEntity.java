@@ -760,7 +760,7 @@ public class WardConsoleBlockEntity extends BlockEntity implements LinkHost {
       }
       long var19 = var1.getGameTime();
       java.util.Set<java.util.UUID> var28 = new java.util.HashSet<>();
-      for (Mob var20 : var1.getEntitiesOfClass(Mob.class, new AABB(var3, var15 - 8.0, var5, var7, var17 + 48.0, var9), var0 -> var0 instanceof Enemy && var0.isAlive())) {
+      for (Mob var20 : var1.getEntitiesOfClass(Mob.class, new AABB(var3, var15 - 8.0, var5, var7, var17 + Wards.HEIGHT, var9), var0 -> var0 instanceof Enemy && var0.isAlive())) {
          Vec3 var21 = var20.position();
          if (Wards.covers(var1, var21, Wards.INTRUDERS)) {
             double var22 = var21.x - var11, var24 = var21.z - var13, var26 = Math.max(0.2, Math.sqrt(var22 * var22 + var24 * var24));

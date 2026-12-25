@@ -56,7 +56,9 @@ The first full release. Everything below has been in the 0.3.7 beta builds; than
 
 ## Ward
 
-- The ward's field is a wall. It rises straight up from the lines between the pylons and is open at the top, which is the shape the ward has always guarded. It used to lean in and close over the middle.
+- The ward's field is a wall. It rises straight up from the lines between the pylons, 160 blocks above them, thins out toward its top and is open there. It used to lean in and close over the middle.
+- The ward guards the whole height of its wall. It used to stop 48 blocks above the pylons, lower than the field was drawn over a big ring.
+- INTRUDERS pushes hostile mobs out all the way up the wall.
 
 ## Rift Lance
 
